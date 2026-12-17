@@ -98,18 +98,64 @@ function govdeOzeti(komut: Komut, beklenenSurum: number | null): string {
 
 // --- Oda kurma ve okuma --------------------------------------------------
 
-export async function odaKur(db: Veritabani, oturumOzeti: string): Promise<{ id: string }> {
+/**
+ * Oda kurar. İstek kimliği verilirse aynı oturum + aynı istek ikinci kez oda açmaz; kayıp yanıtta aynı oda döner.
+ */
+export async function odaKur(db: Veritabani, oturumOzeti: string, istekKimligi?: string): Promise<{ id: string, yeni: boolean }> {
+  const kurulumOzeti = istekKimligi ? ozet(`${oturumOzeti}:${istekKimligi}`) : null
+  if (kurulumOzeti) {
+    const [var_] = await db.select({ id: rooms.id }).from(rooms).where(eq(rooms.kurulumOzeti, kurulumOzeti))
+    if (var_) return { id: var_.id, yeni: false }
+  }
   const id = rastgeleBelirtec(12)
   const d = odaOlustur(id, oturumOzeti)
-  await db.transaction(async (tx) => {
-    const simdi = await dbSimdi(tx)
-    await tx.insert(rooms).values({
-      id, asama: d.asama, revision: d.surum, katalogSurumu: KATALOG.surum, oyun: oyunVerisi(d),
-      sonKullanim: simdi, bitis: dakikaSonra(simdi, SURELER_DK.bekleme)
+  try {
+    await db.transaction(async (tx) => {
+      const simdi = await dbSimdi(tx)
+      await tx.insert(rooms).values({
+        id, asama: d.asama, revision: d.surum, katalogSurumu: KATALOG.surum, oyun: oyunVerisi(d),
+        sonKullanim: simdi, bitis: dakikaSonra(simdi, SURELER_DK.bekleme), kurulumOzeti
+      })
+      await tx.insert(roomPlayers).values({ odaId: id, koltuk: 'a', oturumOzeti })
     })
-    await tx.insert(roomPlayers).values({ odaId: id, koltuk: 'a', oturumOzeti })
-  })
-  return { id }
+  }
+  catch (e) {
+    // Aynı kurulum isteği eşzamanlı geldiyse kazanan odayı döndür.
+    if ((e as { code?: string }).code === '23505' && kurulumOzeti) {
+      const [var_] = await db.select({ id: rooms.id }).from(rooms).where(eq(rooms.kurulumOzeti, kurulumOzeti))
+      if (var_) return { id: var_.id, yeni: false }
+    }
+    throw e
+  }
+  return { id, yeni: true }
+}
+
+/** Oturumun hâlâ süresi dolmamış odaları (kayıp yanıttan sonra yeniden bulma). Yalnız kendi odaları. */
+export async function odalarim(db: Veritabani, oturumOzeti: string): Promise<{ id: string, asama: OdaAsamasi, koltuk: Koltuk }[]> {
+  const satirlar = await db.select({ id: rooms.id, asama: rooms.asama, koltuk: roomPlayers.koltuk })
+    .from(roomPlayers).innerJoin(rooms, eq(rooms.id, roomPlayers.odaId))
+    .where(and(eq(roomPlayers.oturumOzeti, oturumOzeti), sql`${rooms.bitis} > now()`))
+    .orderBy(sql`${rooms.sonKullanim} desc`).limit(5)
+  return satirlar
+}
+
+/** Üyelik ve güncel sürüm: kilitsiz, hafif. Üye değilse null (oda var olsa bile ayırt edilmez). */
+export async function uyelik(db: Veritabani, odaId: string, oturumOzeti: string): Promise<{ koltuk: Koltuk, revision: number, suresiDoldu: boolean } | null> {
+  const [s] = await db.select({ koltuk: roomPlayers.koltuk, revision: rooms.revision, suresiDoldu: sql<boolean>`${rooms.bitis} <= now()` })
+    .from(roomPlayers).innerJoin(rooms, eq(rooms.id, roomPlayers.odaId))
+    .where(and(eq(roomPlayers.odaId, odaId), eq(roomPlayers.oturumOzeti, oturumOzeti)))
+  return s ?? null
+}
+
+export type DavetDurumu = { durum: 'yok' } | { durum: 'gecerli' | 'kullanildi' | 'suresi-doldu', odaId: string, kullananOturumOzeti: string | null }
+
+/** Davet belirtecinin durumu (yalnız özetle aranır). */
+export async function davetBul(db: Veritabani, belirtec: string): Promise<DavetDurumu> {
+  const [d] = await db.select({ odaId: roomInvites.odaId, kullanildi: roomInvites.kullanildi, kullanan: roomInvites.kullananOturumOzeti, doldu: sql<boolean>`${roomInvites.bitis} <= now()` })
+    .from(roomInvites).where(eq(roomInvites.ozet, ozet(belirtec)))
+  if (!d) return { durum: 'yok' }
+  const durum = d.kullanildi ? 'kullanildi' : d.doldu ? 'suresi-doldu' : 'gecerli'
+  return { durum, odaId: d.odaId, kullananOturumOzeti: d.kullanan }
 }
 
 export interface OkumaSonucu { gorunum: OyuncuGorunumu | null, katilabilir: boolean, revision: number }
@@ -203,7 +249,7 @@ async function komutIsleBir(db: Veritabani, istek: KomutIstegi, ortam: HakemOrta
     // 4. Katılımda tek kullanımlık davet (yalnız yeni koltuk için).
     if (komut.tur === 'katil' && !koltukBul(durum, oturumOzeti)) {
       const davetOzeti = ozet(istek.davet ?? '')
-      const guncellenen = await tx.update(roomInvites).set({ kullanildi: simdi })
+      const guncellenen = await tx.update(roomInvites).set({ kullanildi: simdi, kullananOturumOzeti: oturumOzeti })
         .where(and(eq(roomInvites.ozet, davetOzeti), eq(roomInvites.odaId, odaId), isNull(roomInvites.kullanildi), sql`${roomInvites.bitis} > ${simdi}`))
         .returning({ ozet: roomInvites.ozet })
       if (!guncellenen.length) {
@@ -286,5 +332,6 @@ export async function suresiDolanlariTemizle(db: Veritabani, sinir = 500): Promi
       select oda_id, islem_kimligi from processed_commands where bitis < now() order by bitis limit ${sinir} for update skip locked
     )`)
   const davet = await db.delete(roomInvites).where(lt(roomInvites.bitis, sql`now()`))
+  await db.execute(sql`delete from rate_limits where pencere < now() - interval '1 hour'`)
   return { oda: oda.rowCount ?? 0, komut: komut.rowCount ?? 0, davet: davet.rowCount ?? 0 }
 }

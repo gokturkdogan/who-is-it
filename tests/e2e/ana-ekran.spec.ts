@@ -8,7 +8,7 @@ test.describe('Ana ekran', () => {
     await expect(page.getByRole('heading', { level: 1, name: 'Kim Saklı?' })).toBeVisible()
     await expect(page.getByText('Bir arkadaşınla yüz yüze oyna')).toBeVisible()
 
-    const oda = page.getByRole('link', { name: 'Oda kur' })
+    const oda = page.getByRole('button', { name: 'Oda kur' })
     await expect(oda).toBeVisible()
     const kutu = await oda.boundingBox()
     expect(kutu?.height ?? 0).toBeGreaterThanOrEqual(44)
@@ -30,22 +30,19 @@ test.describe('Ana ekran', () => {
 
   test('klavye odağı ana eylemde görünür', async ({ page }) => {
     await page.goto('/')
-    const oda = page.getByRole('link', { name: 'Oda kur' })
+    const oda = page.getByRole('button', { name: 'Oda kur' })
     await oda.focus()
     await expect(oda).toBeFocused()
     const cizgi = await oda.evaluate((el) => getComputedStyle(el).outlineStyle)
     expect(cizgi).not.toBe('none')
   })
 
-  test('Oda kur dürüst yerel örneğe gider, oda kodu üretmez', async ({ page }, testInfo) => {
+  test('Nasıl oynanır sayfası açılır ve ana ekrana döner', async ({ page }, testInfo) => {
     await page.goto('/')
-    await page.getByRole('link', { name: 'Oda kur' }).click()
-
+    await page.getByRole('link', { name: 'Nasıl oynanır?' }).click()
     await expect(page).toHaveURL(/\/ornek$/)
-    await expect(page.getByRole('heading', { level: 1, name: 'Yerel örnek' })).toBeVisible()
-    await expect(page.getByRole('status')).toContainText('Oda kurulmadı')
-    await page.screenshot({ path: testInfo.outputPath('yerel-ornek.png') })
-
+    await expect(page.getByRole('heading', { level: 1, name: 'Nasıl oynanır?' })).toBeVisible()
+    await page.screenshot({ path: testInfo.outputPath('nasil-oynanir.png') })
     await page.getByRole('link', { name: 'Ana ekrana dön' }).click()
     await expect(page).toHaveURL(/\/$/)
   })

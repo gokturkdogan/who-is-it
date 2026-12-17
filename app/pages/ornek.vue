@@ -1,5 +1,5 @@
 <script setup lang="ts">
-useSeoMeta({ title: 'Yerel örnek · Kim Saklı?' })
+useSeoMeta({ title: 'Nasıl oynanır · Kim Saklı?' })
 
 const adimlar = [
   'Oda kurarsın, arkadaşın davet bağlantısıyla katılır.',
@@ -12,11 +12,7 @@ const adimlar = [
 
 <template>
   <main class="sayfa ornek">
-    <h1 class="ornek__baslik">Yerel örnek</h1>
-
-    <p class="ornek__uyari" role="status">
-      Oda kurulmadı. Davet bağlantısı veya oda kodu üretilmedi. Gerçek oda sunucu hazır olunca açılacak.
-    </p>
+    <h1 class="ornek__baslik">Nasıl oynanır?</h1>
 
     <section class="ornek__kart" aria-labelledby="nasil">
       <h2 id="nasil">Bir el nasıl oynanır?</h2>
@@ -39,14 +35,6 @@ const adimlar = [
 .ornek__baslik {
   font-size: 2rem;
   font-weight: 900;
-}
-
-.ornek__uyari {
-  padding: 0.75rem 1rem;
-  border-radius: var(--yaricap);
-  background: var(--renk-kayisi);
-  color: var(--yazi);
-  font-weight: 700;
 }
 
 .ornek__kart {

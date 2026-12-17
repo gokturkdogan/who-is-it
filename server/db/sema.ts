@@ -4,7 +4,7 @@
 // - room_invites: tek kullanımlık davetlerin yalnız özetleri.
 // - processed_commands: işlem kimliği tekilliği ve sonuç özeti (ham durum saklanmaz).
 import { sql } from 'drizzle-orm'
-import { bigint, boolean, check, index, jsonb, pgTable, primaryKey, text, timestamp, uniqueIndex } from 'drizzle-orm/pg-core'
+import { bigint, boolean, check, index, integer, jsonb, pgTable, primaryKey, text, timestamp, uniqueIndex } from 'drizzle-orm/pg-core'
 
 export const ASAMALAR = ['bekleme', 'hazirlik', 'oynaniyor', 'sonuc', 'kapali'] as const
 
@@ -17,8 +17,11 @@ export const rooms = pgTable('rooms', {
   oyun: jsonb('oyun').notNull(),
   olusturma: timestamp('olusturma', { withTimezone: true }).notNull().defaultNow(),
   sonKullanim: timestamp('son_kullanim', { withTimezone: true }).notNull().defaultNow(),
-  bitis: timestamp('bitis', { withTimezone: true }).notNull()
+  bitis: timestamp('bitis', { withTimezone: true }).notNull(),
+  /** Kurulum isteğinin özeti (oturum + istek kimliği): kayıp yanıtta aynı oda geri döner. */
+  kurulumOzeti: text('kurulum_ozeti')
 }, t => [
+  uniqueIndex('rooms_kurulum_tekil').on(t.kurulumOzeti),
   check('rooms_asama_gecerli', sql`${t.asama} in ('bekleme','hazirlik','oynaniyor','sonuc','kapali')`),
   check('rooms_revision_pozitif', sql`${t.revision} > 0`),
   index('rooms_bitis_idx').on(t.bitis)
@@ -44,7 +47,9 @@ export const roomInvites = pgTable('room_invites', {
   odaId: text('oda_id').notNull().references(() => rooms.id, { onDelete: 'cascade' }),
   olusturma: timestamp('olusturma', { withTimezone: true }).notNull().defaultNow(),
   bitis: timestamp('bitis', { withTimezone: true }).notNull(),
-  kullanildi: timestamp('kullanildi', { withTimezone: true })
+  kullanildi: timestamp('kullanildi', { withTimezone: true }),
+  /** Daveti kullanan oturumun özeti: aynı tarayıcı kayıp yanıttan sonra odayı yeniden bulur. */
+  kullananOturumOzeti: text('kullanan_oturum_ozeti')
 }, t => [
   // Odada aynı anda en çok bir kullanılmamış davet.
   uniqueIndex('room_invites_tek_acik').on(t.odaId).where(sql`${t.kullanildi} is null`),
@@ -68,3 +73,13 @@ export const processedCommands = pgTable('processed_commands', {
   index('processed_commands_bitis_idx').on(t.bitis)
 ])
 
+
+/** Paylaşılan istek sınırı: sabit pencere sayaçları. Anahtar başına pencere başına tek satır. */
+export const rateLimits = pgTable('rate_limits', {
+  anahtar: text('anahtar').notNull(),
+  pencere: timestamp('pencere', { withTimezone: true }).notNull(),
+  sayi: integer('sayi').notNull()
+}, t => [
+  primaryKey({ columns: [t.anahtar, t.pencere] }),
+  index('rate_limits_pencere_idx').on(t.pencere)
+])

@@ -104,3 +104,19 @@ DB, oturum, oda, yayın hesabı ve 3B sahne sonraki fazlarda. Bu fazda hesap vey
 | Süreler: bekleme/hazırlık 15 dk, oyun 2 sa (son geçerli işlemden), sonuç 20 dk | Okuma süreyi uzatmaz; süresi biten her okuma ve yazmada reddedilir. |
 | Temizlik: `pnpm db:clean`, `bitis` indeksli, 500'lük `SKIP LOCKED` grupları, 60 dk pay | Yinelenebilir; eşzamanlı çalışabilir. Zamanlanmış çalıştırma yayın fazında. |
 | Katılım tek kullanımlık davetle; yenilenince eski davet silinir | Davet ve oturum ayrı; yalnız özetler saklanır. |
+
+## Faz 06 · Davet, oturum ve API
+
+| Karar | Gerekçe |
+|---|---|
+| Durumsuz anonim oturum: çerezde 256 bit sır, kimlik SHA-256 özeti; oturum tablosu yok | Sorgu başına DB satırı birikmez; koltuk `room_players.oturum_ozeti` ile bağlı. |
+| Çerez `__Host-ks`: HttpOnly, Secure, SameSite=Lax, Path=/, Domain yok, 12 sa | Host'a özgü. |
+| Davet ayrı, 192 bit, yalnız özeti DB'de, `/katil#d=…` fragment | Sunucuya, günlüğe, Referer'a gitmez; istemci okur, `replaceState` ile siler, açık POST ile yollar. Önizleme GET'i koltuk alamaz. |
+| Kayıp yanıt: oda kurulumu `requestId` ile tekil, aynı tarayıcı aynı daveti tekrar kullanınca odasına döner, `GET /api/session` kendi odalarını listeler | Aynı işlem ikinci oda veya koltuk açmaz. |
+| Yazma ön denetimi: Origin = site kökeni, `Sec-Fetch-Site` same-origin, `x-kim-sakli: 1`, `application/json`, ≤2 KB | CSRF ve kökenler arası istek reddi. |
+| Dar şemalar: bilinmeyen alan 400; aksiyonda requestId, revision, handId, tür ve türe özel alanlar | Kazanan, sıra, koltuk gibi alanlar kabul edilmez. |
+| Önce üyelik; üye olmayana 404 (oda var mı belli edilmez) | Yabancı oda ve üçüncü ziyaretçi ayırt edemez. |
+| 409 + güvenli güncel görünüm; `since` aynıysa `{degismedi}` | İstemci uzlaşır; hazır/rövanş bir kez otomatik yeniden denenir. |
+| İstek sınırı: yazmalarda Postgres sabit pencere (çok örnek), durum sorgusunda örnek içi bellek | Kur: oturum 6/10 dk, IP 60; katıl: oturum 10, IP 30; davet: 10; aksiyon: 90/dk; durum: 300/dk. Aynı Wi-Fi'daki iki oyuncu oturumla ayrılır. |
+| Güvenlik başlıkları: no-referrer, nosniff, SAMEORIGIN; /api `private, no-store`, `Vary: Cookie` | Oda içeriği SSR'a ve Nuxt yüküne girmez (yalnız istemci). |
+| QR yerel (uqr 0.1.3, MIT) | İçerik hiçbir servise gönderilmez; e2e ağ denetimi. |

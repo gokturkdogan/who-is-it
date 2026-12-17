@@ -1,0 +1,485 @@
+{
+  "id": "42f362b9-e058-4cc2-a0c7-2e43319ec7ce",
+  "prevId": "4851f1d6-9597-4e15-98a3-3a7726e2c3ac",
+  "version": "7",
+  "dialect": "postgresql",
+  "tables": {
+    "public.processed_commands": {
+      "name": "processed_commands",
+      "schema": "",
+      "columns": {
+        "oda_id": {
+          "name": "oda_id",
+          "type": "text",
+          "primaryKey": false,
+          "notNull": true
+        },
+        "islem_kimligi": {
+          "name": "islem_kimligi",
+          "type": "text",
+          "primaryKey": false,
+          "notNull": true
+        },
+        "oturum_ozeti": {
+          "name": "oturum_ozeti",
+          "type": "text",
+          "primaryKey": false,
+          "notNull": true
+        },
+        "govde_ozeti": {
+          "name": "govde_ozeti",
+          "type": "text",
+          "primaryKey": false,
+          "notNull": true
+        },
+        "revision": {
+          "name": "revision",
+          "type": "bigint",
+          "primaryKey": false,
+          "notNull": true
+        },
+        "hata_kodu": {
+          "name": "hata_kodu",
+          "type": "text",
+          "primaryKey": false,
+          "notNull": false
+        },
+        "olusturma": {
+          "name": "olusturma",
+          "type": "timestamp with time zone",
+          "primaryKey": false,
+          "notNull": true,
+          "default": "now()"
+        },
+        "bitis": {
+          "name": "bitis",
+          "type": "timestamp with time zone",
+          "primaryKey": false,
+          "notNull": true
+        }
+      },
+      "indexes": {
+        "processed_commands_bitis_idx": {
+          "name": "processed_commands_bitis_idx",
+          "columns": [
+            {
+              "expression": "bitis",
+              "isExpression": false,
+              "asc": true,
+              "nulls": "last"
+            }
+          ],
+          "isUnique": false,
+          "concurrently": false,
+          "method": "btree",
+          "with": {}
+        }
+      },
+      "foreignKeys": {
+        "processed_commands_oda_id_rooms_id_fk": {
+          "name": "processed_commands_oda_id_rooms_id_fk",
+          "tableFrom": "processed_commands",
+          "tableTo": "rooms",
+          "columnsFrom": [
+            "oda_id"
+          ],
+          "columnsTo": [
+            "id"
+          ],
+          "onDelete": "cascade",
+          "onUpdate": "no action"
+        }
+      },
+      "compositePrimaryKeys": {
+        "processed_commands_oda_id_islem_kimligi_pk": {
+          "name": "processed_commands_oda_id_islem_kimligi_pk",
+          "columns": [
+            "oda_id",
+            "islem_kimligi"
+          ]
+        }
+      },
+      "uniqueConstraints": {},
+      "policies": {},
+      "checkConstraints": {
+        "processed_commands_kimlik_uzunlugu": {
+          "name": "processed_commands_kimlik_uzunlugu",
+          "value": "length(\"processed_commands\".\"islem_kimligi\") between 8 and 64"
+        }
+      },
+      "isRLSEnabled": false
+    },
+    "public.rate_limits": {
+      "name": "rate_limits",
+      "schema": "",
+      "columns": {
+        "anahtar": {
+          "name": "anahtar",
+          "type": "text",
+          "primaryKey": false,
+          "notNull": true
+        },
+        "pencere": {
+          "name": "pencere",
+          "type": "timestamp with time zone",
+          "primaryKey": false,
+          "notNull": true
+        },
+        "sayi": {
+          "name": "sayi",
+          "type": "integer",
+          "primaryKey": false,
+          "notNull": true
+        }
+      },
+      "indexes": {
+        "rate_limits_pencere_idx": {
+          "name": "rate_limits_pencere_idx",
+          "columns": [
+            {
+              "expression": "pencere",
+              "isExpression": false,
+              "asc": true,
+              "nulls": "last"
+            }
+          ],
+          "isUnique": false,
+          "concurrently": false,
+          "method": "btree",
+          "with": {}
+        }
+      },
+      "foreignKeys": {},
+      "compositePrimaryKeys": {
+        "rate_limits_anahtar_pencere_pk": {
+          "name": "rate_limits_anahtar_pencere_pk",
+          "columns": [
+            "anahtar",
+            "pencere"
+          ]
+        }
+      },
+      "uniqueConstraints": {},
+      "policies": {},
+      "checkConstraints": {},
+      "isRLSEnabled": false
+    },
+    "public.room_invites": {
+      "name": "room_invites",
+      "schema": "",
+      "columns": {
+        "ozet": {
+          "name": "ozet",
+          "type": "text",
+          "primaryKey": true,
+          "notNull": true
+        },
+        "oda_id": {
+          "name": "oda_id",
+          "type": "text",
+          "primaryKey": false,
+          "notNull": true
+        },
+        "olusturma": {
+          "name": "olusturma",
+          "type": "timestamp with time zone",
+          "primaryKey": false,
+          "notNull": true,
+          "default": "now()"
+        },
+        "bitis": {
+          "name": "bitis",
+          "type": "timestamp with time zone",
+          "primaryKey": false,
+          "notNull": true
+        },
+        "kullanildi": {
+          "name": "kullanildi",
+          "type": "timestamp with time zone",
+          "primaryKey": false,
+          "notNull": false
+        },
+        "kullanan_oturum_ozeti": {
+          "name": "kullanan_oturum_ozeti",
+          "type": "text",
+          "primaryKey": false,
+          "notNull": false
+        }
+      },
+      "indexes": {
+        "room_invites_tek_acik": {
+          "name": "room_invites_tek_acik",
+          "columns": [
+            {
+              "expression": "oda_id",
+              "isExpression": false,
+              "asc": true,
+              "nulls": "last"
+            }
+          ],
+          "isUnique": true,
+          "where": "\"room_invites\".\"kullanildi\" is null",
+          "concurrently": false,
+          "method": "btree",
+          "with": {}
+        },
+        "room_invites_bitis_idx": {
+          "name": "room_invites_bitis_idx",
+          "columns": [
+            {
+              "expression": "bitis",
+              "isExpression": false,
+              "asc": true,
+              "nulls": "last"
+            }
+          ],
+          "isUnique": false,
+          "concurrently": false,
+          "method": "btree",
+          "with": {}
+        }
+      },
+      "foreignKeys": {
+        "room_invites_oda_id_rooms_id_fk": {
+          "name": "room_invites_oda_id_rooms_id_fk",
+          "tableFrom": "room_invites",
+          "tableTo": "rooms",
+          "columnsFrom": [
+            "oda_id"
+          ],
+          "columnsTo": [
+            "id"
+          ],
+          "onDelete": "cascade",
+          "onUpdate": "no action"
+        }
+      },
+      "compositePrimaryKeys": {},
+      "uniqueConstraints": {},
+      "policies": {},
+      "checkConstraints": {},
+      "isRLSEnabled": false
+    },
+    "public.room_players": {
+      "name": "room_players",
+      "schema": "",
+      "columns": {
+        "oda_id": {
+          "name": "oda_id",
+          "type": "text",
+          "primaryKey": false,
+          "notNull": true
+        },
+        "koltuk": {
+          "name": "koltuk",
+          "type": "text",
+          "primaryKey": false,
+          "notNull": true
+        },
+        "oturum_ozeti": {
+          "name": "oturum_ozeti",
+          "type": "text",
+          "primaryKey": false,
+          "notNull": true
+        },
+        "hazir": {
+          "name": "hazir",
+          "type": "boolean",
+          "primaryKey": false,
+          "notNull": true,
+          "default": false
+        },
+        "rovans": {
+          "name": "rovans",
+          "type": "boolean",
+          "primaryKey": false,
+          "notNull": true,
+          "default": false
+        },
+        "katilma": {
+          "name": "katilma",
+          "type": "timestamp with time zone",
+          "primaryKey": false,
+          "notNull": true,
+          "default": "now()"
+        }
+      },
+      "indexes": {
+        "room_players_oturum_tekil": {
+          "name": "room_players_oturum_tekil",
+          "columns": [
+            {
+              "expression": "oda_id",
+              "isExpression": false,
+              "asc": true,
+              "nulls": "last"
+            },
+            {
+              "expression": "oturum_ozeti",
+              "isExpression": false,
+              "asc": true,
+              "nulls": "last"
+            }
+          ],
+          "isUnique": true,
+          "concurrently": false,
+          "method": "btree",
+          "with": {}
+        }
+      },
+      "foreignKeys": {
+        "room_players_oda_id_rooms_id_fk": {
+          "name": "room_players_oda_id_rooms_id_fk",
+          "tableFrom": "room_players",
+          "tableTo": "rooms",
+          "columnsFrom": [
+            "oda_id"
+          ],
+          "columnsTo": [
+            "id"
+          ],
+          "onDelete": "cascade",
+          "onUpdate": "no action"
+        }
+      },
+      "compositePrimaryKeys": {
+        "room_players_oda_id_koltuk_pk": {
+          "name": "room_players_oda_id_koltuk_pk",
+          "columns": [
+            "oda_id",
+            "koltuk"
+          ]
+        }
+      },
+      "uniqueConstraints": {},
+      "policies": {},
+      "checkConstraints": {
+        "room_players_koltuk_gecerli": {
+          "name": "room_players_koltuk_gecerli",
+          "value": "\"room_players\".\"koltuk\" in ('a','b')"
+        }
+      },
+      "isRLSEnabled": false
+    },
+    "public.rooms": {
+      "name": "rooms",
+      "schema": "",
+      "columns": {
+        "id": {
+          "name": "id",
+          "type": "text",
+          "primaryKey": true,
+          "notNull": true
+        },
+        "asama": {
+          "name": "asama",
+          "type": "text",
+          "primaryKey": false,
+          "notNull": true
+        },
+        "revision": {
+          "name": "revision",
+          "type": "bigint",
+          "primaryKey": false,
+          "notNull": true
+        },
+        "katalog_surumu": {
+          "name": "katalog_surumu",
+          "type": "text",
+          "primaryKey": false,
+          "notNull": true
+        },
+        "oyun": {
+          "name": "oyun",
+          "type": "jsonb",
+          "primaryKey": false,
+          "notNull": true
+        },
+        "olusturma": {
+          "name": "olusturma",
+          "type": "timestamp with time zone",
+          "primaryKey": false,
+          "notNull": true,
+          "default": "now()"
+        },
+        "son_kullanim": {
+          "name": "son_kullanim",
+          "type": "timestamp with time zone",
+          "primaryKey": false,
+          "notNull": true,
+          "default": "now()"
+        },
+        "bitis": {
+          "name": "bitis",
+          "type": "timestamp with time zone",
+          "primaryKey": false,
+          "notNull": true
+        },
+        "kurulum_ozeti": {
+          "name": "kurulum_ozeti",
+          "type": "text",
+          "primaryKey": false,
+          "notNull": false
+        }
+      },
+      "indexes": {
+        "rooms_kurulum_tekil": {
+          "name": "rooms_kurulum_tekil",
+          "columns": [
+            {
+              "expression": "kurulum_ozeti",
+              "isExpression": false,
+              "asc": true,
+              "nulls": "last"
+            }
+          ],
+          "isUnique": true,
+          "concurrently": false,
+          "method": "btree",
+          "with": {}
+        },
+        "rooms_bitis_idx": {
+          "name": "rooms_bitis_idx",
+          "columns": [
+            {
+              "expression": "bitis",
+              "isExpression": false,
+              "asc": true,
+              "nulls": "last"
+            }
+          ],
+          "isUnique": false,
+          "concurrently": false,
+          "method": "btree",
+          "with": {}
+        }
+      },
+      "foreignKeys": {},
+      "compositePrimaryKeys": {},
+      "uniqueConstraints": {},
+      "policies": {},
+      "checkConstraints": {
+        "rooms_asama_gecerli": {
+          "name": "rooms_asama_gecerli",
+          "value": "\"rooms\".\"asama\" in ('bekleme','hazirlik','oynaniyor','sonuc','kapali')"
+        },
+        "rooms_revision_pozitif": {
+          "name": "rooms_revision_pozitif",
+          "value": "\"rooms\".\"revision\" > 0"
+        }
+      },
+      "isRLSEnabled": false
+    }
+  },
+  "enums": {},
+  "schemas": {},
+  "sequences": {},
+  "roles": {},
+  "policies": {},
+  "views": {},
+  "_meta": {
+    "columns": {},
+    "schemas": {},
+    "tables": {}
+  }
+}

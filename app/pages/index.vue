@@ -1,5 +1,37 @@
 <script setup lang="ts">
+import { istekKimligi, odaKurApi } from '~/oyun/api'
+import { davetKoy } from '~/oyun/davetBellegi'
+
 useSeoMeta({ title: 'Kim Saklı?' })
+
+const kuruluyor = ref(false)
+const hata = ref('')
+const yarim = ref<{ id: string } | null>(null)
+let requestId = ''
+
+async function odaKur() {
+  kuruluyor.value = true
+  hata.value = ''
+  requestId ||= istekKimligi() // yanıt kaybolursa aynı kimlik aynı odayı döndürür
+  try {
+    const { odaId, davet } = await odaKurApi(requestId)
+    if (davet) davetKoy(odaId, davet)
+    requestId = ''
+    await navigateTo(`/oda/${odaId}`)
+  }
+  catch {
+    hata.value = 'Oda kurulamadı. Bağlantını kontrol edip tekrar dene.'
+  }
+  finally {
+    kuruluyor.value = false
+  }
+}
+
+onMounted(async () => {
+  // Aynı tarayıcının süresi dolmamış odası varsa geri dönüş sun.
+  const r = await fetch('/api/session', { credentials: 'same-origin', cache: 'no-store' }).then(y => y.json()).catch(() => null) as { odalar?: { id: string }[] } | null
+  yarim.value = r?.odalar?.[0] ?? null
+})
 </script>
 
 <template>
@@ -15,8 +47,10 @@ useSeoMeta({ title: 'Kim Saklı?' })
     </div>
 
     <div class="giris__eylemler">
-      <NuxtLink to="/ornek" class="eylem eylem--ana giris__oda">Oda kur</NuxtLink>
-      <p class="giris__not">Mikrofon gerekmez. Sorular yüz yüze sorulur.</p>
+      <button type="button" class="eylem eylem--ana giris__oda" :disabled="kuruluyor" @click="odaKur">{{ kuruluyor ? 'Oda kuruluyor…' : 'Oda kur' }}</button>
+      <NuxtLink v-if="yarim" :to="`/oda/${yarim.id}`" class="eylem eylem--ikincil">Odana dön</NuxtLink>
+      <p v-if="hata" class="giris__hata" role="alert">{{ hata }}</p>
+      <p class="giris__not">Mikrofon gerekmez. Sorular yüz yüze sorulur. <NuxtLink to="/ornek">Nasıl oynanır?</NuxtLink></p>
     </div>
   </main>
 </template>
@@ -84,6 +118,14 @@ useSeoMeta({ title: 'Kim Saklı?' })
   width: 100%;
   min-height: 3.5rem;
   font-size: 1.25rem;
+}
+
+.giris__hata {
+  padding: 0.5rem 0.75rem;
+  border-radius: 0.75rem;
+  background: var(--renk-kayisi);
+  color: var(--yazi);
+  font-weight: 700;
 }
 
 .giris__not {

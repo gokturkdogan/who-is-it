@@ -8,6 +8,13 @@
       "when": 1797511555513,
       "tag": "0000_oda_temeli",
       "breakpoints": true
+    },
+    {
+      "idx": 1,
+      "version": "7",
+      "when": 1797513909193,
+      "tag": "0001_api_oturum",
+      "breakpoints": true
     }
   ]
 }
