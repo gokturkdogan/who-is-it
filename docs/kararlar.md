@@ -64,3 +64,16 @@ DB, oturum, oda, yayın hesabı ve 3B sahne sonraki fazlarda. Bu fazda hesap vey
 | Benzerlik kümelerini takasla dağıtma | Kotaları bozmadan çakışma derecesi en çok 28'den 8'e indi. Karakter başı görünme yayılımı 516–986'dan 690–921'e daraldı. |
 | Açgözlü tabla + alt/üst sınır uygulanabilirlik denetimi | 10.000 elde havuz yeniden kurulmadı, tabla denemesi en çok 3. |
 | Üretimde `crypto.randomInt`, testte sfc32 | Tohum veya türetilebilir değer yanıtta yok. Hedef en son, karşı tabladan seçilir. |
+
+## Faz 03 · Hakem ve gizlilik
+
+| Karar | Gerekçe |
+|---|---|
+| Aşamalar: bekleme → hazırlık → oynanıyor → sonuç → (rövanş) oynanıyor, ayrıca kapalı | Açık geçişler, her başarılı değişiklikte `surum` +1. |
+| `komutUygula` saf ve kopyalayan; hata olursa girdi aynen kalır | Kısmi değişiklik yok. |
+| Dağıtım ayrı etki (`el-dagit`), `elBaslat` ile uygulanır | Geçiş ve RNG/dağıtım ayrık; sunucu ikisini tek transaction'da çalıştırır (`calistir`). |
+| Oyuncu kimliği yalnız `oturum` parametresinden | Komut gövdesindeki kazanan, sıra, hedef, koltuk okunmaz. |
+| Kapatmalar yalnız devir veya tahminde tek komutla, sıralı küme olarak | Sıfır kapama geçerli; tekrarlı, fazla, tabla dışı kimlik reddedilir. |
+| Çift tıklama: katıl, hazır, rövanş tekrarı etkisiz; tekrar devir `sira-sende-degil` | Tek el, tek dağıtım. |
+| Eşzamanlı yazım sürüm karşılaştırmasıyla çözülecek (Faz 06) | Aynı sürüme iki hazır ayrı ayrı dağıtım üretmez. |
+| `oyuncuGorunumu` yalnız listelenen alanlardan | Rakibin hedefi, tablası, kapatmaları, aday havuzu, hamle sayısı yok. Sonuçta iki karakter ve kazanan açılır. |
