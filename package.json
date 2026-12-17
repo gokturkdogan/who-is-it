@@ -1,0 +1,10 @@
+{
+  "name": "who-is-it",
+  "private": true,
+  "type": "module",
+  "engines": { "node": ">=24" },
+  "scripts": {
+    "ks:check": "node tools/claude/butce.mjs --detay",
+    "ks:deal": "node oyun-plani/ornek/dagitim.mts 10000"
+  }
+}

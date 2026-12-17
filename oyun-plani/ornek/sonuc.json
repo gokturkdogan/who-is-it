@@ -1,0 +1,36 @@
+{
+  "sonuc": "GEÇTİ",
+  "el": 10000,
+  "tabla": 20000,
+  "benzersizOzellikImzasi": 500,
+  "sapkali": 20,
+  "farkliGizliSecim": 500,
+  "tabladakiSapkaSayisi_0_1_2": [
+    5899,
+    12091,
+    2010
+  ],
+  "hedefKonumFrekansi_1_20": [
+    947,
+    1051,
+    1024,
+    995,
+    1030,
+    983,
+    1008,
+    969,
+    999,
+    985,
+    1006,
+    998,
+    1001,
+    1003,
+    1044,
+    966,
+    1035,
+    954,
+    1008,
+    994
+  ],
+  "kapsam": "Sentetik veri ve değişmezler. 3B görünüş, gerçek oyun, ağ ve güvenlik testi içermez."
+}
