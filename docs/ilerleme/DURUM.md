@@ -1,5 +1,5 @@
 # Kim Saklı?
-Son: Faz 01 GEÇTİ (teknik). Blender 5.3.1 + MPFB 2.0.18 + CC0 paketle 6 büst, 2 LOD. /lab/portre yalnız dev. 20 yuva: 2,1 MB, 200 çağrı, 103k üçgen (masaüstü).
-Açık iş: görsel onay, gerçek telefon ölçümü, malzeme atlası (200→~40 çağrı), kıvırcık saç ve giysi çeşitliliği.
-Karar: GLB Git dışı, pnpm models:lab ile deterministik. Gözlük, küpe, sakal özgün. Saç MASK, cilt opak.
-Sıradaki komut `/kim-sakli 02`.
+Son: Faz 02 GEÇTİ. 500 tariflik deterministik katalog, sunucu dağıtıcısı. test:deal 10.000 el geçerli, el başı 0,24 ms. Onaylı model 0/500.
+Açık iş: Faz 01 görsel onayı ve telefon ölçümü, eksik varlıklar (kıvırcık, küt, topuz, balıkçı, bıyık), dağıtıcının API'ye bağlanması.
+Karar: crypto.randomInt, hedef en son karşı tabladan. İstemciye yalnız id/ad/model/sürüm. Benzerlik takaslarıyla görünme yayılımı 690–921.
+Sıradaki komut `/kim-sakli 03`.

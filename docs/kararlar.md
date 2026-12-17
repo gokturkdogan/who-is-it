@@ -52,3 +52,15 @@ DB, oturum, oda, yayın hesabı ve 3B sahne sonraki fazlarda. Bu fazda hesap vey
 | Three.js 0.187.0, tek renderer, ortografik kamera, isteğe bağlı çizim | Boşta GPU çalışmaz. Klonlar geometri ve malzeme paylaşır. |
 | Lab yalnız geliştirmede | `$production` kancası /lab sayfalarını çıkarır, model rotası 404 döner. |
 | Üretilen GLB Git dışı | `pnpm models:lab` ile 15 sn'de, bayt bayt aynı yeniden üretilir. |
+
+## Faz 02 · Katalog ve dağıtım
+
+| Karar | Gerekçe |
+|---|---|
+| Üç katman: genel katalog (sunucu), özel üretim kaydı (araç, Git dışı), çizim tanımı (istemci) | İstemci yalnız `id, ad, model, sürüm` alır. Haklar ve MPFB parametreleri sunucu paketine girmez. |
+| Katalog deterministik TS modülü (`server/katalog/katalog.v1.ts`) | `pnpm catalog:build` ile üretilir, `catalog:check` ve birim testi sapmayı yakalar. |
+| Görünür özellik kuralı | Ad, kimlik, ten, cinsiyet görünümü ayırt edici değil. Şapka altındaki saç ve saç altındaki küpe görünmez. |
+| İkili ayrışma: ≥2 fark, ≥1 biçim farkı; küpe küçük aksesuar | Renk ve küpe tek başına yetmez. |
+| Benzerlik kümelerini takasla dağıtma | Kotaları bozmadan çakışma derecesi en çok 28'den 8'e indi. Karakter başı görünme yayılımı 516–986'dan 690–921'e daraldı. |
+| Açgözlü tabla + alt/üst sınır uygulanabilirlik denetimi | 10.000 elde havuz yeniden kurulmadı, tabla denemesi en çok 3. |
+| Üretimde `crypto.randomInt`, testte sfc32 | Tohum veya türetilebilir değer yanıtta yok. Hedef en son, karşı tabladan seçilir. |

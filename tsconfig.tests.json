@@ -4,5 +4,5 @@
     "tsBuildInfoFile": "./.nuxt/cache/typecheck/tsconfig.tests.tsbuildinfo",
     "types": ["node"]
   },
-  "include": ["tests/**/*.ts", "shared/**/*.ts", "vitest.config.ts", "playwright.config.ts"]
+  "include": ["tests/**/*.ts", "shared/**/*.ts", "tools/**/*.ts", "vitest.config.ts", "playwright.config.ts"]
 }

@@ -2,7 +2,7 @@
 
 İki oyuncu, iki telefon ve gizli birer yüz. Soru ve cevaplar yüz yüze söylenir. Oyuncular 3B tablada kartları kapatır, sırayı devreder ve kesin tahmin yapar.
 
-Faz 00 tamam: Nuxt 4 temeli, ana ekran, `/api/health` ve test komutları kurulu. Faz 01: Blender + MPFB ile 6 deneme büstü ve `/lab/portre`. Claude Code ayarları, 14 faz ve çevrimdışı dağıtım deneyi yerinde. Üretim modelleri, oda sunucusu ve canlı yayın sonraki fazlardadır.
+Faz 00 tamam: Nuxt 4 temeli, ana ekran, `/api/health` ve test komutları kurulu. Faz 01: Blender + MPFB ile 6 deneme büstü ve `/lab/portre`. Faz 02: 500 tariflik katalog ve sunucu dağıtıcısı. Claude Code ayarları, 14 faz ve çevrimdışı dağıtım deneyi yerinde. Üretim modelleri, oda sunucusu ve canlı yayın sonraki fazlardadır.
 
 ## Geliştirme
 
@@ -20,6 +20,8 @@ pnpm dev                                # http://localhost:3000
 | `pnpm build` | Üretim derlemesi (`.output/`) |
 | `pnpm test:e2e` | Derleyip 390×844 ve 360×740 mobil Chromium ile Playwright testleri |
 | `pnpm dev` | Geliştirme sunucusu |
+| `pnpm test:deal` | 10.000 el dağıtım testi ve rapor (`docs/ilerleme/kanit/02`) |
+| `pnpm catalog:build` / `catalog:check` | 500 tariflik kataloğu üretir / güncelliğini denetler |
 | `pnpm models:setup` | Blender MPFB eklentisi ve CC0 varlık paketini hazırlar (Blender 5.3 gerekir) |
 | `pnpm models:lab` | Faz 01 deneme büstlerini üretir, `/lab/portre` (yalnız dev) |
 | `pnpm models:measure` | Lab ölçümü ve kanıt görüntüleri (masaüstü Chromium) |

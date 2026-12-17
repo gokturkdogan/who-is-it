@@ -1,0 +1,189 @@
+{
+  "el": 10000,
+  "rng": "crypto.randomInt",
+  "sureMs": {
+    "ort": 0.241,
+    "p50": 0.234,
+    "p99": 0.33,
+    "max": 1.583
+  },
+  "hedefKonumu": {
+    "a": [
+      508,
+      557,
+      495,
+      516,
+      492,
+      526,
+      496,
+      488,
+      519,
+      486,
+      452,
+      479,
+      513,
+      531,
+      439,
+      523,
+      491,
+      508,
+      479,
+      502
+    ],
+    "b": [
+      458,
+      484,
+      519,
+      477,
+      493,
+      476,
+      511,
+      518,
+      503,
+      512,
+      520,
+      505,
+      498,
+      471,
+      521,
+      478,
+      523,
+      524,
+      518,
+      491
+    ]
+  },
+  "sapkaKotasi": {
+    "sifir": 0.3048,
+    "bir": 0.59725,
+    "iki": 0.09795
+  },
+  "tablaDenemesi": {
+    "2": 9998,
+    "3": 2
+  },
+  "havuzDenemesi": {
+    "1": 10000
+  },
+  "adayOlma": {
+    "sapkali": {
+      "adet": 20,
+      "ort": 4000,
+      "min": {
+        "id": "k0478",
+        "n": 3909
+      },
+      "max": {
+        "id": "k0194",
+        "n": 4107
+      },
+      "oranMinMax": 1.05
+    },
+    "diger": {
+      "adet": 480,
+      "ort": 4000,
+      "min": {
+        "id": "k0267",
+        "n": 3828
+      },
+      "max": {
+        "id": "k0419",
+        "n": 4137
+      },
+      "oranMinMax": 1.08
+    }
+  },
+  "tablayaGirme": {
+    "sapkali": {
+      "adet": 20,
+      "ort": 793.1,
+      "min": {
+        "id": "k0277",
+        "n": 753
+      },
+      "max": {
+        "id": "k0405",
+        "n": 849
+      },
+      "oranMinMax": 1.13
+    },
+    "diger": {
+      "adet": 480,
+      "ort": 800.3,
+      "min": {
+        "id": "k0449",
+        "n": 690
+      },
+      "max": {
+        "id": "k0138",
+        "n": 921
+      },
+      "oranMinMax": 1.33
+    }
+  },
+  "hedefOlma": {
+    "sapkali": {
+      "adet": 20,
+      "ort": 40.7,
+      "min": {
+        "id": "k0277",
+        "n": 30
+      },
+      "max": {
+        "id": "k0340",
+        "n": 49
+      },
+      "oranMinMax": 1.63
+    },
+    "diger": {
+      "adet": 480,
+      "ort": 40,
+      "min": {
+        "id": "k0030",
+        "n": 24
+      },
+      "max": {
+        "id": "k0415",
+        "n": 62
+      },
+      "oranMinMax": 2.58
+    }
+  },
+  "secimOrani": {
+    "gozluk": {
+      "tablada": 0.4042,
+      "katalogda": 0.4,
+      "oran": 1.01
+    },
+    "yuvarlakGozluk": {
+      "tablada": 0.2033,
+      "katalogda": 0.2,
+      "oran": 1.016
+    },
+    "yuzKili": {
+      "tablada": 0.3079,
+      "katalogda": 0.3,
+      "oran": 1.026
+    },
+    "kupe": {
+      "tablada": 0.3043,
+      "katalogda": 0.3,
+      "oran": 1.014
+    },
+    "gomlek": {
+      "tablada": 0.3956,
+      "katalogda": 0.4,
+      "oran": 0.989
+    },
+    "sapka": {
+      "tablada": 0.0397,
+      "katalogda": 0.04,
+      "oran": 0.991
+    },
+    "kel": {
+      "tablada": 0.0721,
+      "katalogda": 0.07,
+      "oran": 1.03
+    }
+  }
+}
