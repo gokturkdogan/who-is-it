@@ -13,6 +13,12 @@ export interface OyunYaniti {
   katilabilir: boolean
 }
 
+/** Kayıp yanıtta aynı komutu birebir aynı gövdeyle yeniden göndermek için. */
+export interface KomutSecenegi {
+  requestId?: string
+  revision?: number
+}
+
 export class OyunHatasi extends Error {
   readonly kod: string
   constructor(kod: string) {
@@ -24,7 +30,9 @@ export class OyunHatasi extends Error {
 /** Görünümün tek veri kaynağı. Faz 06'da gerçek API aynı arayüzle bağlanır. */
 export interface OyunIstemcisi {
   gorunumAl(): Promise<OyunYaniti>
-  komut(k: IstemciKomutu): Promise<OyunYaniti>
+  komut(k: IstemciKomutu, secenek?: KomutSecenegi): Promise<OyunYaniti>
+  /** Son bilinen sürüm (dayanak). */
+  readonly surum: number
 }
 
 /** YALNIZ GELİŞTİRME: /lab-api üzerindeki bellek içi hakem. Üretimde bu rotalar yoktur. */
@@ -43,8 +51,14 @@ export function labIstemcisi(odaId: string, oturum: string): OyunIstemcisi {
     }
     return await yanit.json() as OyunYaniti
   }
+  let surum = 0
+  const sakla = (y: OyunYaniti) => {
+    surum = y.gorunum?.oda.surum ?? surum
+    return y
+  }
   return {
-    gorunumAl: () => istek(''),
-    komut: k => istek('/komut', k)
+    gorunumAl: async () => sakla(await istek('')),
+    komut: async k => sakla(await istek('/komut', k)),
+    get surum() { return surum }
   }
 }

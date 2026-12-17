@@ -1,6 +1,6 @@
 import type { OyuncuGorunumu } from '#shared/gorunum'
 import { OyunHatasi } from './istemci'
-import type { IstemciKomutu, OyunIstemcisi, OyunYaniti } from './istemci'
+import type { IstemciKomutu, KomutSecenegi, OyunIstemcisi, OyunYaniti } from './istemci'
 
 const BASLIK = { 'content-type': 'application/json', 'x-kim-sakli': '1' }
 
@@ -43,8 +43,9 @@ export function apiIstemcisi(odaId: string): OyunIstemcisi {
   let son: { revision: number, gorunum: OyuncuGorunumu | null } | null = null
   const yol = `/api/rooms/${encodeURIComponent(odaId)}`
   const yanit = (r: { revision: number, gorunum: OyuncuGorunumu | null }): OyunYaniti => {
-    son = r
-    return { gorunum: r.gorunum, katilabilir: false }
+    // Gecikmiş eski yanıt son durumu ezmez.
+    if (!son || r.revision >= son.revision) son = r
+    return { gorunum: son.gorunum, katilabilir: false }
   }
   return {
     async gorunumAl() {
@@ -58,10 +59,18 @@ export function apiIstemcisi(odaId: string): OyunIstemcisi {
       if (veri.degismedi && son) return { gorunum: son.gorunum, katilabilir: false }
       return yanit({ revision: veri.revision, gorunum: veri.gorunum ?? null })
     },
-    async komut(k: IstemciKomutu) {
+    get surum() {
+      return son?.revision ?? 0
+    },
+    async komut(k: IstemciKomutu, secenek: KomutSecenegi = {}) {
       if (k.tur === 'katil') throw new OyunHatasi('davet-gerekli')
+      let ilk = true
       const gonder = async () => {
-        const govde: Record<string, unknown> = { requestId: istekKimligi(), revision: son?.revision ?? 1, tur: k.tur }
+        // İlk deneme verilen requestId/revision ile (kayıp yanıt uzlaşması); otomatik yeniden deneme yenisiyle.
+        const requestId = ilk && secenek.requestId ? secenek.requestId : istekKimligi()
+        const revision = ilk && secenek.revision ? secenek.revision : (son?.revision ?? 1)
+        ilk = false
+        const govde: Record<string, unknown> = { requestId, revision, tur: k.tur }
         if ('elId' in k) govde.handId = k.elId
         if ('kapali' in k) govde.kapali = k.kapali
         if ('aday' in k) govde.aday = k.aday

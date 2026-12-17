@@ -1,10 +1,10 @@
 <script setup lang="ts">
 import type { OyunIstemcisi } from '~/oyun/istemci'
 
-const props = defineProps<{ istemci: OyunIstemcisi, davet?: string }>()
+const props = defineProps<{ istemci: OyunIstemcisi, anahtar: string }>()
 
-const o = useOyun(props.istemci)
-const { gorunum, el, mod, taslak, siraBende, acikSayisi, hepsiKapali, tahminAdayi, incelenen, uyari, duyuru, gonderiliyor } = o
+const o = useOyun(props.istemci, props.anahtar)
+const { gorunum, el, mod, taslak, siraBende, acikSayisi, hepsiKapali, tahminAdayi, incelenen, uyari, duyuru, gonderiliyor, bitti, bekleyenVar } = o
 
 const webgl2 = ref(true)
 const gizliAcik = ref(false)
@@ -107,6 +107,12 @@ onBeforeUnmount(() => {
       <p>Kim Saklı? için WebGL2 gerekir. Telefonunun güncel Safari veya Chrome sürümüyle tekrar dene. Donanım hızlandırma kapalıysa aç.</p>
     </section>
 
+    <section v-else-if="bitti" class="panel">
+      <h1>Odanın süresi doldu</h1>
+      <p>Bu oda artık kullanılamıyor. Sonuç uydurulmaz; yeni bir oda kurabilirsin.</p>
+      <NuxtLink to="/" class="eylem eylem--ana">Yeni oda</NuxtLink>
+    </section>
+
     <section v-else-if="!o.yuklendi.value" class="panel" role="status">
       <p>Oda yükleniyor…</p>
     </section>
@@ -198,13 +204,16 @@ onBeforeUnmount(() => {
           >
             Karakterime bak
           </button>
-          <template v-if="mod === 'tahmin'">
+          <template v-if="bekleyenVar && !gonderiliyor">
+            <button type="button" class="eylem eylem--ana dugme--genis" @click="o.tekrarDene">Tekrar dene</button>
+          </template>
+          <template v-else-if="mod === 'tahmin'">
             <button type="button" class="dugme" @click="o.vazgec">Vazgeç</button>
           </template>
           <template v-else>
-            <button type="button" class="dugme" :disabled="!siraBende || !o.geriYigini.value.length" @click="o.geriAl">Geri al</button>
-            <button type="button" class="dugme" :disabled="!siraBende || hepsiKapali" @click="modDegistir('tahmin')">Tahmin et</button>
-            <button type="button" class="eylem eylem--ana dugme--genis" :disabled="!siraBende || gonderiliyor" @click="o.siraVer">Sırayı ver</button>
+            <button type="button" class="dugme" :disabled="!siraBende || gonderiliyor || !o.geriYigini.value.length" @click="o.geriAl">Geri al</button>
+            <button type="button" class="dugme" :disabled="!siraBende || gonderiliyor || hepsiKapali" @click="modDegistir('tahmin')">Tahmin et</button>
+            <button type="button" class="eylem eylem--ana dugme--genis" :disabled="!siraBende || gonderiliyor" :aria-busy="gonderiliyor" @click="o.siraVer">{{ gonderiliyor ? 'Gönderiliyor…' : 'Sırayı ver' }}</button>
           </template>
         </template>
         <template v-else>

@@ -12,7 +12,7 @@ const istemci = labIstemcisi(oda, oturum)
 
 <template>
   <ClientOnly>
-    <OyunEkrani :istemci="istemci">
+    <OyunEkrani :istemci="istemci" :anahtar="`lab-${oda}`">
       <template #davet>
         <p v-if="davet" class="lab-not">Yerel deneme: ikinci görünümü <a :href="davet" target="_blank" rel="noopener">yeni sekmede aç</a>.</p>
       </template>

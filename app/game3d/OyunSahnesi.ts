@@ -10,7 +10,8 @@ import { RoomEnvironment } from 'three/addons/environments/RoomEnvironment.js'
 
 export interface SahneKart { id: string, tabla: string, yakin: string }
 /** Canvas'a göre CSS piksel cinsinden kart dikdörtgeni. HTML düğmeleri bununla hizalanır. */
-export interface YuvaKutusu { id: string, x: number, y: number, w: number, h: number }
+/** eksik: model yüklenemedi; kart yalnız adla oynanabilir kalır (sahte portre gösterilmez). */
+export interface YuvaKutusu { id: string, x: number, y: number, w: number, h: number, eksik: boolean }
 export type Yerlesim = 'dikey' | 'yatay' | 'serit'
 
 const KART = { w: 0.9, h: 1.12, d: 0.035 }
@@ -26,6 +27,7 @@ interface Yuva {
   bustOlcek: number
   hedef: number
   ilerleme: number
+  eksik: boolean
 }
 
 function sembolDokusu(): CanvasTexture {
@@ -180,7 +182,11 @@ export class OyunSahnesi {
     const anahtar = kartlar.map(k => k.id).join(',')
     if (anahtar === this.anahtar) return
     this.anahtar = anahtar
-    const modeller = await Promise.all(kartlar.map(k => this.yukle(k.tabla)))
+    // Yüklenemeyen model oyunu durdurmaz: kart boş kalır, adla oynanır.
+    const modeller = await Promise.all(kartlar.map(k => this.yukle(k.tabla).catch(() => {
+      this.onbellek.delete(k.tabla)
+      return null
+    })))
     if (anahtar !== this.anahtar) return
     for (const y of this.yuvalar) this.izgara.remove(y.mentese)
     // Önceki elin kullanılmayan modellerini bırak.
@@ -196,15 +202,18 @@ export class OyunSahnesi {
       const mentese = new Group()
       const kart = new Mesh(this.kartGeo, this.kartMat)
       kart.position.set(0, KART.h / 2, 0)
-      const bust = modeller[i]!.scene.clone()
-      const kutu = new Box3().setFromObject(bust)
-      const boyut = kutu.getSize(new Vector3())
-      const olcek = Math.min((KART.w * 0.96) / boyut.x, (KART.h * 0.94) / boyut.y)
-      bust.scale.setScalar(olcek)
+      const model = modeller[i]
+      const bust: Object3D = model ? model.scene.clone() : new Group()
+      let olcek = 1
+      if (model) {
+        const boyut = new Box3().setFromObject(bust).getSize(new Vector3())
+        olcek = Math.min((KART.w * 0.96) / boyut.x, (KART.h * 0.94) / boyut.y)
+        bust.scale.setScalar(olcek)
+      }
       bust.position.set(0, 0.01, KART.d / 2 + 0.005)
       mentese.add(kart, bust)
       this.izgara.add(mentese)
-      return { id: k.id, mentese, bust, bustOlcek: olcek, hedef: 0, ilerleme: 0 }
+      return { id: k.id, mentese, bust, bustOlcek: olcek, hedef: 0, ilerleme: 0, eksik: !model }
     })
     this.sembolMesh.count = this.golgeMesh.count = this.yuvalar.length
     this.yerlestir()
@@ -229,8 +238,11 @@ export class OyunSahnesi {
     }
     this.odakAcik = true
     this.odakDonus = this.odakHedef = 0
-    const gltf = await this.yukle(kart.yakin)
-    if (istek !== this.odakIstegi) return
+    const gltf = await this.yukle(kart.yakin).catch(() => {
+      this.onbellek.delete(kart.yakin)
+      return null
+    })
+    if (istek !== this.odakIstegi || !gltf) return
     const bust = gltf.scene.clone()
     this.odakKok.add(bust)
     this.odakKok.rotation.y = 0
@@ -320,7 +332,7 @@ export class OyunSahnesi {
       const ys = noktalar.map(n => (1 - n.y) / 2 * h)
       const x = Math.min(...xs)
       const yy = Math.min(...ys)
-      return { id: y.id, x, y: yy, w: Math.max(...xs) - x, h: Math.max(...ys) - yy }
+      return { id: y.id, x, y: yy, w: Math.max(...xs) - x, h: Math.max(...ys) - yy, eksik: y.eksik }
     })
     this.onKutular(kutular, this.yerlesim)
   }

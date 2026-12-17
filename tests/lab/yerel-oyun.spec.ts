@@ -15,7 +15,7 @@ async function gorunumAc(browser: Browser, url: string, kullan: Record<string, u
 
 const tablaHazir = (s: Page) => expect(s.locator('.tabla[data-hazir="true"]')).toBeVisible({ timeout: 90_000 })
 async function sakin(s: Page) {
-  await s.waitForFunction(() => !(window as unknown as { __oyunTabla?: { hareketli: () => boolean } }).__oyunTabla?.hareketli(), null, { timeout: 5000 })
+  await s.waitForFunction(() => !(window as unknown as { __oyunTabla?: { hareketli: () => boolean } }).__oyunTabla?.hareketli(), null, { timeout: 8000 })
   await s.waitForTimeout(80)
 }
 const yuvalar = (s: Page) => s.locator('.yuva')
@@ -111,7 +111,7 @@ test('yerel oyun: tam el, inceleme, kurallar, tahmin ve tekrar oyna', async ({ b
   // Sırayı ver: rakipte sıra açılır, kapatmalar yalnız sahibinde görünür.
   await aktif.getByRole('button', { name: 'Sırayı ver' }).click()
   await expect(durum(aktif)).toContainText('Arkadaşın düşünüyor')
-  await expect(durum(pasif)).toContainText('Sıra sende', { timeout: 5000 })
+  await expect(durum(pasif)).toContainText('Sıra sende', { timeout: 8000 })
   expect(await kapaliSayisi(pasif)).toBe(0)
   expect(await kapaliSayisi(aktif)).toBe(5)
 
@@ -134,7 +134,7 @@ test('yerel oyun: tam el, inceleme, kurallar, tahmin ve tekrar oyna', async ({ b
   await dokun(pasif, yuvalar(pasif).nth(9))
   await pasif.getByRole('alertdialog').getByRole('button', { name: /^Evet/ }).click()
   await expect(durum(pasif)).toHaveText(/Kazandın!|Arkadaşın kazandı/)
-  await expect(durum(aktif)).toHaveText(/Kazandın!|Arkadaşın kazandı/, { timeout: 5000 })
+  await expect(durum(aktif)).toHaveText(/Kazandın!|Arkadaşın kazandı/, { timeout: 8000 })
   const pasifKazandi = (await durum(pasif).textContent())!.includes('Kazandın!')
   await expect(durum(aktif)).toHaveText(pasifKazandi ? 'Arkadaşın kazandı' : 'Kazandın!')
   await pasif.waitForTimeout(500)
@@ -146,8 +146,8 @@ test('yerel oyun: tam el, inceleme, kurallar, tahmin ve tekrar oyna', async ({ b
   await aktif.getByRole('button', { name: 'Tekrar oyna' }).click()
   await Promise.all([tablaHazir(A), tablaHazir(B)])
   // İlk eli 'aktif' başlattı; yeni eli diğer oyuncu başlatır.
-  await expect(durum(aktif)).toContainText('Arkadaşın düşünüyor', { timeout: 5000 })
-  await expect(durum(pasif)).toContainText('Sıra sende', { timeout: 5000 })
+  await expect(durum(aktif)).toContainText('Arkadaşın düşünüyor', { timeout: 8000 })
+  await expect(durum(pasif)).toContainText('Sıra sende', { timeout: 8000 })
   expect(await kapaliSayisi(aktif)).toBe(0)
   expect(await kapaliSayisi(pasif)).toBe(0)
   await sakin(pasif)

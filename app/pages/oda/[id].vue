@@ -10,7 +10,7 @@ const istemci = import.meta.client ? apiIstemcisi(odaId) : null
 
 <template>
   <ClientOnly>
-    <OyunEkrani v-if="istemci" :istemci="istemci">
+    <OyunEkrani v-if="istemci" :istemci="istemci" :anahtar="odaId">
       <template #davet>
         <OyunDavetPaneli :oda-id="odaId" />
       </template>

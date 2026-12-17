@@ -120,3 +120,14 @@ DB, oturum, oda, yayın hesabı ve 3B sahne sonraki fazlarda. Bu fazda hesap vey
 | İstek sınırı: yazmalarda Postgres sabit pencere (çok örnek), durum sorgusunda örnek içi bellek | Kur: oturum 6/10 dk, IP 60; katıl: oturum 10, IP 30; davet: 10; aksiyon: 90/dk; durum: 300/dk. Aynı Wi-Fi'daki iki oyuncu oturumla ayrılır. |
 | Güvenlik başlıkları: no-referrer, nosniff, SAMEORIGIN; /api `private, no-store`, `Vary: Cookie` | Oda içeriği SSR'a ve Nuxt yüküne girmez (yalnız istemci). |
 | QR yerel (uqr 0.1.3, MIT) | İçerik hiçbir servise gönderilmez; e2e ağ denetimi. |
+
+## Faz 07 · İki telefon ve kopmalar
+
+| Karar | Gerekçe |
+|---|---|
+| Tek durum izleyici (`useOyun`) | Lobi ve rakip sırası 1,5–2 sn, kendi sıram 8–12 sn, sonuç/rövanş 3–5 sn. Küçük rastgele gecikme, tek uçuşta istek, gizli sekmede durma, dönüşte ve `online` olayında anında sorgu, hatada artan bekleme (en çok 60 sn), 410'da durma. |
+| Eski yanıt koruması | Sürümü daha küçük yanıt hem istemcide hem bileşende yok sayılır. |
+| Taslak `sessionStorage` (`ks:taslak:<oda>`) | Yalnız kapalı aday kimlikleri. Oda, el, koltuk ve dayanak sürüm eşleşmezse silinir. Gizli karakter veya belirteç yazılmaz. |
+| Bekleyen komut (`ks:bekleyen:<oda>`) | Devir ve tahmin aynı requestId ve aynı gövdeyle uzlaşır (ağ hatası, yenileme, bağlantı dönüşü). Sıra zaten değiştiyse yeniden gönderilmez. |
+| Gönderim sırasında eylem kilidi | Onay gelmeden sonuç gösterilmez. İki sekmeden eski taslak 409 ile reddedilir. |
+| Model yüklenemezse kart düz kalır, adla oynanır | Sahte portre yok. Ağ hatasında ve onaylı model yokken oyun sürer. |

@@ -144,6 +144,7 @@ onBeforeUnmount(() => {
           {{ ad(k.id) }}
         </span>
         <span v-if="gecici(k.id)" class="yuva__gecici" aria-hidden="true" title="Geçici model">G</span>
+        <span v-if="k.eksik && !kapali.has(k.id)" class="yuva__eksik" aria-hidden="true">görsel yüklenemedi</span>
       </button>
     </div>
     <div
@@ -253,6 +254,18 @@ onBeforeUnmount(() => {
   font-size: 0.55rem;
   font-weight: 900;
   line-height: 0.9rem;
+}
+
+.yuva__eksik {
+  position: absolute;
+  top: 40%;
+  left: 0;
+  right: 0;
+  color: var(--yazi);
+  font-size: 0.6rem;
+  font-weight: 700;
+  text-align: center;
+  white-space: normal;
 }
 
 .tabla__odak {
