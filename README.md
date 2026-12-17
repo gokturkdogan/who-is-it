@@ -21,11 +21,23 @@ pnpm dev                                # http://localhost:3000
 | `pnpm test:e2e` | Derleyip 390×844 ve 360×740 mobil Chromium ile Playwright testleri |
 | `pnpm dev` | Geliştirme sunucusu |
 | `pnpm test:lab` | Yerel oyun akışı, 4 ekran boyutu (dev sunucusu, `/lab/yerel`) |
+| `pnpm test:db` | PostgreSQL entegrasyon ve yarış testleri (`DATABASE_URL_TEST`, yerel) |
+| `pnpm db:migrate` / `db:clean` | Migration'ı direct adresle uygular / süresi geçen kayıtları temizler |
 | `pnpm test:deal` | 10.000 el dağıtım testi ve rapor (`docs/ilerleme/kanit/02`) |
 | `pnpm catalog:build` / `catalog:check` | 500 tariflik kataloğu üretir / güncelliğini denetler |
 | `pnpm models:setup` | Blender MPFB eklentisi ve CC0 varlık paketini hazırlar (Blender 5.3 gerekir) |
 | `pnpm models:lab` | Faz 01 deneme büstlerini üretir, `/lab/portre` (yalnız dev) |
 | `pnpm models:measure` | Lab ölçümü ve kanıt görüntüleri (masaüstü Chromium) |
+
+### Yerel PostgreSQL
+
+`.env.example` dosyasını `.env.local` olarak kopyala ve değerleri doldur. Yerel deneme için izole konteyner:
+
+```bash
+docker start kimsakli-pg   # ilk kurulum için docs/ilerleme/05.md
+pnpm db:migrate            # konteyner verisi geçicidir (tmpfs); her başlatmada yeniden uygula
+pnpm test:db
+```
 
 Kararlar: [docs/kararlar.md](docs/kararlar.md) · Varlıklar: [docs/varliklar.md](docs/varliklar.md).
 

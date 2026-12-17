@@ -1,5 +1,6 @@
 # Kim Saklı?
-Son: Faz 04 GEÇTİ (simülasyon). Tek canvas 3B tabla, menteşe, inceleme, tahmin onayı, sonuç, rövanş. /lab/yerel iki izole görünümle tam el; test:lab 4 boyutta geçti. Üretimde sahte sunucu yok (e2e 404).
-Açık iş: telefon testi, onaylı modeller ve malzeme atlası (~225 çağrı), gerçek API/oturum (Faz 06), Faz 01 görsel onayı.
-Karar: OyunIstemcisi arayüzü; HTML düğmeler izdüşümle hizalı; kapatma taslak + tek komut.
-Sıradaki komut `/kim-sakli 05`.
+Son: Faz 05 GEÇTİ (yerel PostgreSQL 17). Drizzle+pg, migration, FOR UPDATE + işlem kimliği + sürüm tek transaction. test:db 12/12: tek koltuk kazananı, tek devir, güvenli tekrar, rollback. Neon denenmedi.
+Açık iş: Neon doğrulama, API/oturum (Faz 06), zamanlanmış db:clean, telefon testi, onaylı modeller.
+Karar: JSONB yalnız el verisi; koltuk room_players'ta; DB saati; süre 15 dk/2 sa/20 dk; davet tek kullanım.
+Yerel DB: docker kimsakli-pg (tmpfs), .env.local.
+Sıradaki komut `/kim-sakli 06`.

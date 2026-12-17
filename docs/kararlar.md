@@ -90,3 +90,17 @@ DB, oturum, oda, yayın hesabı ve 3B sahne sonraki fazlarda. Bu fazda hesap vey
 | Kapatma yerel taslak + çok adımlı geri al; devir/tahminde tek komut | Sıra dışındayken kural kilidi, inceleme serbest. |
 | Uzun basış 450 ms, hareket eşiği 10 px, pointercancel iptal | Yanlış kapama yok; tahmin modunda dokunuş kapatmaz. |
 | Geçici modeller yalnız dev'de "G" ve uyarı bandıyla işaretli | `CizimTanimi.model.onayli`. |
+
+## Faz 05 · PostgreSQL ve eşzamanlılık
+
+| Karar | Gerekçe |
+|---|---|
+| Drizzle 0.45.4 + pg 8.23.1, havuz `max: 3`, `statement_timeout` 5 sn, `idle_in_transaction_session_timeout` 10 sn | Sunucusuz örnek başına küçük havuz; yarıda kalan işlem kilidi tutmaz. |
+| Uygulama `DATABASE_URL` (Neon pooled), migration `DATABASE_URL_DIRECT` (`pnpm db:migrate`) | Pooler üzerinden DDL yok. |
+| Tek doğruluk kaynağı: aşama/sürüm/süre kolonlarda, el verisi JSONB'de, koltuk/hazır/rövanş `room_players`'ta | Hakem durumu her işlemde bunlardan kurulur; JSONB okurken şemayla doğrulanır. |
+| DB kısıtları: (oda, koltuk) PK, (oda, oturum özeti) tekil, odada tek açık davet, (oda, işlem kimliği) PK | Yarışta son savunma veritabanı. |
+| Komut: tek transaction, aynı istemci, `FOR UPDATE`, işlem kimliği + gövde özeti, beklenen sürüm, hakem, birlikte yazım | Aynı istek tekrarında ikinci uygulama yok; farklı gövde `islem-kimligi-cakismasi`. Ham durum saklanmaz. |
+| Zaman veritabanı saatinden | Farklı örneklerin saat farkı süreleri etkilemez. |
+| Süreler: bekleme/hazırlık 15 dk, oyun 2 sa (son geçerli işlemden), sonuç 20 dk | Okuma süreyi uzatmaz; süresi biten her okuma ve yazmada reddedilir. |
+| Temizlik: `pnpm db:clean`, `bitis` indeksli, 500'lük `SKIP LOCKED` grupları, 60 dk pay | Yinelenebilir; eşzamanlı çalışabilir. Zamanlanmış çalıştırma yayın fazında. |
+| Katılım tek kullanımlık davetle; yenilenince eski davet silinir | Davet ve oturum ayrı; yalnız özetler saklanır. |
