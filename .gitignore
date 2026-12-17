@@ -466,3 +466,7 @@ __pycache__/
 *.blend[0-9]
 /tools/characters/cache/
 /tools/characters/output/
+
+# Nuxt / Nitro (Faz 00)
+.data/
+.eslintcache

@@ -1,0 +1,135 @@
+/* Ürün paleti ve temel düzen. UI kütüphanesi yok. */
+:root {
+  --renk-petrol: #103d40;
+  --renk-fildisi: #fff5e1;
+  --renk-mercan: #f16c50;
+  --renk-kayisi: #ffca64;
+  --renk-murekkep: #122c30;
+
+  --zemin: var(--renk-petrol);
+  --yuzey: var(--renk-fildisi);
+  --yazi: var(--renk-murekkep);
+  --yazi-acik: var(--renk-fildisi);
+  --eylem: var(--renk-mercan);
+  --eylem-yazi: var(--renk-murekkep);
+  --vurgu: var(--renk-kayisi);
+  --odak: var(--renk-kayisi);
+
+  --yazi-tipi: 'Nunito Variable', system-ui, -apple-system, 'Segoe UI', Roboto, sans-serif;
+  --yaricap: 1.25rem;
+  --dokunma: 44px;
+  --gecis: 160ms ease-out;
+
+  --guvenli-ust: env(safe-area-inset-top, 0px);
+  --guvenli-sag: env(safe-area-inset-right, 0px);
+  --guvenli-alt: env(safe-area-inset-bottom, 0px);
+  --guvenli-sol: env(safe-area-inset-left, 0px);
+
+  color-scheme: light;
+  font-family: var(--yazi-tipi);
+  line-height: 1.5;
+  -webkit-text-size-adjust: 100%;
+  text-size-adjust: 100%;
+}
+
+*,
+*::before,
+*::after {
+  box-sizing: border-box;
+}
+
+html,
+body {
+  margin: 0;
+  background: var(--zemin);
+  color: var(--yazi-acik);
+}
+
+body {
+  min-height: 100vh;
+  min-height: 100dvh;
+  -webkit-tap-highlight-color: transparent;
+}
+
+#__nuxt {
+  min-height: inherit;
+}
+
+.sayfa {
+  display: flex;
+  flex-direction: column;
+  min-height: 100vh;
+  min-height: 100dvh;
+  padding:
+    calc(1rem + var(--guvenli-ust))
+    calc(1rem + var(--guvenli-sag))
+    calc(1rem + var(--guvenli-alt))
+    calc(1rem + var(--guvenli-sol));
+}
+
+h1,
+h2,
+p {
+  margin: 0;
+}
+
+a {
+  color: inherit;
+}
+
+:focus-visible {
+  outline: 3px solid var(--odak);
+  outline-offset: 3px;
+}
+
+.eylem {
+  display: inline-flex;
+  align-items: center;
+  justify-content: center;
+  min-height: var(--dokunma);
+  min-width: var(--dokunma);
+  padding: 0.75rem 1.5rem;
+  border: 0;
+  border-radius: 999px;
+  font: inherit;
+  font-weight: 800;
+  font-size: 1.125rem;
+  text-decoration: none;
+  cursor: pointer;
+  transition: transform var(--gecis), filter var(--gecis);
+}
+
+.eylem:active {
+  transform: scale(0.97);
+}
+
+.eylem--ana {
+  background: var(--eylem);
+  color: var(--eylem-yazi);
+}
+
+.eylem--ikincil {
+  background: transparent;
+  color: var(--yazi-acik);
+  box-shadow: inset 0 0 0 2px currentcolor;
+}
+
+.gizli-metin {
+  position: absolute;
+  width: 1px;
+  height: 1px;
+  overflow: hidden;
+  clip-path: inset(50%);
+  white-space: nowrap;
+}
+
+@media (prefers-reduced-motion: reduce) {
+  *,
+  *::before,
+  *::after {
+    animation-duration: 0.01ms !important;
+    animation-iteration-count: 1 !important;
+    transition-duration: 0.01ms !important;
+    scroll-behavior: auto !important;
+  }
+}

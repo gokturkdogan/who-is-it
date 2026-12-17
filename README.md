@@ -2,7 +2,26 @@
 
 İki oyuncu, iki telefon ve gizli birer yüz. Soru ve cevaplar yüz yüze söylenir. Oyuncular 3B tablada kartları kapatır, sırayı devreder ve kesin tahmin yapar.
 
-Bu depo **Faz 00 öncesi** başlangıç paketidir. Claude Code ayarları, 14 faz, proje komutları ve çevrimdışı dağıtım deneyi hazırdır. Nuxt uygulaması 00’da kurulur. Üretim modelleri ve canlı yayın daha sonraki fazlardadır.
+Faz 00 tamam: Nuxt 4 temeli, ana ekran, `/api/health` ve test komutları kurulu. Claude Code ayarları, 14 faz ve çevrimdışı dağıtım deneyi yerinde. Üretim modelleri, oda sunucusu ve canlı yayın sonraki fazlardadır.
+
+## Geliştirme
+
+Gerekenler: Node 24 (`.nvmrc`), pnpm 10.28 (`packageManager` alanı, `corepack enable` ile).
+
+```bash
+pnpm install --frozen-lockfile
+pnpm exec playwright install chromium   # yalnız ilk e2e öncesi
+pnpm dev                                # http://localhost:3000
+```
+
+| Komut | İşlev |
+|---|---|
+| `pnpm check` | ESLint, Nuxt typecheck ve Vitest birim testleri |
+| `pnpm build` | Üretim derlemesi (`.output/`) |
+| `pnpm test:e2e` | Derleyip 390×844 ve 360×740 mobil Chromium ile Playwright testleri |
+| `pnpm dev` | Geliştirme sunucusu |
+
+Kararlar: [docs/kararlar.md](docs/kararlar.md).
 
 ## Başlangıç
 
