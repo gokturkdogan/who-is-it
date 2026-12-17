@@ -1,0 +1,12 @@
+* text=auto
+*.md text eol=lf
+*.mjs text eol=lf
+*.mts text eol=lf
+*.ts text eol=lf
+*.vue text eol=lf
+*.json text eol=lf
+*.sh text eol=lf
+*.glb binary
+*.ktx2 binary
+*.wasm binary
+*.webp binary

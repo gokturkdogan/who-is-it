@@ -1,0 +1,9 @@
+{
+  "$schema": "https://json.schemastore.org/claude-code-settings.json",
+  "autoMemoryEnabled": false,
+  "respectGitignore": true,
+  "bashOutputMaxChars": 6000,
+  "env": {
+    "CLAUDE_CODE_GLOB_NO_IGNORE": "false"
+  }
+}

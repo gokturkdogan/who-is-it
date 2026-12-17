@@ -424,3 +424,45 @@ FodyWeavers.xsd
 
 # Official VS Code C# Dev Kit Extension exclusion
 #*.lscache
+
+# Kim Sakli - Nuxt / Claude Code
+# Yerel ayarlar ve sırlar
+.env
+.env.*
+!.env.example
+!.env.*.example
+*.local
+*.pem
+*.key
+.claude/settings.local.json
+.claude/worktrees/
+.claude/agent-memory-local/
+CLAUDE.local.md
+.vercel/
+.DS_Store
+
+# Nuxt ve bağımlılıklar
+.pnpm-store/
+.nuxt/
+.output/
+.nitro/
+.cache/
+.vite/
+dist/
+*.tsbuildinfo
+
+# Test, ölçüm ve geçici çıktı
+coverage/
+test-results/
+playwright-report/
+blob-report/
+tmp/
+__pycache__/
+.venv/
+
+# Ham karakter varlıkları. Optimize public/models ve lisans kayıtları izlenir.
+/assets-source/
+*.blend
+*.blend[0-9]
+/tools/characters/cache/
+/tools/characters/output/
