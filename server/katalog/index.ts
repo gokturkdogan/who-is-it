@@ -14,5 +14,5 @@ export function karakter(id: string): Karakter {
 
 /** İstemciye giden tek biçim. Özellikler, ipuçları, tarif ve haklar dahil edilmez. */
 export function cizimTanimi(k: Karakter): CizimTanimi {
-  return { id: k.id, ad: k.ad, model: { tabla: k.model.lod.tabla, yakin: k.model.lod.yakin }, surum: k.surum }
+  return { id: k.id, ad: k.ad, model: { tabla: k.model.lod.tabla, yakin: k.model.lod.yakin, onayli: k.model.durum === 'onayli' }, surum: k.surum }
 }

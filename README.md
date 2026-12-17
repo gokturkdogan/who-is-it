@@ -20,6 +20,7 @@ pnpm dev                                # http://localhost:3000
 | `pnpm build` | Üretim derlemesi (`.output/`) |
 | `pnpm test:e2e` | Derleyip 390×844 ve 360×740 mobil Chromium ile Playwright testleri |
 | `pnpm dev` | Geliştirme sunucusu |
+| `pnpm test:lab` | Yerel oyun akışı, 4 ekran boyutu (dev sunucusu, `/lab/yerel`) |
 | `pnpm test:deal` | 10.000 el dağıtım testi ve rapor (`docs/ilerleme/kanit/02`) |
 | `pnpm catalog:build` / `catalog:check` | 500 tariflik kataloğu üretir / güncelliğini denetler |
 | `pnpm models:setup` | Blender MPFB eklentisi ve CC0 varlık paketini hazırlar (Blender 5.3 gerekir) |

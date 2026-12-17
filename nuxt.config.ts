@@ -21,6 +21,8 @@ export default defineNuxtConfig({
   eslint: { config: { stylistic: false } },
   // Lab ekranları yalnız geliştirmede var. Üretim derlemesine rota olarak girmez.
   $production: {
+    // Geliştirme adaptörü, deneme modelleri ve bellek içi oyun deposu üretim derlemesine girmez.
+    nitro: { ignore: ['routes/lab-api/**', 'routes/lab-modeller/**', 'routes/modeller/**', 'lab/**'] },
     hooks: {
       'pages:extend'(sayfalar) {
         const lab = sayfalar.filter(s => s.path.startsWith('/lab'))

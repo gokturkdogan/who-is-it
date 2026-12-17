@@ -77,3 +77,16 @@ DB, oturum, oda, yayın hesabı ve 3B sahne sonraki fazlarda. Bu fazda hesap vey
 | Çift tıklama: katıl, hazır, rövanş tekrarı etkisiz; tekrar devir `sira-sende-degil` | Tek el, tek dağıtım. |
 | Eşzamanlı yazım sürüm karşılaştırmasıyla çözülecek (Faz 06) | Aynı sürüme iki hazır ayrı ayrı dağıtım üretmez. |
 | `oyuncuGorunumu` yalnız listelenen alanlardan | Rakibin hedefi, tablası, kapatmaları, aday havuzu, hamle sayısı yok. Sonuçta iki karakter ve kazanan açılır. |
+
+## Faz 04 · Dokunmatik tabla ve yerel oynanış
+
+| Karar | Gerekçe |
+|---|---|
+| Geliştirme adaptörü: dev'e özel `/lab-api` + bellek içi hakem | Her görünüm kendi `oyuncuGorunumu`'nu alır. `$production.nitro.ignore` ile üretim derlemesine girmez; e2e 404 doğrular. |
+| `OyunIstemcisi` arayüzü | Faz 06'da gerçek API aynı arayüzle bağlanır; UI değişmez. |
+| Tek canvas, 20 yuva; dikey 4×5, yatayda 5×4/10×2 (büyük kart veren) | Tek WebGL bağlamı; inceleme ve gizli yüz aynı renderer'da ayrı sahne. |
+| HTML düğmeler kamera izdüşümüyle hizalanır | Dokunma, odak çerçevesi ve ekran okuyucu gerçek `<button>` üzerinde. |
+| Menteşe: kart öne yatar, büst kartın içine bastırılır, arkadaki sembol açığa çıkar | 200 ms, tabladan geçme yok; azaltılmış harekette anında. |
+| Kapatma yerel taslak + çok adımlı geri al; devir/tahminde tek komut | Sıra dışındayken kural kilidi, inceleme serbest. |
+| Uzun basış 450 ms, hareket eşiği 10 px, pointercancel iptal | Yanlış kapama yok; tahmin modunda dokunuş kapatmaz. |
+| Geçici modeller yalnız dev'de "G" ve uyarı bandıyla işaretli | `CizimTanimi.model.onayli`. |

@@ -16,6 +16,7 @@
     "typecheck": "nuxt typecheck",
     "test": "vitest run tests/unit",
     "test:e2e": "playwright test",
+    "test:lab": "playwright test -c playwright.lab.config.ts",
     "test:deal": "vitest run tests/dagitim && node tools/dagitim/rapor.ts",
     "check": "pnpm run lint && pnpm run typecheck && pnpm run test",
     "models:setup": "node tools/characters/kur.mjs",

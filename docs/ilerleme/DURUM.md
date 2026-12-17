@@ -1,5 +1,5 @@
 # Kim Saklı?
-Son: Faz 03 GEÇTİ. Saf TS hakem (aşamalar, komutlar, rövanş), oyuncuGorunumu, karşılaştırmalı gizlilik testi iki yönde. check 42 test, build ve 14 e2e geçti.
-Açık iş: Faz 01 görsel onayı ve telefon ölçümü, eksik 3B varlıklar, eşzamanlı yazım için sürüm karşılaştırmalı kalıcılık (Faz 06).
-Karar: Dağıtım ayrı etki; kimlik yalnız oturumdan; görünüm izinli alanlardan; hata atomik.
-Sıradaki komut `/kim-sakli 04`.
+Son: Faz 04 GEÇTİ (simülasyon). Tek canvas 3B tabla, menteşe, inceleme, tahmin onayı, sonuç, rövanş. /lab/yerel iki izole görünümle tam el; test:lab 4 boyutta geçti. Üretimde sahte sunucu yok (e2e 404).
+Açık iş: telefon testi, onaylı modeller ve malzeme atlası (~225 çağrı), gerçek API/oturum (Faz 06), Faz 01 görsel onayı.
+Karar: OyunIstemcisi arayüzü; HTML düğmeler izdüşümle hizalı; kapatma taslak + tek komut.
+Sıradaki komut `/kim-sakli 05`.

@@ -2,7 +2,8 @@
 export interface CizimTanimi {
   id: string
   ad: string
-  model: { tabla: string, yakin: string }
+  /** onayli=false: üretim modeli henüz yok (yalnız geliştirmede geçici modelle gösterilir). */
+  model: { tabla: string, yakin: string, onayli: boolean }
   surum: string
 }
 
