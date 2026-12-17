@@ -1,0 +1,461 @@
+{
+ "kaynak": "makehuman_system_assets_cc0.zip sha256 b542127a8e25547c7c29c19f2d1d2adb9a664c80396ecd694095dbc8028a0107 + MPFB 2.0.18 data",
+ "dosyalar": [
+  {
+   "dosya": "clothes/fedora01/fedora.mhmat",
+   "sha256": "8d51b0a5d6d6e813d2af195261ad0a53e99bf4a52f91987b74b32941308820c5"
+  },
+  {
+   "dosya": "clothes/fedora01/fedora.obj",
+   "sha256": "09653260c082e2039f11b41615d6b59a7609d134aae3e2bfcf95da3ed555303c"
+  },
+  {
+   "dosya": "clothes/fedora01/fedora01.mhclo",
+   "sha256": "c3af725d316d7003d2d00fc3d79750edc431f71af9ef539051217a3d308d3b15"
+  },
+  {
+   "dosya": "clothes/fedora01/fedora_diffuse.png",
+   "sha256": "5bd5e7dbf74f630327f8b3d45cd3e475e85088a8f9cf7f9719872a9fc0b0ae7f"
+  },
+  {
+   "dosya": "clothes/fedora01/fedora_normal.png",
+   "sha256": "b0566987c8a0739e04ee15838d07660570c6d73623b4555fe5adcafb86e655f7"
+  },
+  {
+   "dosya": "clothes/female_casualsuit01/female_casualsuit01.mhclo",
+   "sha256": "8a17e4edceeb22ef30ce102ed05fb3463ca0eeb61addc7811f4867fde5963fa4"
+  },
+  {
+   "dosya": "clothes/female_casualsuit01/female_casualsuit01.mhmat",
+   "sha256": "7bef35aade88daf9f4597f3b3c9a45be51cc51caf44012d12ac4e005c8087689"
+  },
+  {
+   "dosya": "clothes/female_casualsuit01/female_casualsuit01.obj",
+   "sha256": "b6cfaf08b291fe10ea312d37e98d5e328eced5828bdb6f96ecac6bf4ababe652"
+  },
+  {
+   "dosya": "clothes/female_casualsuit01/female_casualsuit01_ao.png",
+   "sha256": "f97a31fb02b5f36802a08bfe22bffb1961240d4ecb20059540eec6516d753424"
+  },
+  {
+   "dosya": "clothes/female_casualsuit01/female_casualsuit01_diffuse.png",
+   "sha256": "414d46afa55fba09ad0913484d57df2ba6b597dc8193595a13a12436137dc21b"
+  },
+  {
+   "dosya": "clothes/female_casualsuit01/female_casualsuit01_normal.png",
+   "sha256": "7bff7afbbc3f068e06f69abcddc8c2c9ce667ec181e0f2a918f8af78eba12610"
+  },
+  {
+   "dosya": "clothes/female_elegantsuit01/female_elegantsuit01.mhclo",
+   "sha256": "8ed657dbc49466e6a485993cfdcfd7b6ac30a0f44408dfd38de7a649477d8928"
+  },
+  {
+   "dosya": "clothes/female_elegantsuit01/female_elegantsuit01.mhmat",
+   "sha256": "a0b1708efbff3c4ad96f8e7d8cc27fb1652719549455ce94b89bcf6294cfbed0"
+  },
+  {
+   "dosya": "clothes/female_elegantsuit01/female_elegantsuit01.obj",
+   "sha256": "3b46cef6d63968954dc00c39ede649d76c05e5d36fe9f9c677349c88fd424de9"
+  },
+  {
+   "dosya": "clothes/female_elegantsuit01/female_elegantsuit01_ao.png",
+   "sha256": "0f89546c63ab16e2c1ba0556da7e07264b98b58e6200b043491f92f796b87673"
+  },
+  {
+   "dosya": "clothes/female_elegantsuit01/female_elegantsuit01_diffuse.png",
+   "sha256": "ebe6f2afcbaadbe56d5cee6e00bab45e97ce482f0be0e34491d16ca5f98b38ac"
+  },
+  {
+   "dosya": "clothes/female_elegantsuit01/female_elegantsuit01_normal.png",
+   "sha256": "ae3650bce6678cd67d025ab70e68b22683176aeaabc06d8e5b2129af99c762e9"
+  },
+  {
+   "dosya": "clothes/female_sportsuit01/female_sportsuit01.mhclo",
+   "sha256": "6df057d3116db93afbbbb6d692f92cce84aa16db699f47dd14e825d07c6fd42f"
+  },
+  {
+   "dosya": "clothes/female_sportsuit01/female_sportsuit01.mhmat",
+   "sha256": "1153d5ad8a074f0f02c7102375d6d3ae0b82302b6f3909b5b64609a2d5cfdd6b"
+  },
+  {
+   "dosya": "clothes/female_sportsuit01/female_sportsuit01.obj",
+   "sha256": "fd529bb8dd6a994c1e9a3fb2fd8b236f52c0cc7cebb1f6fd9328953d9df6d6ff"
+  },
+  {
+   "dosya": "clothes/female_sportsuit01/female_sportsuit01_ao.png",
+   "sha256": "6faffbb99e3d20faeaf87cdddece43fee7d6b7262de3e55817545809f0368524"
+  },
+  {
+   "dosya": "clothes/female_sportsuit01/female_sportsuit01_diffuse.png",
+   "sha256": "00910e3e85b3dcf48d1aa827b4c075cdc77689989423ff4f75bc67f2e86cc588"
+  },
+  {
+   "dosya": "clothes/female_sportsuit01/female_sportsuit01_normal.png",
+   "sha256": "2bc78509fc4e74b2346dbb54f7f627644125a41573ee458d624246e337f1d28f"
+  },
+  {
+   "dosya": "clothes/male_casualsuit05/male_casualsuit05.mhclo",
+   "sha256": "df41c9fba3da054e35b964706ad2f8d189e65cc00a45f4a34f65235946f647f0"
+  },
+  {
+   "dosya": "clothes/male_casualsuit05/male_casualsuit05.mhmat",
+   "sha256": "e29fdf895bfc03ebf49f1fcb784cd41cfd8cf95beba4a0a54bc95c084b9b9528"
+  },
+  {
+   "dosya": "clothes/male_casualsuit05/male_casualsuit05.obj",
+   "sha256": "6069dd8b828591c16f74678c235387954775b815b5b77640d24fb7c9541b85c2"
+  },
+  {
+   "dosya": "clothes/male_casualsuit05/male_casualsuit05_ao.png",
+   "sha256": "cf22b778ce3d2c92cf0c5e7eef2bcc2a0d9812e578d4c08a4bb428eb33eacc66"
+  },
+  {
+   "dosya": "clothes/male_casualsuit05/male_casualsuit05_diffuse.png",
+   "sha256": "d4345efe9332c23e9302f5a3bca8c895004be841b5ebea593c96189870e3852a"
+  },
+  {
+   "dosya": "clothes/male_casualsuit05/male_casualsuit05_normal.png",
+   "sha256": "aec19a8fa1988aa178e7ead9f9c0b290fc441ed62ce47d5c4dd611a0037a796c"
+  },
+  {
+   "dosya": "clothes/male_elegantsuit01/male_elegantsuit01.mhclo",
+   "sha256": "6e725b0adac1a07173a14e15207d0b0125d5510455ef6dee756b5fa1c51cccef"
+  },
+  {
+   "dosya": "clothes/male_elegantsuit01/male_elegantsuit01.mhmat",
+   "sha256": "787bc0744174301c9ac0e33da4669bf37df9ac572ce950989f1bc6e71e938adf"
+  },
+  {
+   "dosya": "clothes/male_elegantsuit01/male_elegantsuit01.obj",
+   "sha256": "3f6dfc8c10de6160b1e23aad6b4b201b7651914bf3ea5bc8a8aba03e0c0298ea"
+  },
+  {
+   "dosya": "clothes/male_elegantsuit01/male_elegantsuit01_diffuse.png",
+   "sha256": "eba3c9b662a35f145f28c8932fe96c01db258080daf1a1c09807def5497e3420"
+  },
+  {
+   "dosya": "clothes/male_worksuit01/male_worksuit01.mhclo",
+   "sha256": "77561689f0e9eb13537f67e0582ce4e8b93fc7291ea87f57fd86b38b9114d4e1"
+  },
+  {
+   "dosya": "clothes/male_worksuit01/male_worksuit01.mhmat",
+   "sha256": "9af03afa0f8cf2d24b4fceb0bd0e3c400ae0975b402e0ea491a33fa32c3b560b"
+  },
+  {
+   "dosya": "clothes/male_worksuit01/male_worksuit01.obj",
+   "sha256": "d8ef4bf71aa6bd386958921c17e0eed263ef63abc8b50a2c8be6d482f6e1d3f7"
+  },
+  {
+   "dosya": "clothes/male_worksuit01/male_worksuit01_ao.png",
+   "sha256": "1ed5f23c5efab316b98a295e1be7905009e61603657577eb922b4d1c99c46810"
+  },
+  {
+   "dosya": "clothes/male_worksuit01/male_worksuit01_diffuse.png",
+   "sha256": "4b59b50f7a8a0325c33e86e29f160f59b2385a6f413fccc88287a1c951c39901"
+  },
+  {
+   "dosya": "clothes/male_worksuit01/male_worksuit01_normal.png",
+   "sha256": "53f51fd31ec6760c26d377b250bfcdde84be46953f4c72821892b76d13055073"
+  },
+  {
+   "dosya": "eyebrows/eyebrow001/eyebrow001.mhclo",
+   "sha256": "54c8892c2ba577f4152d779ce1f20f7cd323beb8cbd9cb701796165c221b4f5b"
+  },
+  {
+   "dosya": "eyebrows/eyebrow001/eyebrow001.mhmat",
+   "sha256": "976e5f4f1d3922d7a11c6e2db233f8b4584b068d00619d5749687e81c92d61fc"
+  },
+  {
+   "dosya": "eyebrows/eyebrow001/eyebrow001.obj",
+   "sha256": "88b13146395133f3901715e11706cdfd293e5d6087ad7c5e01efe1485a26b513"
+  },
+  {
+   "dosya": "eyebrows/eyebrow001/eyebrow001.png",
+   "sha256": "9940f7d0b1b223709a19b05156ba6f6e9e4dbdbced02d7574f4d51d72c58967b"
+  },
+  {
+   "dosya": "eyebrows/eyebrow003/eyebrow003.mhclo",
+   "sha256": "43028df55838152be8568eaa9a736746a2581ca327129a443d8d214554448632"
+  },
+  {
+   "dosya": "eyebrows/eyebrow003/eyebrow003.mhmat",
+   "sha256": "91d53fb4fad2927ae412b38aaa8785bb26c6e886be049d5889a276ad3a875ea2"
+  },
+  {
+   "dosya": "eyebrows/eyebrow003/eyebrow003.obj",
+   "sha256": "dda3828f484f877f011fb8c52b75be0d7870561111739ff4cc5c83fb5ac6acd7"
+  },
+  {
+   "dosya": "eyebrows/eyebrow003/eyebrow003.png",
+   "sha256": "e98837d77247f2c11a8259f8b265243b9053ba55683bd70223c668110e7dfb62"
+  },
+  {
+   "dosya": "eyebrows/eyebrow006/eyebrow006.mhclo",
+   "sha256": "3f14073a558605d78deb25b195c6db8c4ef1310ec5f3f230094b01f8cabd01ad"
+  },
+  {
+   "dosya": "eyebrows/eyebrow006/eyebrow006.mhmat",
+   "sha256": "0df50e6595ffdfcd485ba1f3d00f26b341dddb2c8e0df2c31fb72dd141b0df40"
+  },
+  {
+   "dosya": "eyebrows/eyebrow006/eyebrow006.obj",
+   "sha256": "7e3963bde6bc23a629eb78a9f83d050e247a5b1d370885afa0a92dede192cdb1"
+  },
+  {
+   "dosya": "eyebrows/eyebrow006/eyebrow006.png",
+   "sha256": "1f6d34d722ef18e73494e62f2c7f1a933ff58ce75d01fd34de21d178d5afe4d8"
+  },
+  {
+   "dosya": "eyebrows/eyebrow008/eyebrow008.mhclo",
+   "sha256": "2b9de3129344240abbbf19fbcb88c5f29f34ce1b9883229516c7e60f51bed226"
+  },
+  {
+   "dosya": "eyebrows/eyebrow008/eyebrow008.mhmat",
+   "sha256": "02ce64d7fd998268e3b0632d80c455551752a3eef09eba1fca99104eb89e6bdf"
+  },
+  {
+   "dosya": "eyebrows/eyebrow008/eyebrow008.obj",
+   "sha256": "096453e23c6a626ec79045e3c157fc726b678d7d7d957ddc56673aa59c6d34ea"
+  },
+  {
+   "dosya": "eyebrows/eyebrow008/eyebrow008.png",
+   "sha256": "b2243e030ca6e74d402f2ec421262f67773b13e1b9f1930fcca626b5cd8e7d84"
+  },
+  {
+   "dosya": "eyebrows/eyebrow010/eyebrow010.mhclo",
+   "sha256": "f007d2739463323d1398f20e6c77afd683da997956527ce5bc7cf9e56160e81e"
+  },
+  {
+   "dosya": "eyebrows/eyebrow010/eyebrow010.mhmat",
+   "sha256": "5af8c410d415fc33bbb726245350cfd0ac7d6baec4a16ab07a2696c90539bfbb"
+  },
+  {
+   "dosya": "eyebrows/eyebrow010/eyebrow010.obj",
+   "sha256": "db7a9747ffdc534b10de584f2d140f2006cc528ffffb6eff5071fef2ed94dce9"
+  },
+  {
+   "dosya": "eyebrows/eyebrow010/eyebrow010.png",
+   "sha256": "d0aca671c7d51008177a2a607dc8eba3d3e84935375c6fcac2f85841563e44f3"
+  },
+  {
+   "dosya": "eyebrows/eyebrow011/eyebrow011.mhclo",
+   "sha256": "7491fb45352a747bd702fe35f28246bc81bc3ef78e6224e9dcc839ef9d2c52c0"
+  },
+  {
+   "dosya": "eyebrows/eyebrow011/eyebrow011.mhmat",
+   "sha256": "be87ebee9b48d39ded7b3163b2d4b7b4b5f6da65c1e8884f425f5ff2e9c01a01"
+  },
+  {
+   "dosya": "eyebrows/eyebrow011/eyebrow011.obj",
+   "sha256": "cc1154d366466f402e30df8a0e54b679701b3b77850eab72a61727feba86394f"
+  },
+  {
+   "dosya": "eyebrows/eyebrow011/eyebrow011.png",
+   "sha256": "df767b406c6b04388e3bd4dd3ed627307948f5df3dff4e92d860e6b800a1ad07"
+  },
+  {
+   "dosya": "eyelashes/eyelashes01/eyelashes01.mhclo",
+   "sha256": "5a86b29c15649273d723084954b7fa7bf199112571d4f58539b46734d397ee6b"
+  },
+  {
+   "dosya": "eyelashes/eyelashes01/eyelashes01.mhmat",
+   "sha256": "8029c99d94f3d87a1e81825fad6b90eec773ae6955a5b2592222ef237377e190"
+  },
+  {
+   "dosya": "eyelashes/eyelashes01/eyelashes01.obj",
+   "sha256": "f78f5b93fea1946fcae103d32c4f082dd9612a1ec2e7e2f90b03ebe59b0baf20"
+  },
+  {
+   "dosya": "eyelashes/eyelashes01/eyelashes01.png",
+   "sha256": "4b69c0fff2648874460e9caf80c31413c444218a5c50afebc425aeaa65484a35"
+  },
+  {
+   "dosya": "eyelashes/eyelashes02/eyelashes02.mhclo",
+   "sha256": "51b858de6005bf9476035a739a695726b2227b853daf60cbf0f6b5eb9f70628e"
+  },
+  {
+   "dosya": "eyelashes/eyelashes02/eyelashes02.mhmat",
+   "sha256": "b4866317918a984e4a20a1ce67b56e7186da6dc5d5436fe0c36f1f058d7dcc6f"
+  },
+  {
+   "dosya": "eyelashes/eyelashes02/eyelashes02.obj",
+   "sha256": "331595b4e19a179be1fe603edc58ba6d088ab7898007b7e8321428efcbaf2eba"
+  },
+  {
+   "dosya": "eyelashes/eyelashes02/eyelashes02.png",
+   "sha256": "6375eb8934d86d49eb2a37589e179614fb557dd92a772ced11e269ad6d72d79d"
+  },
+  {
+   "dosya": "eyelashes/eyelashes03/eyelashes03.mhclo",
+   "sha256": "d98e0c9b8c7df400fe850952fd7c8471eceeb5814ded4fece8bcceac8e55b2ec"
+  },
+  {
+   "dosya": "eyelashes/eyelashes03/eyelashes03.mhmat",
+   "sha256": "43a571e0a7587c3af38947164f668ff5a43a1396abbeb2da4af4e5262fceeaf6"
+  },
+  {
+   "dosya": "eyelashes/eyelashes03/eyelashes03.obj",
+   "sha256": "d1073c69e962e3b2524158d4b5e7026c85e4d181206d4d331dfbe2d2d16ac160"
+  },
+  {
+   "dosya": "eyelashes/eyelashes03/eyelashes03.png",
+   "sha256": "3bae1d182039b695d5012b0d463bdc6a7c6e6669c7e0cf2eadef35aec4023ec5"
+  },
+  {
+   "dosya": "eyelashes/eyelashes04/eyelashes04.mhclo",
+   "sha256": "d63a2449072ce96a5d074ed8490970cd1476d4f4773b47c4523ae0c6a00a4aeb"
+  },
+  {
+   "dosya": "eyelashes/eyelashes04/eyelashes04.mhmat",
+   "sha256": "5948de950f129d79891a20f579fa6d2ec31b0278566cf0e63b49b0383a63d3f3"
+  },
+  {
+   "dosya": "eyelashes/eyelashes04/eyelashes04.obj",
+   "sha256": "2a9737362e993cf027be88fffbbf531dab42699682c571cda3e7e6f914be17da"
+  },
+  {
+   "dosya": "eyelashes/eyelashes04/eyelashes04.png",
+   "sha256": "e08c934091e227b38239f993427062f9006c7cf8f2f62cbef10076bd345dcb4a"
+  },
+  {
+   "dosya": "eyes/high-poly/high-poly.mhclo",
+   "sha256": "b183cfe37120ab726f9b3f2ea6cd3a64c44ce7b4bd91a77c841cf70c04f83a0d"
+  },
+  {
+   "dosya": "eyes/high-poly/high-poly.obj",
+   "sha256": "da2493215b708a344c33dc72f2a9a5b8fa985dcc5a70ad3b208995cf871da8e1"
+  },
+  {
+   "dosya": "hair/long01/long01.mhclo",
+   "sha256": "94ecbebfd834da2cbee2ce90b730972590eb22a252ecd9592038ea736e063646"
+  },
+  {
+   "dosya": "hair/long01/long01.mhmat",
+   "sha256": "74ec88267e679d316f8037a074511ffc887b27e198ea381d0ae4a3f180f96760"
+  },
+  {
+   "dosya": "hair/long01/long01.obj",
+   "sha256": "7f1d6dadbdf9e96435251955d6657e77ea5433c9bc7c85a5c5f5e4eae0cb9a8c"
+  },
+  {
+   "dosya": "hair/long01/long01_diffuse.png",
+   "sha256": "e8dc25d90f8f62467e8630420e1240a400d070054fb7c3f1d3f7bf3e457d6c2c"
+  },
+  {
+   "dosya": "hair/ponytail01/ponytail01.mhclo",
+   "sha256": "97fc50b12bcb3b1c7b33edddd8d427a2604ffb06fe79b31132bf47f82d7afbac"
+  },
+  {
+   "dosya": "hair/ponytail01/ponytail01.mhmat",
+   "sha256": "b145f5a7c9606859ad523f5113482a1cf989cf0e26dccc2ea95c377cb1c2557f"
+  },
+  {
+   "dosya": "hair/ponytail01/ponytail01.obj",
+   "sha256": "d9f5fe96fbedbc8006220d87aad0e4a33d15286eb6b21f5929661cdc490ebf5a"
+  },
+  {
+   "dosya": "hair/ponytail01/ponytail01_diffuse.png",
+   "sha256": "dcb364300cac06ce8bef91b2f7c0970baf310898bbdd06b0c6b884ee9306eb97"
+  },
+  {
+   "dosya": "hair/short01/short01.mhclo",
+   "sha256": "ae1ffaa98da5753b803b3a173bede4895d2215e6bb94763f3765a71f0e984f35"
+  },
+  {
+   "dosya": "hair/short01/short01.mhmat",
+   "sha256": "01e2e12ce3f3d3c859225456660acadcdd27d4f4b4d888bcbd6f11998cadd975"
+  },
+  {
+   "dosya": "hair/short01/short01.obj",
+   "sha256": "d998d8416f9b5d5591f1d756f4d292288d000a6951bc0f4d2e8e72727bbc44fa"
+  },
+  {
+   "dosya": "hair/short01/short01_diffuse.png",
+   "sha256": "f34a0957184e3d1e911ed59245f874f8d4843f61ee44ff49f43edb4be0196949"
+  },
+  {
+   "dosya": "hair/short04/short04.mhclo",
+   "sha256": "d60640aa4c4ffce1aa269647ba436b6ee0bb21bb948f927b84e27a48d2107157"
+  },
+  {
+   "dosya": "hair/short04/short04.mhmat",
+   "sha256": "7a3ac74db8478aa0afdb8a596c6fe3997d1a8a09d12211d70e8f1e9f0b7e0e97"
+  },
+  {
+   "dosya": "hair/short04/short04.obj",
+   "sha256": "676964a133ee35ffcea1195382bf75542da7a298931e4001bc7b0d7b707225de"
+  },
+  {
+   "dosya": "hair/short04/short04_diffuse.png",
+   "sha256": "0bef7fc0e403db5a40fabb2111ebfa6f7e8158e204c6e56b8da98e9ef527846e"
+  },
+  {
+   "dosya": "skins/middleage_asian_female/middleage_asian_female.mhmat",
+   "sha256": "d002c338239d2aeeeec037e21f9dd22cd484ba8a955aee22aa0fe279ad6a3960"
+  },
+  {
+   "dosya": "skins/middleage_asian_female/middleage_lightskinned_female_diffuse2.png",
+   "sha256": "39c505ca224387bef0b20cd2bf513c3997c27c7e7434447228c9991b87cb8d01"
+  },
+  {
+   "dosya": "skins/middleage_asian_male/middleage_asian_male.mhmat",
+   "sha256": "341a041eeb9c4bb51133fafb4d61e859a36dbd142c75c7cef4531606143c4e22"
+  },
+  {
+   "dosya": "skins/middleage_asian_male/middleage_lightskinned_male_diffuse2.png",
+   "sha256": "e897c4cc1b6ad5d10a7d2b2be92402feda4e772e6582dfaf0a1e8fc4621d8097"
+  },
+  {
+   "dosya": "skins/middleage_caucasian_male/middleage_caucasian_male.mhmat",
+   "sha256": "113326b7670cb273610314b91e2597b228711adf5f0666660b16fef269bfbe72"
+  },
+  {
+   "dosya": "skins/middleage_caucasian_male/middleage_lightskinned_male_diffuse.png",
+   "sha256": "3f94f3f6a5cab92dedf5cce392a87332312fc435f1cb44c6e7b897daef9a5fbb"
+  },
+  {
+   "dosya": "skins/old_african_female/old_african_female.mhmat",
+   "sha256": "36a050f1ed9a59738bf3b67642364bf176a8208dec0fafe0fbe278778ac3b929"
+  },
+  {
+   "dosya": "skins/old_african_female/old_darkskinned_female_diffuse.png",
+   "sha256": "816103ffe714803ca577e39eeceaadb9e9c67595dc12ee6df0b602d9cf59d158"
+  },
+  {
+   "dosya": "skins/young_african_male/young_african_male.mhmat",
+   "sha256": "11040111c4735028b473f8ce4bb6b0dc0515b7bf26ea815ead85f2c3cbdd7645"
+  },
+  {
+   "dosya": "skins/young_african_male/young_darkskinned_male_diffuse.png",
+   "sha256": "e3f0dbb634e4c68561338f0087f7a122444e84ec56df102212f1222aa12e4d50"
+  },
+  {
+   "dosya": "skins/young_caucasian_female/young_caucasian_female.mhmat",
+   "sha256": "0bdea7786201f0b1132a24088336a97496ccdc54e9984db65d253a6a6d66f24f"
+  },
+  {
+   "dosya": "skins/young_caucasian_female/young_lightskinned_female_diffuse.png",
+   "sha256": "b2a6ac8cd4f9febdb447368e29c76cd68410bb66e46d9dcfa2d5f75126eea8fc"
+  },
+  {
+   "dosya": "eyes/materials/brown.mhmat",
+   "sha256": "4abad93ce50541c08127721e77bce035640c9f16bed16cd0f5524b1cd5908465"
+  },
+  {
+   "dosya": "eyes/materials/brown_eye.png",
+   "sha256": "4659691c7295ad6206c78b003e5fd0e5f91dcd53032fa914a229bb48cabe424b"
+  },
+  {
+   "dosya": "eyes/materials/brownlight.mhmat",
+   "sha256": "75ae6903fe51134ee6f10147dadad3cb1b355aecf8218213431fb6ddbb3ba71d"
+  },
+  {
+   "dosya": "eyes/materials/brownlight_eye.png",
+   "sha256": "3f43a4de70e446186dac1760cfa01dfe36d530ed7564208455395b0ebcdf788a"
+  },
+  {
+   "dosya": "[mpfb eklentisi] data/3dobjs/base.obj",
+   "sha256": "8e761e6624b8f54536409135d1636da63b32486a90d4897f84e121d144f6fb4c"
+  }
+ ]
+}

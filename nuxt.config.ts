@@ -18,5 +18,14 @@ export default defineNuxtConfig({
       ]
     }
   },
-  eslint: { config: { stylistic: false } }
+  eslint: { config: { stylistic: false } },
+  // Lab ekranları yalnız geliştirmede var. Üretim derlemesine rota olarak girmez.
+  $production: {
+    hooks: {
+      'pages:extend'(sayfalar) {
+        const lab = sayfalar.filter(s => s.path.startsWith('/lab'))
+        for (const s of lab) sayfalar.splice(sayfalar.indexOf(s), 1)
+      }
+    }
+  }
 })

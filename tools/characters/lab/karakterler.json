@@ -1,0 +1,391 @@
+{
+  "aciklama": "Faz 01 deneme büstleri. Oyun kataloğu değildir. Görünüş etiketleri yalnız görünen özellikleri anlatır.",
+  "standart": {
+    "birim": "metre",
+    "eksen": "glTF: +Y yukarı, yüz +Z yönüne bakar",
+    "pivot": "Göz ortası X=0, boyun eklemi Z=0, kesim düzlemi Y=0",
+    "goz_hatti": 0.3,
+    "omuz_yari_genislik": 0.215,
+    "lod": {
+      "tabla": {
+        "doku": 512,
+        "oran": 0.3
+      },
+      "yakin": {
+        "doku": 1024,
+        "oran": 1.0
+      }
+    }
+  },
+  "karakterler": [
+    {
+      "id": "lab-01",
+      "etiketler": {
+        "cinsiyet_gorunumu": "kadın",
+        "yas_araligi": "30'lar",
+        "ten": "açık",
+        "sac": "at kuyruğu",
+        "gozluk": "yuvarlak",
+        "ust_renk": "mavi"
+      },
+      "fenotip": {
+        "gender": 0.0,
+        "age": 0.58,
+        "muscle": 0.45,
+        "weight": 0.45,
+        "proportions": 0.6,
+        "height": 0.5,
+        "cupsize": 0.5,
+        "firmness": 0.5,
+        "race": {
+          "asian": 0.1,
+          "caucasian": 0.8,
+          "african": 0.1
+        }
+      },
+      "hedefler": {
+        "head-oval": 0.6,
+        "head-scale-horiz-decr": 0.2,
+        "forehead-scale-vert-incr": 0.3,
+        "chin-width-decr": 0.3,
+        "chin-prominent-incr": 0.2,
+        "nose-scale-horiz-decr": 0.25,
+        "nose-point-up": 0.3,
+        "l-cheek-bones-incr": 0.35,
+        "r-cheek-bones-incr": 0.35,
+        "eyebrows-angle-up": 0.25,
+        "l-eye-trans-in": 0.15,
+        "r-eye-trans-in": 0.15,
+        "mouth-upperlip-volume-incr": 0.2
+      },
+      "cilt": "young_caucasian_female.mhmat",
+      "goz": "brown.mhmat",
+      "kas": "eyebrow006.mhclo",
+      "kirpik": "eyelashes02.mhclo",
+      "sac": "ponytail01.mhclo",
+      "giysi": [
+        "female_casualsuit01.mhclo"
+      ],
+      "ozgun": {
+        "gozluk": {
+          "bicim": "yuvarlak",
+          "renk": [
+            0.08,
+            0.06,
+            0.05
+          ]
+        }
+      },
+      "sac_rengi": [
+        0.16,
+        0.09,
+        0.05
+      ]
+    },
+    {
+      "id": "lab-02",
+      "etiketler": {
+        "cinsiyet_gorunumu": "erkek",
+        "yas_araligi": "40'lar",
+        "ten": "açık",
+        "sac": "kısa",
+        "sakal": "kısa",
+        "yaka": "gömlek",
+        "ust_renk": "mavi gri"
+      },
+      "fenotip": {
+        "gender": 1.0,
+        "age": 0.66,
+        "muscle": 0.55,
+        "weight": 0.6,
+        "proportions": 0.5,
+        "height": 0.55,
+        "cupsize": 0.5,
+        "firmness": 0.5,
+        "race": {
+          "asian": 0.05,
+          "caucasian": 0.85,
+          "african": 0.1
+        }
+      },
+      "hedefler": {
+        "head-square": 0.6,
+        "head-scale-horiz-incr": 0.25,
+        "forehead-temple-incr": 0.3,
+        "chin-width-incr": 0.45,
+        "chin-height-incr": 0.2,
+        "nose-hump-incr": 0.45,
+        "nose-scale-vert-incr": 0.3,
+        "nose-volume-incr": 0.25,
+        "l-cheek-bones-decr": 0.2,
+        "r-cheek-bones-decr": 0.2,
+        "eyebrows-trans-down": 0.3,
+        "l-eye-trans-out": 0.1,
+        "r-eye-trans-out": 0.1,
+        "mouth-scale-horiz-incr": 0.2
+      },
+      "cilt": "middleage_caucasian_male.mhmat",
+      "goz": "brownlight.mhmat",
+      "kas": "eyebrow001.mhclo",
+      "kirpik": "eyelashes01.mhclo",
+      "sac": "short04.mhclo",
+      "giysi": [
+        "male_worksuit01.mhclo"
+      ],
+      "ozgun": {
+        "sakal": {
+          "renk": [
+            0.09,
+            0.065,
+            0.05
+          ],
+          "yogunluk": 0.62
+        }
+      }
+    },
+    {
+      "id": "lab-03",
+      "etiketler": {
+        "cinsiyet_gorunumu": "kadın",
+        "yas_araligi": "60'lar",
+        "ten": "koyu",
+        "sac": "toplu, gri",
+        "kupe": "halka",
+        "ust_renk": "koyu"
+      },
+      "fenotip": {
+        "gender": 0.0,
+        "age": 0.8,
+        "muscle": 0.4,
+        "weight": 0.62,
+        "proportions": 0.5,
+        "height": 0.45,
+        "cupsize": 0.55,
+        "firmness": 0.4,
+        "race": {
+          "asian": 0.05,
+          "caucasian": 0.1,
+          "african": 0.85
+        }
+      },
+      "hedefler": {
+        "head-round": 0.5,
+        "head-scale-vert-decr": 0.15,
+        "forehead-nubian-incr": 0.3,
+        "chin-prominent-decr": 0.2,
+        "chin-width-incr": 0.15,
+        "nose-flaring-incr": 0.35,
+        "nose-scale-horiz-incr": 0.2,
+        "nose-point-width-incr": 0.2,
+        "l-cheek-volume-incr": 0.4,
+        "r-cheek-volume-incr": 0.4,
+        "eyebrows-angle-down": 0.2,
+        "l-eye-bag-incr": 0.4,
+        "r-eye-bag-incr": 0.4,
+        "mouth-lowerlip-volume-incr": 0.3
+      },
+      "cilt": "old_african_female.mhmat",
+      "goz": "brown.mhmat",
+      "kas": "eyebrow010.mhclo",
+      "kirpik": "eyelashes04.mhclo",
+      "sac": "ponytail01.mhclo",
+      "giysi": [
+        "female_elegantsuit01.mhclo"
+      ],
+      "ozgun": {
+        "kupe": {
+          "bicim": "halka",
+          "renk": [
+            0.85,
+            0.65,
+            0.3
+          ]
+        }
+      },
+      "sac_rengi": [
+        0.58,
+        0.57,
+        0.55
+      ]
+    },
+    {
+      "id": "lab-04",
+      "etiketler": {
+        "cinsiyet_gorunumu": "erkek",
+        "yas_araligi": "20'ler",
+        "ten": "koyu",
+        "sac": "kısa",
+        "kupe": "küçük taş",
+        "ust_renk": "açık"
+      },
+      "fenotip": {
+        "gender": 1.0,
+        "age": 0.53,
+        "muscle": 0.65,
+        "weight": 0.45,
+        "proportions": 0.6,
+        "height": 0.6,
+        "cupsize": 0.5,
+        "firmness": 0.5,
+        "race": {
+          "asian": 0.05,
+          "caucasian": 0.1,
+          "african": 0.85
+        }
+      },
+      "hedefler": {
+        "head-rectangular": 0.4,
+        "head-scale-vert-incr": 0.2,
+        "forehead-trans-forward": 0.2,
+        "chin-prominent-incr": 0.35,
+        "chin-bones-incr": 0.3,
+        "nose-scale-horiz-incr": 0.3,
+        "nose-compression-uncompress": 0.2,
+        "l-cheek-bones-incr": 0.45,
+        "r-cheek-bones-incr": 0.45,
+        "eyebrows-angle-up": 0.15,
+        "l-eye-scale-incr": 0.15,
+        "r-eye-scale-incr": 0.15,
+        "mouth-upperlip-volume-incr": 0.35
+      },
+      "cilt": "young_african_male.mhmat",
+      "goz": "brown.mhmat",
+      "kas": "eyebrow003.mhclo",
+      "kirpik": "eyelashes01.mhclo",
+      "sac": "short01.mhclo",
+      "giysi": [
+        "male_casualsuit05.mhclo"
+      ],
+      "ozgun": {
+        "kupe": {
+          "bicim": "tas",
+          "renk": [
+            0.9,
+            0.9,
+            0.92
+          ]
+        }
+      }
+    },
+    {
+      "id": "lab-05",
+      "etiketler": {
+        "cinsiyet_gorunumu": "erkek",
+        "yas_araligi": "50'ler",
+        "ten": "orta",
+        "sac": "kısa",
+        "sapka": "fötr",
+        "gozluk": "dikdörtgen",
+        "ust_renk": "koyu takım"
+      },
+      "fenotip": {
+        "gender": 1.0,
+        "age": 0.74,
+        "muscle": 0.45,
+        "weight": 0.55,
+        "proportions": 0.45,
+        "height": 0.45,
+        "cupsize": 0.5,
+        "firmness": 0.5,
+        "race": {
+          "asian": 0.8,
+          "caucasian": 0.15,
+          "african": 0.05
+        }
+      },
+      "hedefler": {
+        "head-diamond": 0.4,
+        "head-scale-depth-decr": 0.15,
+        "forehead-scale-vert-decr": 0.2,
+        "chin-triangle": 0.3,
+        "chin-prognathism-incr": 0.15,
+        "nose-scale-vert-decr": 0.2,
+        "nose-curve-concave": 0.25,
+        "l-cheek-bones-incr": 0.3,
+        "r-cheek-bones-incr": 0.3,
+        "eyebrows-trans-up": 0.2,
+        "l-eye-height2-decr": 0.2,
+        "r-eye-height2-decr": 0.2,
+        "mouth-scale-horiz-decr": 0.15
+      },
+      "cilt": "middleage_asian_male.mhmat",
+      "goz": "brown.mhmat",
+      "kas": "eyebrow008.mhclo",
+      "kirpik": "eyelashes01.mhclo",
+      "sac": "short01.mhclo",
+      "giysi": [
+        "male_elegantsuit01.mhclo",
+        "fedora01.mhclo"
+      ],
+      "ozgun": {
+        "gozluk": {
+          "bicim": "dikdortgen",
+          "renk": [
+            0.55,
+            0.42,
+            0.22
+          ]
+        }
+      }
+    },
+    {
+      "id": "lab-06",
+      "etiketler": {
+        "cinsiyet_gorunumu": "kadın",
+        "yas_araligi": "30'lar",
+        "ten": "orta",
+        "sac": "uzun",
+        "kupe": "halka",
+        "ust_renk": "spor"
+      },
+      "fenotip": {
+        "gender": 0.0,
+        "age": 0.62,
+        "muscle": 0.5,
+        "weight": 0.5,
+        "proportions": 0.55,
+        "height": 0.55,
+        "cupsize": 0.5,
+        "firmness": 0.5,
+        "race": {
+          "asian": 0.7,
+          "caucasian": 0.25,
+          "african": 0.05
+        }
+      },
+      "hedefler": {
+        "head-invertedtriangular": 0.45,
+        "head-scale-horiz-decr": 0.1,
+        "forehead-scale-vert-incr": 0.15,
+        "chin-width-decr": 0.25,
+        "chin-height-decr": 0.15,
+        "nose-scale-depth-decr": 0.2,
+        "nose-point-width-decr": 0.25,
+        "l-cheek-volume-decr": 0.2,
+        "r-cheek-volume-decr": 0.2,
+        "eyebrows-angle-up": 0.3,
+        "l-eye-scale-incr": 0.1,
+        "r-eye-scale-incr": 0.1,
+        "mouth-cupidsbow-incr": 0.35
+      },
+      "cilt": "middleage_asian_female.mhmat",
+      "goz": "brownlight.mhmat",
+      "kas": "eyebrow011.mhclo",
+      "kirpik": "eyelashes03.mhclo",
+      "sac": "long01.mhclo",
+      "giysi": [
+        "female_sportsuit01.mhclo"
+      ],
+      "ozgun": {
+        "kupe": {
+          "bicim": "halka",
+          "renk": [
+            0.8,
+            0.8,
+            0.82
+          ]
+        }
+      }
+    }
+  ]
+}

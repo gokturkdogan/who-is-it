@@ -1,5 +1,5 @@
 # Kim Saklı?
-Son: Faz 00 GEÇTİ. Nuxt 4.7.1, TS 6.0.3 strict, ana ekran, /api/health. check, build, 10 e2e geçti.
-Açık iş: fiziksel telefon denetimi. tools/claude lint dışında. esbuild betik onayı bekliyor.
-Karar: TS 7 yerine 6.0.3 (vue-tsc uyumu). E2E üretim derlemesiyle çalışır. Oda kur şimdilik /ornek.
-Sıradaki komut `/kim-sakli 01`.
+Son: Faz 01 GEÇTİ (teknik). Blender 5.3.1 + MPFB 2.0.18 + CC0 paketle 6 büst, 2 LOD. /lab/portre yalnız dev. 20 yuva: 2,1 MB, 200 çağrı, 103k üçgen (masaüstü).
+Açık iş: görsel onay, gerçek telefon ölçümü, malzeme atlası (200→~40 çağrı), kıvırcık saç ve giysi çeşitliliği.
+Karar: GLB Git dışı, pnpm models:lab ile deterministik. Gözlük, küpe, sakal özgün. Saç MASK, cilt opak.
+Sıradaki komut `/kim-sakli 02`.

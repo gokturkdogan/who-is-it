@@ -1,0 +1,66 @@
+{
+  "not": "Masaüstü headless Chromium. Gerçek telefon ölçümü değildir.",
+  "tarih": "2026-12-17T10:47:01.181Z",
+  "olcumler": {
+    "yuva-390x844": {
+      "kip": "yuva",
+      "kare": 120,
+      "kareOrtMs": 16.66,
+      "kareP95Ms": 18.7,
+      "cizimOrtMs": 1.56,
+      "cizimCagrisi": 200,
+      "ucgen": 102822,
+      "geometri": 50,
+      "doku": 45,
+      "program": 13,
+      "modelBayt": 2175864,
+      "modelDosya": 6,
+      "renderer": "ANGLE (Apple, ANGLE Metal Renderer: Apple M4 Pro, Unspecified Version)",
+      "piksel": [
+        780,
+        1380
+      ],
+      "pikselOrani": 2
+    },
+    "yuva-360x740": {
+      "kip": "yuva",
+      "kare": 120,
+      "kareOrtMs": 16.64,
+      "kareP95Ms": 18.7,
+      "cizimOrtMs": 2.2,
+      "cizimCagrisi": 200,
+      "ucgen": 102822,
+      "geometri": 50,
+      "doku": 45,
+      "program": 13,
+      "modelBayt": 2175864,
+      "modelDosya": 6,
+      "renderer": "ANGLE (Apple, ANGLE Metal Renderer: Apple M4 Pro, Unspecified Version)",
+      "piksel": [
+        720,
+        1172
+      ],
+      "pikselOrani": 2
+    },
+    "tek-390x844": {
+      "kip": "tek",
+      "kare": 120,
+      "kareOrtMs": 16.67,
+      "kareP95Ms": 17.5,
+      "cizimOrtMs": 0.61,
+      "cizimCagrisi": 10,
+      "ucgen": 16877,
+      "geometri": 49,
+      "doku": 45,
+      "program": 12,
+      "modelBayt": 5252140,
+      "modelDosya": 6,
+      "renderer": "ANGLE (Apple, ANGLE Metal Renderer: Apple M4 Pro, Unspecified Version)",
+      "piksel": [
+        780,
+        1226
+      ],
+      "pikselOrani": 2
+    }
+  }
+}

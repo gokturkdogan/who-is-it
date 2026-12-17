@@ -40,3 +40,15 @@ Kısa kayıt. Ayrıntı: [Ürün sözleşmesi](../oyun-plani/URUN.md) · [Teknik
 ## Ertelenenler
 
 DB, oturum, oda, yayın hesabı ve 3B sahne sonraki fazlarda. Bu fazda hesap veya ücretli servis istenmedi.
+
+## Faz 01 · 3B portre hattı
+
+| Karar | Gerekçe |
+|---|---|
+| Blender 5.3.1 + MPFB 2.0.18 + CC0 sistem paketi | Gerçek insan oranlı taban, yüz hedefleri, CC0 web dağıtımı. Kayıt: [varliklar.md](varliklar.md). |
+| Gözlük, küpe, kısa sakal özgün üretim | Sistem paketinde CC0 gözlük ve küpe yok, CC-BY paketlerden kaçınıldı. |
+| İki LOD: tabla ≤512 px, yakın ≤1024 px, WebP | 6 tabla büstü 2,1 MB. Draco ve KTX2 ölçüm sonrasına bırakıldı. |
+| Alfa: cilt ve giysi opak, saç MASK + alphaToCoverage | BLEND sıralama hatası yüzü siyah gösteriyordu. |
+| Three.js 0.187.0, tek renderer, ortografik kamera, isteğe bağlı çizim | Boşta GPU çalışmaz. Klonlar geometri ve malzeme paylaşır. |
+| Lab yalnız geliştirmede | `$production` kancası /lab sayfalarını çıkarır, model rotası 404 döner. |
+| Üretilen GLB Git dışı | `pnpm models:lab` ile 15 sn'de, bayt bayt aynı yeniden üretilir. |

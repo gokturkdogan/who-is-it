@@ -17,12 +17,16 @@
     "test": "vitest run",
     "test:e2e": "playwright test",
     "check": "pnpm run lint && pnpm run typecheck && pnpm run test",
+    "models:setup": "node tools/characters/kur.mjs",
+    "models:lab": "node tools/characters/uret-lab.mjs",
+    "models:measure": "node tools/characters/olc-lab.mjs",
     "ks:check": "node tools/claude/butce.mjs --detay",
     "ks:deal": "node oyun-plani/ornek/dagitim.mts 10000"
   },
   "dependencies": {
     "@fontsource-variable/nunito": "5.3.1",
     "nuxt": "4.7.1",
+    "three": "0.187.0",
     "vue": "3.5.47",
     "vue-router": "5.7.2"
   },
@@ -30,6 +34,7 @@
     "@nuxt/eslint": "1.17.0",
     "@playwright/test": "1.66.0",
     "@types/node": "^24.19.5",
+    "@types/three": "0.187.0",
     "eslint": "10.17.0",
     "typescript": "6.0.3",
     "vitest": "5.1.2",
