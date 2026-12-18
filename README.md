@@ -130,8 +130,6 @@ flowchart LR
 | Uniqueness | Every pair of faces differs by ≥ 2 mm somewhere; costume and visibility rules keep each pair distinguishable |
 | Licences | CC0 MakeHuman system assets + project-made parts, licence recorded per part in the manifest |
 
-> The pipeline never runs on Vercel. Busts are produced on a developer machine, verified, visually reviewed and then published as static, content-hashed files.
-
 ---
 
 ## 🏗️ Architecture
@@ -189,53 +187,7 @@ One WebGL2 context, one tabletop and 20 busts. The table only draws when somethi
 | Revisit transfer for models | 4.8 MB | **0 B** (immutable + `?v=hash`) |
 | Slow 4G: first face visible | 17.2 s (all at once) | **3.7 s** (progressive) |
 
-**Techniques**
-
-- **Drawing:** shared texture and material pools, plus one `BatchedMesh` per material and instanced cards.
-- **Loading:** at most 6 parallel loads, in table order. Requests are identical for every card, so loading behaviour reveals nothing about the target.
-- **Recovery:** limited retries with a *Reload* button, and recovery after WebGL context loss.
-- **Memory:** a small LRU cache for close-up models.
-
----
-
-## 🌍 Turkish & Russian
-
-<p align="center">
-  <img src="docs/media/tr-ru.jpg" alt="The same table in Turkish and in Russian" width="70%">
-</p>
-
-- **Coverage:** every visible string, page title and screen-reader label is translated. So are all **240 character names**, in established Cyrillic spellings (Barış → Барыш, Can → Джан, Ece → Эдже, Gül → Гюль).
-- **Switcher:** a fixed corner switch on every screen. The choice is stored in a cookie, so the server renders the right language from the first byte.
-- **Invites:** an invite link carries the host's language.
-- **Tests:** an end-to-end test walks every screen in Russian on Chromium and WebKit and fails if a single Latin letter remains.
-
----
-
-## ✅ Quality gate — `pnpm verify:release`
-
-One command runs **13 automated steps**. A missing precondition never counts as a pass.
-
-```mermaid
-flowchart LR
-    s1["Rules · types · lint<br/>unit tests"] --> s2["Catalog &<br/>10k-hand deal"] --> s3["3D integrity<br/>& licences"] --> s4["Publish models<br/>(SHA-256)"] --> s5["DB races<br/>& idempotency"]
-    s5 --> s6["Production build"] --> s7["Bundle scan<br/>no debug · no secrets"] --> s8["Log scan<br/>no invite · cookie · target"] --> s9["Maintenance mode<br/>& cron cleanup"]
-    s9 --> s10["Chromium + WebKit<br/>× 4 screen sizes"] --> s11["Lab: GPU budget,<br/>context loss, bad GLB"] --> s12["Dependency audit"]
-    classDef g fill:#103D40,stroke:#FFCA64,color:#FFF5E1;
-    class s1,s2,s3,s4,s5,s6,s7,s8,s9,s10,s11,s12 g;
-```
-
-**End-to-end scenarios**
-
-- Full games up to a double rematch: correct and wrong guesses, one card left, all cards closed, reopen, cancel a guess, cancelled tap, focus loss and screen lock.
-- Abuse and failure cases: third visitor, simultaneous joins, used invites, foreign rooms, wrong-turn moves, malformed bodies, conflicting idempotency keys, expired rooms, catalog version changes, and a tab closed mid-handoff.
-
-**Still manual**
-
-These are tracked separately and never counted as passes:
-
-- real-phone checks,
-- human visual sign-off,
-- the live smoke test (`tools/yayin/canli-duman.mjs`).
+Shared textures and materials, one `BatchedMesh` per material, progressive loading in table order (so nothing hints at the target), retries with a *Reload* button and WebGL context-loss recovery.
 
 ---
 
@@ -269,52 +221,7 @@ docs/           Progress reports, decisions, operations, release checklist, medi
 oyun-plani/     The phased product plan (Turkish)
 ```
 
-## 🚀 Run it locally
-
-**Prerequisites:** Node 24 (`.nvmrc`), pnpm 10.28 (`corepack enable`). For the database tests you also need Docker (a throw-away Postgres) or any local PostgreSQL.
-
-```bash
-git clone https://github.com/gokturkdogan/who-is-it.git
-cd who-is-it
-pnpm install --frozen-lockfile
-
-cp .env.example .env.local   # fill in your own values (never commit this file)
-pnpm db:migrate              # applies the schema to DATABASE_URL_DIRECT
-
-pnpm dev                     # http://localhost:3000  · dev-only lab screens under /lab
-```
-
-**Common commands**
-
-| Command | What it does |
-|---|---|
-| `pnpm dev` | Dev server with hot reload. `/lab/yerel` plays a full local hand with an in-memory referee. |
-| `pnpm build && node .output/server/index.mjs` | Production build and server |
-| `pnpm check` | Lint + typecheck + unit tests |
-| `pnpm test:db` | Postgres race and idempotency tests (`DATABASE_URL_TEST`, local only) |
-| `pnpm test:e2e` | Production-build E2E on Chromium + WebKit, four screen sizes |
-| `pnpm test:lab` | 3D scene scenarios: GPU budget, context loss, broken GLB |
-| `pnpm verify:release` | The full automated release gate (13 steps) |
-| `pnpm models:publish -- --hedef public` | Re-publishes the 1,000 GLBs + 512 textures, SHA-256 checked against the manifest |
-| `node tools/yayin/canli-duman.mjs https://…` | Live smoke test against a deployed URL (cleans up its own rooms) |
-
-> 🧊 Rebuilding the 500 characters needs Blender 5.3 and MPFB; see [`docs/isletim.md`](docs/isletim.md).
-> 📘 The full command list and the phase workflow (in Turkish) are in [`docs/GELISTIRICI.md`](docs/GELISTIRICI.md).
-
-## 📍 Project status
-
-| | Area | State |
-|---|---|---|
-| 🟢 | **Live** | **[who-is-it-seven.vercel.app](https://who-is-it-seven.vercel.app)**. Live smoke test 6/6 on Chromium + WebKit, 0 missing models, 0 CSP violations. |
-| 🟢 | **Release gate** | `pnpm verify:release`: 13/13 automated steps |
-| 🟢 | **Gameplay** | Rooms, QR invites, 3D table, inspect, secret peek, guess, rematch, reconnect and reload safety |
-| 🟢 | **Languages** | Turkish and Russian, with all 240 names in Cyrillic |
-| 🟢 | **Operations** | Maintenance mode, daily cleanup cron, instant rollback, read-only metrics |
-| 🟡 | **Real devices** | Hands-on test with two phones (iOS Safari + Android Chrome) pending |
-| 🟡 | **Review** | Native-speaker review of the Russian text; human visual sign-off of all 500 faces |
-| ⚪ | **Ideas** | KTX2 texture compression, more languages, a least-privilege DB role |
-
-**Roadmap of the build (phases 00 → 13):** foundations → 3D portrait lab → catalog & dealer → referee & privacy → touch 3D table & local play → Neon Postgres & concurrency → invites & player API → two-phone reliability → 500 characters → face distinctness & art review → mobile performance → integrity & release gate → preview → **Russian (12.2)** → production.
+📘 Commands, local setup and the phase workflow (Turkish): [`docs/GELISTIRICI.md`](docs/GELISTIRICI.md)
 
 ## 👤 Developer
 
@@ -339,18 +246,10 @@ pnpm dev                     # http://localhost:3000  · dev-only lab screens un
 
 This project was built **phase by phase together with [Claude Code](https://claude.com/claude-code)** (Claude Opus 5.5) as an AI pair programmer, under the developer's direction.
 
-**How the work was split**
-
-- 🧭 **Plan first.** The product contract and 14 phases live in [`oyun-plani/`](oyun-plani/). Each phase was run with a single command (`/kim-sakli NN`) and implemented only that phase.
-- 🧾 **Evidence over claims.** Every phase ends with a report in [`docs/ilerleme/`](docs/ilerleme/): results, evidence files, and what is still missing. Simulated, lab and real-device results are reported separately and never counted as one another.
-- 🛡️ **Guard rails.** The project instructions ([`CLAUDE.md`](CLAUDE.md), [`.claude/rules/`](.claude/rules/)) forbid committing, pushing, publishing or spending without explicit permission, printing secrets, or loosening tests.
-- 👀 **Human in the loop.** Design choices, the database setup, the Vercel deployment and every push to production were decided by the developer.
-
-**What Claude did**
-
-- Wrote the application code, the Blender character pipeline and the test suites.
-- Visually reviewed all 500 faces on 25 sheets.
-- Ran the measurements and wrote the documentation, including this README.
+- 🧭 **Plan first:** 14 phases in [`oyun-plani/`](oyun-plani/), each run with one command (`/kim-sakli NN`).
+- 🧾 **Evidence over claims:** every phase ends with a report in [`docs/ilerleme/`](docs/ilerleme/).
+- 🛡️ **Guard rails:** [`CLAUDE.md`](CLAUDE.md) forbids committing, publishing or spending without permission, printing secrets or loosening tests.
+- 👀 **Human in the loop:** design, database, deployment and every production push were the developer's decisions. Claude wrote the code, the 3D pipeline and the tests, and reviewed all 500 faces.
 
 ## 📜 Credits & licences
 
