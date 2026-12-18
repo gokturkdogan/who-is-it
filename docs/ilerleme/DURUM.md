@@ -1,5 +1,5 @@
 # Kim Saklı?
-Son: Faz 09 GEÇTİ (asistan görsel incelemesi). 25 sayfa, 124 750 çift, 500/500 onaylı; oyun yalnız onaylıdan dağıtır, 10.000 el 0 hata. Şapkadan taşan saç giderildi.
-Açık iş: insan + telefon kontrolü (docs/telefon-kontrol-listesi.md), koyu tende bıyık karşıtlığı, ~200 çizim çağrısı, model barındırma.
-Karar: onay.v1.json tek onay kaynağı (insanOnayi false); şapkalıda saç yok.
-Sıradaki komut `/kim-sakli 10`.
+Son: Faz 10 GEÇTİ (masaüstü emülasyon). Çizim çağrısı 230→~100, doku isteği 142→74, ilk sahne ~3,6 MB, sıcak açılış 0 bayt model; yavaş 4G ilk yüz 3,7 sn; tekrar yükle, bağlam kaybı, gizli sekme, sessiz oda.
+Açık iş: telefon ölçümü (P1–P6) ve Faz 09 kontrolü, KTX2 (GPU ~96 MB doku), model barındırma + önbellek başlıkları.
+Karar: doku/malzeme havuzu + BatchedMesh; ?v=özet immutable; en çok 6 eşzamanlı model.
+Sıradaki komut `/kim-sakli 11`.

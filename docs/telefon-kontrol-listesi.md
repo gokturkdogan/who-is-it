@@ -24,3 +24,16 @@ Durum: **BEKLİYOR (insan incelemesi yapılmadı).** Aşağıdaki sonuçlar dold
 ## Kayıt
 
 Sonuçlar ve fotoğraflar `docs/ilerleme/kanit/09/telefon/` altına; bulunan kusurlar kimlikleriyle `docs/ilerleme/09.md` "Açık" bölümüne yazılır.
+
+## Faz 10 · Performans (gerçek cihaz)
+
+Durum: **BEKLİYOR.** Masaüstü emülasyon sonuçları `docs/ilerleme/10.md` içindedir; telefon sonucu yerine geçmez.
+
+| # | Kontrol | Nasıl | Sonuç |
+|---|---|---|---|
+| P1 | Kare süresi p95 ≤33 ms | Orta sınıf Android + Chrome uzaktan hata ayıklama, Performance kaydı: 7 kart kapat, incelemede döndür | ☐ |
+| P2 | Dokunma p95 ≤100 ms | Aynı kayıtta INP / Event Timing | ☐ |
+| P3 | Bellek | 10 ardışık el ve 2 dakikalık inceleme sonrası `chrome://inspect` bellek; sekme yeniden yükleniyor mu? | ☐ |
+| P4 | Bağlam kaybı | Uygulamalar arası geçiş, ekran kilidi, düşük güç modu; tabla geri geliyor mu? | ☐ |
+| P5 | Yavaş ağ | Gerçek 4G/3G'de ilk yüz ve tam tabla süresi | ☐ |
+| P6 | iPhone Safari | Aynı ölçümler; `WEBGL_multi_draw` var mı (yoksa çağrı sayısı) | ☐ |

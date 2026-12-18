@@ -8,6 +8,8 @@ const { gorunum, el, mod, taslak, siraBende, acikSayisi, hepsiKapali, tahminAday
 
 const webgl2 = ref(true)
 const gizliAcik = ref(false)
+/** Tabla yüklenirken tahmin kapalı; görseli yüklenemeyen kart onayda belirtilir. */
+const tablaDurumu = ref<{ yukleniyor: boolean, eksik: string[] }>({ yukleniyor: true, eksik: [] })
 const sonucGosterilen = ref<'rakip' | 'ben'>('rakip')
 const onayDugmesi = ref<HTMLButtonElement | null>(null)
 
@@ -101,6 +103,10 @@ onBeforeUnmount(() => {
 <template>
   <div class="oyun" :data-asama="asama ?? 'yukleniyor'">
     <p class="gizli-metin" role="status" aria-live="polite">{{ duyuru }}</p>
+    <div v-if="o.sessiz.value && !bitti" class="sessiz" aria-live="polite">
+      <span>Oda bir süredir sessiz, güncelleme durdu.</span>
+      <button type="button" class="dugme" @click="o.yenile">Yenile</button>
+    </div>
 
     <section v-if="!webgl2" class="panel">
       <h1>Bu tarayıcı 3B tablayı açamıyor</h1>
@@ -171,8 +177,10 @@ onBeforeUnmount(() => {
         :secili="tahminAdayi"
         :odak-kart="odakKart"
         :odak-etiketi="odakEtiketi"
+        :kendi="el.karakterim"
         @dokun="o.dokun"
         @incele="incele"
+        @durum="tablaDurumu = $event"
       >
         <template #odak>
           <div v-if="asama === 'sonuc'" class="oyun__odak-eylem">
@@ -212,7 +220,7 @@ onBeforeUnmount(() => {
           </template>
           <template v-else>
             <button type="button" class="dugme" :disabled="!siraBende || gonderiliyor || !o.geriYigini.value.length" @click="o.geriAl">Geri al</button>
-            <button type="button" class="dugme" :disabled="!siraBende || gonderiliyor || hepsiKapali" @click="modDegistir('tahmin')">Tahmin et</button>
+            <button type="button" class="dugme" :disabled="!siraBende || gonderiliyor || hepsiKapali || tablaDurumu.yukleniyor" @click="modDegistir('tahmin')">Tahmin et</button>
             <button type="button" class="eylem eylem--ana dugme--genis" :disabled="!siraBende || gonderiliyor" :aria-busy="gonderiliyor" @click="o.siraVer">{{ gonderiliyor ? 'Gönderiliyor…' : 'Sırayı ver' }}</button>
           </template>
         </template>
@@ -226,7 +234,7 @@ onBeforeUnmount(() => {
       <div v-if="tahminKarti" class="onay" role="alertdialog" aria-modal="true" aria-labelledby="onay-baslik" aria-describedby="onay-aciklama">
         <div class="onay__kutu">
           <h2 id="onay-baslik">{{ tahminKarti.ad }} mı?</h2>
-          <p id="onay-aciklama">Yanlış tahminde bu eli kaybedersin.</p>
+          <p id="onay-aciklama">Yanlış tahminde bu eli kaybedersin.<template v-if="tablaDurumu.eksik.includes(tahminKarti.id)"> Bu kartın görseli yüklenemedi; adından emin ol.</template></p>
           <div class="onay__eylem">
             <button ref="onayDugmesi" type="button" class="eylem eylem--ana" :disabled="gonderiliyor" @click="o.tahminOnayla">Evet, {{ tahminKarti.ad }}</button>
             <button type="button" class="dugme" @click="o.vazgec">Vazgeç</button>
@@ -238,6 +246,17 @@ onBeforeUnmount(() => {
 </template>
 
 <style scoped>
+.sessiz {
+  display: flex;
+  align-items: center;
+  justify-content: center;
+  gap: 10px;
+  padding: 6px 12px;
+  background: #FFCA64;
+  color: #122C30;
+  font-weight: 700;
+}
+
 .oyun {
   display: flex;
   flex-direction: column;

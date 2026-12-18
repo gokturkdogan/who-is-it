@@ -154,3 +154,18 @@ DB, oturum, oda, yayın hesabı ve 3B sahne sonraki fazlarda. Bu fazda hesap vey
 | Kıvırcık kulağı örter (`KULAK_ORTEN`) | Küpe kıvırcık saçın altında kalıyordu. |
 | Şapkalıda saç varlığı yok | Saç fötrün kenarından ve tepesinden taşıyor, gizli sayılan saç tonunu sızdırıyordu. |
 | Benzerlik ölçümü algoritmik, onay görsel | Portre metriği küçük aksesuarı (gözlük biçimi, bıyık) yakalayamıyor. Eşik 0,012 montajlara bakılarak ayarlandı, yalnız inceleme sırası için kullanılır. |
+
+## Faz 10 · Mobil performans ve kaynak yönetimi
+
+| Karar | Gerekçe |
+|---|---|
+| Doku havuzu: `EXT_texture_webp` eklentisi yerine URL ile paylaşılan doku (referans sayımlı) | 20 büstte 143 doku isteğinin yarısı aynı dosyaydı. Şimdi bir kez indirilip çözülüyor ve GPU'ya bir kez yükleniyor: 142 → 74 istek, 3,5 → 1,9 MB. |
+| Malzeme havuzu + malzeme başına `BatchedMesh`, kartlar `InstancedMesh` | Çizim çağrısı 223–232'den 95–105'e indi (hedef ≤120). Görünmez Object3D hiyerarşisi dönüşümleri tutar; matrisler yalnız çizilen karede eşlenir. `WEBGL_multi_draw` yoksa three döngüye düşer: davranış aynı, çağrı sayısı yüksek kalır. |
+| Model adresi `?v=<sha256[0:16]>` (genel manifestten), dokular zaten özetli | Değişmez önbellek (`immutable`): sıcak açılışta model ve doku aktarımı 4,8 MB'tan 0'a indi. Model değişince adres de değişir. |
+| Aynı anda en çok 6 tabla modeli, tabla sırasıyla; inceleme istekleri öne geçer | Yavaş 4G'de ilk yüz 3,7 sn'de görünüyor (önce tablanın tümü 17,2 sn'de birden geliyordu). Sıra tabla sırasıdır, rakip hedefinden bağımsızdır. |
+| Kendi gizli yüzünün yakın modeli tabla hazır olduktan sonra iner | "Karakterime bak" yavaş ağda beklemez; tabla öncelikli kalır. |
+| Sınırlı yeniden deneme (1 + 2, 0,4 / 1,2 sn), sonra "eksik" kart ve "Tekrar yükle" | Bilinmeyen görünüşün yerine başka yüz konmaz. Tabla yüklenirken "Tahmin et" kapalı; eksik kart aday seçilirse onayda belirtilir. |
+| Yakın model önbelleği en çok 3 (+ kendi yüzün), en eski bırakılır | Uzun incelemede bellek sınırlı kalır. |
+| Gizli sekmede rAF döngüsü durur; WebGL bağlam kaybında ortam haritası yeniden kurulur | three geometri ve dokuları kendisi yeniden yükler; yalnız GPU'da üretilen PMREM kaybolur. |
+| Sessiz oda: 5 dk değişiklik yoksa sorgu ×4 seyrek, 20 dk sonra durur ("Yenile") | Boş veya terk edilmiş odalar sunucuya çağrı yapmaz. |
+| KTX2 şimdilik yok | Cihazda ASTC, ETC ve S3TC destekli. Ancak geçiş basis transcoder ve bütün dokuların yeniden kodlanmasını gerektiriyor. Tabla dokuları 512² WebP; GPU tahmini ~96 MB. Telefon ölçümünde bellek baskısı görülürse ilk düzeltme bu. |

@@ -30,6 +30,7 @@ pnpm dev                                # http://localhost:3000
 | `pnpm characters:review [grup…]` | 25 inceleme sayfasını (20'lik, küçük / büyük önden / büyük çapraz) `tools/characters/output/inceleme/` altına çeker; sayfa `/lab/inceleme?grup=N` (yalnız dev) |
 | `pnpm characters:similarity` | 124 750 çiftte yüz geometrisi ve kostümlü portre benzerliği, 10.000 elde tabla içi karışma; `docs/ilerleme/kanit/09` |
 | `node tools/characters/onayla.mjs` | İnceleme notlarından `tools/characters/katalog/onay.v1.json` yazar; sonra `catalog:build` onaylıları oyuna açar |
+| `pnpm perf:measure -- <etiket> [--hizli]` | Faz 10 kaynak ölçümü (soğuk/sıcak açılış, ağ kaydı, kare ve dokunma p95, 10 el, gizli sekme, bağlam kaybı, yavaş ağ, başarısız dosya); `docs/ilerleme/kanit/10/olcum-<etiket>.json`. Masaüstü Chromium + mobil emülasyonu |
 | `pnpm models:setup` | Blender MPFB eklentisi ve CC0 varlık paketini hazırlar (Blender 5.3 gerekir) |
 | `pnpm models:lab` | Faz 01 deneme büstlerini üretir, `/lab/portre` (yalnız dev) |
 | `pnpm models:measure` | Lab ölçümü ve kanıt görüntüleri (masaüstü Chromium) |

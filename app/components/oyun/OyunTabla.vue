@@ -10,8 +10,10 @@ const props = defineProps<{
   secili: string | null
   odakKart: CizimTanimi | null
   odakEtiketi: string
+  /** Oyuncunun kendi gizli kişisi: tabla yüklendikten sonra yakın modeli düşük öncelikle hazırlanır. */
+  kendi?: CizimTanimi | null
 }>()
-const emit = defineEmits<{ dokun: [id: string], incele: [id: string], hazir: [] }>()
+const emit = defineEmits<{ dokun: [id: string], incele: [id: string], hazir: [], durum: [d: { yukleniyor: boolean, eksik: string[] }] }>()
 
 const dev = import.meta.dev
 const UZUN_BASIS_MS = 450
@@ -22,6 +24,10 @@ const tuval = ref<HTMLCanvasElement | null>(null)
 const kutular = ref<YuvaKutusu[]>([])
 const yerlesim = ref<Yerlesim>('dikey')
 const hazir = ref(false)
+const baglamKayip = ref(false)
+const yeniden = ref(false)
+const eksikler = computed(() => kutular.value.filter(k => k.eksik).map(k => k.id))
+watch([hazir, eksikler], () => emit('durum', { yukleniyor: !hazir.value, eksik: eksikler.value }), { immediate: true })
 let sahne: OyunSahnesi | null = null
 let gozlemci: ResizeObserver | null = null
 let hareketSorgusu: MediaQueryList | null = null
@@ -76,16 +82,35 @@ function odakSurukle(e: PointerEvent) {
 }
 const odakBirak = () => { surukle = null }
 
-watch(() => props.kartlar, async (k) => {
+const sahneKarti = (c: CizimTanimi) => ({ id: c.id, tabla: c.model.tabla, yakin: c.model.yakin })
+async function tablayiKur(k: CizimTanimi[]) {
   if (!sahne || !k.length) return
   hazir.value = false
-  await sahne.tablaKur(k.map(c => ({ id: c.id, tabla: c.model.tabla, yakin: c.model.yakin })))
+  const kurulum = sahne.tablaKur(k.map(sahneKarti))
+  sahne.kapaliAyarla(props.kapali, false) // yuvalar eşzamanlı kurulur; kapalılar yükleme sırasında da kapalı
+  await kurulum
+  if (!sahne || k !== props.kartlar) return
   sahne.kapaliAyarla(props.kapali, false)
   hazir.value = true
   emit('hazir')
-})
+  // Önce 20 tabla büstü, ardından yalnız kendi gizli yüzün.
+  sahne.onYukle(props.kendi?.model.yakin ?? null)
+}
+async function tekrarYukle() {
+  if (!sahne || yeniden.value) return
+  yeniden.value = true
+  try {
+    await sahne.tekrarYukle()
+    sahne?.kapaliAyarla(props.kapali, false)
+  }
+  finally {
+    yeniden.value = false
+  }
+}
+watch(() => props.kartlar, k => void tablayiKur(k))
+watch(() => props.kendi?.id, () => { if (hazir.value) sahne?.onYukle(props.kendi?.model.yakin ?? null) })
 watch(() => props.kapali, k => sahne?.kapaliAyarla(k))
-watch(() => props.odakKart, k => void sahne?.odakGoster(k ? { id: k.id, tabla: k.model.tabla, yakin: k.model.yakin } : null))
+watch(() => props.odakKart, k => void sahne?.odakGoster(k ? sahneKarti(k) : null))
 
 onMounted(async () => {
   const { OyunSahnesi } = await import('~/game3d/OyunSahnesi')
@@ -97,16 +122,17 @@ onMounted(async () => {
     kutular.value = k
     yerlesim.value = y
   }
+  sahne.onBaglam = (d) => { baglamKayip.value = d === 'kayip' }
   gozlemci = new ResizeObserver(() => sahne?.boyutla())
   gozlemci.observe(kap.value)
-  if (import.meta.dev) Object.assign(window, { __oyunTabla: { bilgi: () => sahne?.bilgi, hareketli: () => sahne?.hareketli, odakDerece: (d: number) => sahne?.odakDereceAyarla(d) } })
-  if (props.kartlar.length) {
-    await sahne.tablaKur(props.kartlar.map(c => ({ id: c.id, tabla: c.model.tabla, yakin: c.model.yakin })))
-    sahne.kapaliAyarla(props.kapali, false)
-    hazir.value = true
-    emit('hazir')
+  if (import.meta.dev) {
+    Object.assign(window, { __oyunTabla: {
+      bilgi: () => sahne?.bilgi, hareketli: () => sahne?.hareketli, odakDerece: (d: number) => sahne?.odakDereceAyarla(d),
+      baglamKaybi: () => sahne?.baglamKaybiDene()
+    } })
   }
-  if (props.odakKart) void sahne.odakGoster({ id: props.odakKart.id, tabla: props.odakKart.model.tabla, yakin: props.odakKart.model.yakin })
+  if (props.odakKart) void sahne.odakGoster(sahneKarti(props.odakKart))
+  await tablayiKur(props.kartlar)
 })
 
 onBeforeUnmount(() => {
@@ -120,6 +146,11 @@ onBeforeUnmount(() => {
 <template>
   <div ref="kap" class="tabla" :data-hazir="hazir" :data-yerlesim="yerlesim">
     <canvas ref="tuval" class="tabla__tuval" aria-hidden="true" />
+    <p v-if="baglamKayip" class="tabla__bildirim" aria-live="polite">Görüntü yeniden kuruluyor…</p>
+    <div v-else-if="hazir && eksikler.length && !odakKart" class="tabla__bildirim" aria-live="polite">
+      <span>{{ eksikler.length }} kartın görseli yüklenemedi.</span>
+      <button type="button" class="tabla__dugme" :disabled="yeniden" :aria-busy="yeniden" @click="tekrarYukle">{{ yeniden ? 'Yükleniyor…' : 'Tekrar yükle' }}</button>
+    </div>
     <div v-show="!odakKart" class="tabla__katman" role="group" :aria-label="ipucu">
       <button
         v-for="k in kutular"
@@ -254,6 +285,46 @@ onBeforeUnmount(() => {
   font-size: 0.55rem;
   font-weight: 900;
   line-height: 0.9rem;
+}
+
+.tabla__bildirim {
+  position: absolute;
+  z-index: 3;
+  left: 50%;
+  bottom: 8px;
+  transform: translateX(-50%);
+  display: flex;
+  align-items: center;
+  gap: 10px;
+  max-width: calc(100% - 16px);
+  margin: 0;
+  padding: 6px 8px 6px 12px;
+  border-radius: 12px;
+  background: #122C30;
+  color: #FFF5E1;
+  font-size: 0.85rem;
+  font-weight: 700;
+}
+
+.tabla__dugme {
+  min-height: 44px;
+  min-width: 44px;
+  padding: 0 14px;
+  border: 0;
+  border-radius: 10px;
+  background: #F16C50;
+  color: #122C30;
+  font: inherit;
+  font-weight: 800;
+}
+
+.tabla__dugme:focus-visible {
+  outline: 3px solid #FFCA64;
+  outline-offset: 2px;
+}
+
+.tabla__dugme:disabled {
+  opacity: 0.6;
 }
 
 .yuva__eksik {

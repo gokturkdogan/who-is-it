@@ -1,0 +1,237 @@
+{
+ "etiket": "once",
+ "ortam": {
+  "tur": "masaüstü Chromium headless, mobil emülasyonu (Pixel 7 UA, 390×844, DPR 2.625)",
+  "tarayici": "160.0.8195.19",
+  "sunucu": "nuxt dev (sıkıştırmasız, lab hakemi)",
+  "tarih": "2026-12-18T08:00:26.965Z"
+ },
+ "soguk": {
+  "hazirMs": 461,
+  "ozet": {
+   "api": {
+    "istek": 1,
+    "bayt": 7134,
+    "onbellek": 0
+   },
+   "uygulama": {
+    "istek": 6,
+    "bayt": 6620982,
+    "onbellek": 0
+   },
+   "tabla": {
+    "istek": 20,
+    "bayt": 1384304,
+    "onbellek": 0
+   },
+   "doku": {
+    "istek": 142,
+    "bayt": 3690113,
+    "onbellek": 0
+   }
+  },
+  "tablaIstekSayisi": 20,
+  "tablaKumesiAyni": true,
+  "tablaSirasiTablaSirasi": true,
+  "yakinIstegi": 0,
+  "kendiYuz": {
+   "istek": [],
+   "tablaSonrasi": true,
+   "tablaDaKendisiVar": false
+  },
+  "rakipHedefi": {
+   "tablada": true,
+   "tablaSirasi": 1,
+   "istekSirasi": 1,
+   "yakinIstendi": false
+  },
+  "urlKimlikIceriyor": false,
+  "gecmisUzunlugu": 2,
+  "tabla": {
+   "cagri": 226,
+   "ucgen": 102857,
+   "yerlesim": "dikey"
+  }
+ },
+ "sicak": {
+  "hazirMs": 433,
+  "ozet": {
+   "uygulama": {
+    "istek": 213,
+    "bayt": 54368,
+    "onbellek": 159
+   },
+   "api": {
+    "istek": 1,
+    "bayt": 7134,
+    "onbellek": 0
+   },
+   "tabla": {
+    "istek": 20,
+    "bayt": 1384304,
+    "onbellek": 0
+   },
+   "doku": {
+    "istek": 142,
+    "bayt": 3690113,
+    "onbellek": 0
+   }
+  }
+ },
+ "etkilesim": {
+  "kapamaKareP95": 16.8,
+  "kapamaKareSayisi": 81,
+  "donusKareP95": 16.7,
+  "donusKareSayisi": 81,
+  "dokunmaP95": 31.4,
+  "dokunmaMedyan": 30.7,
+  "dokunmaSayisi": 14,
+  "incelemeYakinIstekleri": [
+   "k0275"
+  ],
+  "incelenenKimlik": "k0275",
+  "kendiYuzIstekleri": [
+   "/modeller/v1/k0112-yakin.glb"
+  ],
+  "kendiKimlik": "k0112",
+  "odak": {
+   "cagri": 9,
+   "ucgen": 16176,
+   "yerlesim": "dikey"
+  }
+ },
+ "sorgu": {
+  "not": "lab-api istekleri, A istemcisi",
+  "aktif6sn": {
+   "api": 1,
+   "cizim": null
+  },
+  "gizli6sn": {
+   "api": 0,
+   "cizim": null
+  },
+  "bekleyenDakikada": 36,
+  "aktifDakikada": 3
+ },
+ "yon": {
+  "yuva": 20,
+  "yerlesim": "dikey"
+ },
+ "baglamKaybi": "ölçülemedi: kanca yok",
+ "eller": [
+  {
+   "el": 1,
+   "cagri": 223,
+   "ucgen": 100994,
+   "yerlesim": "dikey",
+   "jsHeapMB": 13.1,
+   "dom": 226
+  },
+  {
+   "el": 2,
+   "cagri": 227,
+   "ucgen": 102937,
+   "yerlesim": "dikey",
+   "jsHeapMB": 13.4,
+   "dom": 233
+  },
+  {
+   "el": 3,
+   "cagri": 231,
+   "ucgen": 103724,
+   "yerlesim": "dikey",
+   "jsHeapMB": 13.6,
+   "dom": 233
+  },
+  {
+   "el": 4,
+   "cagri": 228,
+   "ucgen": 100304,
+   "yerlesim": "dikey",
+   "jsHeapMB": 13.6,
+   "dom": 240
+  },
+  {
+   "el": 5,
+   "cagri": 223,
+   "ucgen": 95171,
+   "yerlesim": "dikey",
+   "jsHeapMB": 13.6,
+   "dom": 233
+  },
+  {
+   "el": 6,
+   "cagri": 225,
+   "ucgen": 101513,
+   "yerlesim": "dikey",
+   "jsHeapMB": 13.7,
+   "dom": 233
+  },
+  {
+   "el": 7,
+   "cagri": 232,
+   "ucgen": 103640,
+   "yerlesim": "dikey",
+   "jsHeapMB": 13.8,
+   "dom": 233
+  },
+  {
+   "el": 8,
+   "cagri": 227,
+   "ucgen": 100923,
+   "yerlesim": "dikey",
+   "jsHeapMB": 13.8,
+   "dom": 233
+  },
+  {
+   "el": 9,
+   "cagri": 223,
+   "ucgen": 101748,
+   "yerlesim": "dikey",
+   "jsHeapMB": 13.8,
+   "dom": 233
+  },
+  {
+   "el": 10,
+   "cagri": 225,
+   "ucgen": 96120,
+   "yerlesim": "dikey",
+   "jsHeapMB": 14,
+   "dom": 240
+  }
+ ],
+ "yavasAg": {
+  "profil": "yavaş 4G benzeri: 1,6 Mbit/s indirme, 750 kbit/s yükleme, 150 ms gecikme (CDP); uygulama JS önceden yüklü",
+  "hazirMs": 17176,
+  "ozet": {
+   "api": {
+    "istek": 2,
+    "bayt": 14258,
+    "onbellek": 0
+   },
+   "tabla": {
+    "istek": 20,
+    "bayt": 1326784,
+    "onbellek": 0
+   },
+   "doku": {
+    "istek": 80,
+    "bayt": 1900807,
+    "onbellek": 0
+   }
+  },
+  "yuklenirken": {
+   "hazir": false,
+   "siraBende": true,
+   "tahminDugmesiKapali": false
+  }
+ },
+ "basarisizDosya": {
+  "kimlik": "k0264",
+  "denemeSayisi": 1,
+  "eksikEtiket": 1,
+  "tekrarYukleDugmesi": false,
+  "tekrarSonrasiEksik": null
+ },
+ "sayfaHatalari": []
+}

@@ -1,0 +1,506 @@
+{
+ "etiket": "sonra",
+ "ortam": {
+  "tur": "masaüstü Chromium headless, mobil emülasyonu (Pixel 7 UA, 390×844, DPR 2.625)",
+  "tarayici": "160.0.8195.19",
+  "sunucu": "nuxt dev (sıkıştırmasız, lab hakemi)",
+  "tarih": "2026-12-18T08:09:55.610Z"
+ },
+ "soguk": {
+  "hazirMs": 445,
+  "ozet": {
+   "api": {
+    "istek": 1,
+    "bayt": 7131,
+    "onbellek": 0
+   },
+   "uygulama": {
+    "istek": 6,
+    "bayt": 6665814,
+    "onbellek": 0
+   },
+   "tabla": {
+    "istek": 20,
+    "bayt": 1378188,
+    "onbellek": 0
+   },
+   "doku": {
+    "istek": 74,
+    "bayt": 2032349,
+    "onbellek": 0
+   },
+   "yakin": {
+    "istek": 1,
+    "bayt": 188298,
+    "onbellek": 0
+   }
+  },
+  "tablaIstekSayisi": 20,
+  "tablaKumesiAyni": true,
+  "tablaSirasiTablaSirasi": true,
+  "yakinIstegi": 1,
+  "kendiYuz": {
+   "istek": [
+    "k0310-yakin.glb"
+   ],
+   "tablaSonrasi": true,
+   "tablaDaKendisiVar": false
+  },
+  "rakipHedefi": {
+   "tablada": true,
+   "tablaSirasi": 8,
+   "istekSirasi": 8,
+   "yakinIstendi": false
+  },
+  "urlKimlikIceriyor": false,
+  "gecmisUzunlugu": 2,
+  "tabla": {
+   "cagri": 99,
+   "ucgen": 100891,
+   "yerlesim": "dikey",
+   "geometri": 86,
+   "doku": 235,
+   "program": 27,
+   "kareSayisi": 9,
+   "baglam": "hazir",
+   "kayipSayisi": 0,
+   "dokuHavuzu": 74,
+   "malzemeHavuzu": 85,
+   "model": 21,
+   "yakin": 1,
+   "batch": 81,
+   "cozucuMs": 1.5,
+   "dpr": 2,
+   "sikistirilmisDoku": {
+    "astc": true,
+    "etc": true,
+    "s3tc": true,
+    "bptc": true
+   },
+   "eksik": [],
+   "gorunenBust": 20
+  }
+ },
+ "sicak": {
+  "hazirMs": 348,
+  "ozet": {
+   "uygulama": {
+    "istek": 213,
+    "bayt": 54368,
+    "onbellek": 159
+   },
+   "api": {
+    "istek": 1,
+    "bayt": 7131,
+    "onbellek": 0
+   },
+   "tabla": {
+    "istek": 20,
+    "bayt": 0,
+    "onbellek": 20
+   },
+   "doku": {
+    "istek": 69,
+    "bayt": 0,
+    "onbellek": 69
+   },
+   "yakin": {
+    "istek": 1,
+    "bayt": 0,
+    "onbellek": 1
+   }
+  }
+ },
+ "etkilesim": {
+  "kapamaKareP95": 16.8,
+  "kapamaKareSayisi": 79,
+  "donusKareP95": 16.8,
+  "donusKareSayisi": 81,
+  "dokunmaP95": 32,
+  "dokunmaMedyan": 30.5,
+  "dokunmaSayisi": 14,
+  "incelemeYakinIstekleri": [
+   "k0038"
+  ],
+  "incelenenKimlik": "k0038",
+  "kendiYuzIstekleri": [],
+  "kendiKimlik": "k0310",
+  "odak": {
+   "cagri": 11,
+   "ucgen": 17070,
+   "yerlesim": "dikey",
+   "geometri": 95,
+   "doku": 240,
+   "program": 26,
+   "kareSayisi": 163,
+   "baglam": "hazir",
+   "kayipSayisi": 0,
+   "dokuHavuzu": 78,
+   "malzemeHavuzu": 90,
+   "model": 22,
+   "yakin": 2,
+   "batch": 81,
+   "cozucuMs": 1.6,
+   "dpr": 2,
+   "sikistirilmisDoku": {
+    "astc": true,
+    "etc": true,
+    "s3tc": true,
+    "bptc": true
+   },
+   "eksik": [],
+   "gorunenBust": 20
+  }
+ },
+ "sorgu": {
+  "not": "lab-api istekleri, A istemcisi",
+  "aktif6sn": {
+   "api": 1,
+   "cizim": 1
+  },
+  "gizli6sn": {
+   "api": 0,
+   "cizim": 0
+  },
+  "bekleyenDakikada": 36,
+  "aktifDakikada": 3
+ },
+ "yon": {
+  "yuva": 20,
+  "yerlesim": "dikey"
+ },
+ "baglamKaybi": {
+  "durum": "hazir",
+  "cagri": 99,
+  "ucgen": 100891,
+  "kayipSayisi": 1
+ },
+ "eller": [
+  {
+   "el": 1,
+   "cagri": 98,
+   "ucgen": 97652,
+   "yerlesim": "dikey",
+   "geometri": 102,
+   "doku": 243,
+   "program": 27,
+   "kareSayisi": 203,
+   "baglam": "hazir",
+   "kayipSayisi": 1,
+   "dokuHavuzu": 86,
+   "malzemeHavuzu": 94,
+   "model": 24,
+   "yakin": 4,
+   "batch": 80,
+   "cozucuMs": 3.7,
+   "dpr": 2,
+   "sikistirilmisDoku": {
+    "astc": true,
+    "etc": true,
+    "s3tc": true,
+    "bptc": true
+   },
+   "eksik": [],
+   "gorunenBust": 20,
+   "jsHeapMB": 14.1,
+   "dom": 228
+  },
+  {
+   "el": 2,
+   "cagri": 102,
+   "ucgen": 99666,
+   "yerlesim": "dikey",
+   "geometri": 112,
+   "doku": 259,
+   "program": 27,
+   "kareSayisi": 211,
+   "baglam": "hazir",
+   "kayipSayisi": 1,
+   "dokuHavuzu": 90,
+   "malzemeHavuzu": 98,
+   "model": 24,
+   "yakin": 4,
+   "batch": 83,
+   "cozucuMs": 5.4,
+   "dpr": 2,
+   "sikistirilmisDoku": {
+    "astc": true,
+    "etc": true,
+    "s3tc": true,
+    "bptc": true
+   },
+   "eksik": [],
+   "gorunenBust": 20,
+   "jsHeapMB": 14.3,
+   "dom": 235
+  },
+  {
+   "el": 3,
+   "cagri": 102,
+   "ucgen": 100127,
+   "yerlesim": "dikey",
+   "geometri": 113,
+   "doku": 261,
+   "program": 25,
+   "kareSayisi": 224,
+   "baglam": "hazir",
+   "kayipSayisi": 1,
+   "dokuHavuzu": 92,
+   "malzemeHavuzu": 101,
+   "model": 24,
+   "yakin": 4,
+   "batch": 84,
+   "cozucuMs": 7.2,
+   "dpr": 2,
+   "sikistirilmisDoku": {
+    "astc": true,
+    "etc": true,
+    "s3tc": true,
+    "bptc": true
+   },
+   "eksik": [],
+   "gorunenBust": 20,
+   "jsHeapMB": 14.5,
+   "dom": 235
+  },
+  {
+   "el": 4,
+   "cagri": 104,
+   "ucgen": 103156,
+   "yerlesim": "dikey",
+   "geometri": 115,
+   "doku": 261,
+   "program": 25,
+   "kareSayisi": 232,
+   "baglam": "hazir",
+   "kayipSayisi": 1,
+   "dokuHavuzu": 90,
+   "malzemeHavuzu": 101,
+   "model": 24,
+   "yakin": 4,
+   "batch": 85,
+   "cozucuMs": 9.2,
+   "dpr": 2,
+   "sikistirilmisDoku": {
+    "astc": true,
+    "etc": true,
+    "s3tc": true,
+    "bptc": true
+   },
+   "eksik": [],
+   "gorunenBust": 20,
+   "jsHeapMB": 14.5,
+   "dom": 235
+  },
+  {
+   "el": 5,
+   "cagri": 96,
+   "ucgen": 99246,
+   "yerlesim": "dikey",
+   "geometri": 108,
+   "doku": 246,
+   "program": 27,
+   "kareSayisi": 244,
+   "baglam": "hazir",
+   "kayipSayisi": 1,
+   "dokuHavuzu": 88,
+   "malzemeHavuzu": 95,
+   "model": 24,
+   "yakin": 4,
+   "batch": 79,
+   "cozucuMs": 10.6,
+   "dpr": 2,
+   "sikistirilmisDoku": {
+    "astc": true,
+    "etc": true,
+    "s3tc": true,
+    "bptc": true
+   },
+   "eksik": [],
+   "gorunenBust": 20,
+   "jsHeapMB": 14.5,
+   "dom": 235
+  },
+  {
+   "el": 6,
+   "cagri": 105,
+   "ucgen": 99145,
+   "yerlesim": "dikey",
+   "geometri": 115,
+   "doku": 264,
+   "program": 27,
+   "kareSayisi": 254,
+   "baglam": "hazir",
+   "kayipSayisi": 1,
+   "dokuHavuzu": 92,
+   "malzemeHavuzu": 103,
+   "model": 24,
+   "yakin": 4,
+   "batch": 85,
+   "cozucuMs": 12.3,
+   "dpr": 2,
+   "sikistirilmisDoku": {
+    "astc": true,
+    "etc": true,
+    "s3tc": true,
+    "bptc": true
+   },
+   "eksik": [],
+   "gorunenBust": 20,
+   "jsHeapMB": 14.7,
+   "dom": 235
+  },
+  {
+   "el": 7,
+   "cagri": 98,
+   "ucgen": 104647,
+   "yerlesim": "dikey",
+   "geometri": 112,
+   "doku": 252,
+   "program": 25,
+   "kareSayisi": 267,
+   "baglam": "hazir",
+   "kayipSayisi": 1,
+   "dokuHavuzu": 86,
+   "malzemeHavuzu": 96,
+   "model": 24,
+   "yakin": 4,
+   "batch": 82,
+   "cozucuMs": 14.2,
+   "dpr": 2,
+   "sikistirilmisDoku": {
+    "astc": true,
+    "etc": true,
+    "s3tc": true,
+    "bptc": true
+   },
+   "eksik": [],
+   "gorunenBust": 20,
+   "jsHeapMB": 14.7,
+   "dom": 242
+  },
+  {
+   "el": 8,
+   "cagri": 96,
+   "ucgen": 95578,
+   "yerlesim": "dikey",
+   "geometri": 108,
+   "doku": 251,
+   "program": 27,
+   "kareSayisi": 276,
+   "baglam": "hazir",
+   "kayipSayisi": 1,
+   "dokuHavuzu": 92,
+   "malzemeHavuzu": 98,
+   "model": 24,
+   "yakin": 4,
+   "batch": 79,
+   "cozucuMs": 16.2,
+   "dpr": 2,
+   "sikistirilmisDoku": {
+    "astc": true,
+    "etc": true,
+    "s3tc": true,
+    "bptc": true
+   },
+   "eksik": [],
+   "gorunenBust": 20,
+   "jsHeapMB": 14.7,
+   "dom": 235
+  },
+  {
+   "el": 9,
+   "cagri": 98,
+   "ucgen": 100920,
+   "yerlesim": "dikey",
+   "geometri": 108,
+   "doku": 250,
+   "program": 27,
+   "kareSayisi": 288,
+   "baglam": "hazir",
+   "kayipSayisi": 1,
+   "dokuHavuzu": 88,
+   "malzemeHavuzu": 94,
+   "model": 24,
+   "yakin": 4,
+   "batch": 80,
+   "cozucuMs": 18.5,
+   "dpr": 2,
+   "sikistirilmisDoku": {
+    "astc": true,
+    "etc": true,
+    "s3tc": true,
+    "bptc": true
+   },
+   "eksik": [],
+   "gorunenBust": 20,
+   "jsHeapMB": 14.8,
+   "dom": 235
+  },
+  {
+   "el": 10,
+   "cagri": 101,
+   "ucgen": 97668,
+   "yerlesim": "dikey",
+   "geometri": 113,
+   "doku": 262,
+   "program": 27,
+   "kareSayisi": 298,
+   "baglam": "hazir",
+   "kayipSayisi": 1,
+   "dokuHavuzu": 92,
+   "malzemeHavuzu": 101,
+   "model": 24,
+   "yakin": 4,
+   "batch": 84,
+   "cozucuMs": 20.2,
+   "dpr": 2,
+   "sikistirilmisDoku": {
+    "astc": true,
+    "etc": true,
+    "s3tc": true,
+    "bptc": true
+   },
+   "eksik": [],
+   "gorunenBust": 20,
+   "jsHeapMB": 15,
+   "dom": 235
+  }
+ ],
+ "yavasAg": {
+  "profil": "yavaş 4G benzeri: 1,6 Mbit/s indirme, 750 kbit/s yükleme, 150 ms gecikme (CDP); uygulama JS önceden yüklü",
+  "hazirMs": 11265,
+  "ilkYuzMs": 3714,
+  "onYuzMs": 10473,
+  "ozet": {
+   "api": {
+    "istek": 2,
+    "bayt": 14250,
+    "onbellek": 0
+   },
+   "tabla": {
+    "istek": 13,
+    "bayt": 846557,
+    "onbellek": 0
+   },
+   "doku": {
+    "istek": 49,
+    "bayt": 1162275,
+    "onbellek": 0
+   }
+  },
+  "yuklenirken": {
+   "hazir": false,
+   "siraBende": true,
+   "tahminDugmesiKapali": true
+  }
+ },
+ "basarisizDosya": {
+  "kimlik": "k0320",
+  "denemeSayisi": 3,
+  "eksikEtiket": 1,
+  "tekrarYukleDugmesi": true,
+  "tekrarSonrasiEksik": 0
+ },
+ "sayfaHatalari": []
+}

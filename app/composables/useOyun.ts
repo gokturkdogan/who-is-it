@@ -25,6 +25,11 @@ export const ARALIK = {
   sonuc: [3000, 5000]
 } as const
 const AZAMI_BEKLEME = 60_000
+/**
+ * Sessiz oda: oda sürümü değişmeden ve oyuncu bir şey yapmadan geçen süre.
+ * 5 dakikadan sonra sorgu 4 kat seyrekleşir, 20 dakikadan sonra durur ("Yenile" ile ya da sekmeye dönünce sürer).
+ */
+export const SESSIZ = { yavasla: 5 * 60_000, carpan: 4, dur: 20 * 60_000 } as const
 
 interface Taslak { v: 1, oda: string, el: string, koltuk: string, surum: number, kapali: string[] }
 interface Bekleyen { v: 1, oda: string, el: string, koltuk: string, surum: number, komut: IstemciKomutu, requestId: string }
@@ -66,6 +71,16 @@ export function useOyun(istemci: OyunIstemcisi, anahtar = 'yerel') {
   const bitti = ref<null | 'sure'>(null)
   const duyuru = ref('')
   const uyari = ref('')
+  /** Uzun süre değişmeyen odada sorgu durdu. */
+  const sessiz = ref(false)
+  let sonDegisim = Date.now()
+  let sonSurum = -1
+  function hareketVar() {
+    sonDegisim = Date.now()
+    if (!sessiz.value) return
+    sessiz.value = false
+    planla() // durmuş sorgu yeniden başlar
+  }
   const mod = ref<OyunModu>('eleme')
   const taslak = ref<Set<string>>(new Set())
   const geriYigini = ref<string[]>([])
@@ -105,6 +120,10 @@ export function useOyun(istemci: OyunIstemcisi, anahtar = 'yerel') {
     // Gecikmiş eski yanıt son durumu ezmez.
     if (onceki && g && g.oda.id === onceki.oda.id && g.oda.surum < onceki.oda.surum) return
     katilabilir.value = y.katilabilir
+    if (g && g.oda.surum !== sonSurum) {
+      sonSurum = g.oda.surum
+      hareketVar()
+    }
     gorunum.value = g
     yuklendi.value = true
     if (!g?.el) return
@@ -151,7 +170,13 @@ export function useOyun(istemci: OyunIstemcisi, anahtar = 'yerel') {
     zaman = null
     const a = aralik()
     if (!calisiyor || !a || document.visibilityState !== 'visible') return
-    const temel = a[0] + Math.random() * (a[1] - a[0]) // küçük rastgele gecikme
+    const durgun = Date.now() - sonDegisim
+    if (durgun >= SESSIZ.dur) {
+      sessiz.value = true // boş ya da terk edilmiş oda: sunucuya çağrı yok
+      return
+    }
+    const carpan = durgun >= SESSIZ.yavasla ? SESSIZ.carpan : 1
+    const temel = (a[0] + Math.random() * (a[1] - a[0])) * carpan // küçük rastgele gecikme
     zaman = setTimeout(() => void tik(), Math.min(AZAMI_BEKLEME, temel * 2 ** hataSayisi))
   }
 
@@ -180,10 +205,13 @@ export function useOyun(istemci: OyunIstemcisi, anahtar = 'yerel') {
     }
   }
 
-  const yenile = () => tik()
+  const yenile = () => {
+    hareketVar()
+    return tik()
+  }
 
   function gorunurluk() {
-    if (document.visibilityState === 'visible') void tik() // dönüşte hemen güncelle
+    if (document.visibilityState === 'visible') void yenile() // dönüşte hemen güncelle
     else if (zaman) {
       clearTimeout(zaman) // görünmez sekmede dur
       zaman = null
@@ -195,6 +223,7 @@ export function useOyun(istemci: OyunIstemcisi, anahtar = 'yerel') {
   async function gonder(k: IstemciKomutu, secenek: { requestId?: string, revision?: number } = {}) {
     if (gonderiliyor.value) return
     gonderiliyor.value = true
+    hareketVar()
     uyari.value = ''
     try {
       uygula(await istemci.komut(k, secenek))
@@ -253,6 +282,7 @@ export function useOyun(istemci: OyunIstemcisi, anahtar = 'yerel') {
   }
 
   function dokun(id: string) {
+    hareketVar()
     const k = kart(id)
     if (!k || !el.value) return
     if (mod.value === 'incele') {
@@ -332,7 +362,7 @@ export function useOyun(istemci: OyunIstemcisi, anahtar = 'yerel') {
   })
 
   return {
-    gorunum, katilabilir, yuklendi, gonderiliyor, bitti, duyuru, uyari, mod, taslak, geriYigini, tahminAdayi, incelenen, bekleyenVar,
+    gorunum, katilabilir, yuklendi, gonderiliyor, bitti, duyuru, uyari, sessiz, mod, taslak, geriYigini, tahminAdayi, incelenen, bekleyenVar,
     el, siraBende, acikSayisi, hepsiKapali, kart,
     dokun, geriAl, siraVer, tahminOnayla, vazgec, katil, hazir, rovans, yenile, tekrarDene, baslat, durdur
   }

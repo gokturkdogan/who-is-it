@@ -26,7 +26,8 @@ export default defineEventHandler((event) => {
   setResponseHeaders(event, {
     'content-type': TIPLER[dosya.split('.').pop()!] ?? 'application/octet-stream',
     'content-length': statSync(dosya).size,
-    'cache-control': 'no-store',
+    // Dokular içerik özetli adla, modeller ?v=<özet> ile istenir: değişmez kabul edilir. Özetsiz istek her seferinde doğrulanır.
+    'cache-control': !gecici && (doku || getQuery(event).v) ? 'public, max-age=31536000, immutable' : 'no-cache',
     ...(gecici ? { 'x-gecici-model': '1' } : {})
   })
   return sendStream(event, createReadStream(dosya))
