@@ -117,3 +117,59 @@ def sakal_dokusu(baglam, nesneler, ayar):
         if n.image == eski:
             n.image = yeni
     return float(maske.mean())
+
+
+def _kil_dokusu(renk, boyut=512, tohum=5):
+    """Özgün kıl dokusu: kısa, yönlü, açık ve koyu kıl çizgileri (numpy)."""
+    rng = np.random.default_rng(tohum)
+    deger = np.full((boyut, boyut), 0.75, dtype=np.float32)
+    for _ in range(9000):
+        x, y = rng.integers(0, boyut, 2)
+        uzun = int(rng.integers(3, 7))
+        parlak = float(rng.choice([0.45, 0.6, 1.25, 1.45]))
+        for d in range(uzun):
+            deger[(y + d) % boyut, (x + d // 2) % boyut] = parlak
+    taban = np.array(renk, dtype=np.float32)
+    px = np.empty((boyut, boyut, 4), dtype=np.float32)
+    px[..., :3] = np.clip(taban[None, None, :] * deger[..., None], 0, 1)
+    px[..., 3] = 1.0
+    img = bpy.data.images.new("kil", boyut, boyut, alpha=False)
+    img.pixels.foreach_set(px.ravel())
+    img.pack()
+    return img
+
+
+def sakal_kabugu(baglam, nesneler, ayar):
+    """Sakal bölgesinde cilt yüzlerinin üstünde ince, kıl dokulu kabuk. Ağırlığa göre kalınlaşır."""
+    import bmesh
+    govde = next(o for o in nesneler if any(s.material and "body" in s.material.name for s in o.material_slots))
+    bm = bmesh.new()
+    bm.from_mesh(govde.data)
+    bm.verts.ensure_lookup_table()
+    co = np.array([v.co[:] for v in bm.verts])
+    w = _agirlik(co, baglam["eklem"], ayar.get("bolge", "sakal"))
+    sil = [f for f in bm.faces if min(w[v.index] for v in f.verts) < 0.3]
+    bmesh.ops.delete(bm, geom=sil, context="FACES")
+    bm.normal_update()
+    kalin = 0.0011 if ayar.get("bolge") == "biyik" else 0.0016
+    for v in bm.verts:
+        v.co += v.normal * kalin * (0.6 + 0.4 * float(w[v.index]) if v.index < len(w) else 1.0)
+    me = bpy.data.meshes.new("sakal")
+    bm.to_mesh(me)
+    bm.free()
+    if not me.polygons:
+        return []
+    for f in me.polygons:
+        f.use_smooth = True
+    mat = bpy.data.materials.new("sakal")
+    mat.use_nodes = True
+    p = mat.node_tree.nodes.get("Principled BSDF")
+    p.inputs["Roughness"].default_value = 0.85
+    doku = mat.node_tree.nodes.new("ShaderNodeTexImage")
+    doku.image = _kil_dokusu(ayar["renk"])
+    mat.node_tree.links.new(doku.outputs["Color"], p.inputs["Base Color"])
+    me.materials.clear()
+    me.materials.append(mat)
+    ob = bpy.data.objects.new("sakal", me)
+    bpy.context.scene.collection.objects.link(ob)
+    return [ob]

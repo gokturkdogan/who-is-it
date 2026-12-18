@@ -4,12 +4,13 @@ import { mkdirSync, writeFileSync } from 'node:fs'
 import { fileURLToPath } from 'node:url'
 import { elDagit } from '../../server/game/dagitim.ts'
 import { kriptoRastgele } from '../../server/game/rastgele.ts'
-import { KATALOG } from '../../server/katalog/index.ts'
+import { OYNANABILIR } from '../../server/katalog/index.ts'
 import { gorunurOzellikler } from '../../server/katalog/imza.ts'
 import type { Karakter } from '../../server/katalog/tipler.ts'
 
 const EL = Number(process.argv[2] ?? 10_000)
-const tum = KATALOG.karakterler
+// Onaylı (oynanabilir) karakterler üzerinde: modeli eksik veya onaysız olan dağıtıma girmez.
+const tum = OYNANABILIR
 const kanit = fileURLToPath(new URL('../../docs/ilerleme/kanit/02/', import.meta.url))
 
 const konum = { a: Array<number>(20).fill(0), b: Array<number>(20).fill(0) }

@@ -26,8 +26,8 @@ export type YuzKili = typeof YUZ_KILLARI[number]
 export type Yaka = typeof YAKALAR[number]
 export type UstRengi = typeof UST_RENKLERI[number]
 
-/** Saçın kulağı örttüğü biçimler. Bu biçimlerde küpe görünmez sayılır. */
-export const KULAK_ORTEN: ReadonlySet<SacBicimi> = new Set(['uzun', 'kut'])
+/** Saçın kulağı örttüğü biçimler. Bu biçimlerde küpe görünmez sayılır. Kıvırcık: Faz 09 incelemesinde kulak memesini önden örttüğü görüldü. */
+export const KULAK_ORTEN: ReadonlySet<SacBicimi> = new Set(['uzun', 'kut', 'kivircik'])
 
 /** Aksesuarlar hariç yüz geometrisi tarifi. Ten tonu geometri değildir, ayırt edici özellik de sayılmaz. */
 export interface YuzTarifi {

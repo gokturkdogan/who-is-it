@@ -20,8 +20,13 @@ describe('katalog v1', () => {
     expect(genelMetin(katalogUret().katalog)).toBe(readFileSync(GENEL_YOL, 'utf8'))
   })
 
-  it('tarif sayısı onaylı model sayısı değildir', () => {
-    expect(KATALOG.karakterler.filter(k => k.model.durum === 'onayli')).toHaveLength(0)
+  it('onaylı model yalnız onay kaydından gelir; tarif sayısı onay sayılmaz', () => {
+    const kayit = JSON.parse(readFileSync('tools/characters/katalog/onay.v1.json', 'utf8')) as { onayli: string[], insanOnayi: boolean, telefonKontrolu: string }
+    const onayli = KATALOG.karakterler.filter(k => k.model.durum === 'onayli').map(k => k.id)
+    expect(onayli).toStrictEqual(KATALOG.karakterler.map(k => k.id).filter(id => kayit.onayli.includes(id)))
+    expect(new Set(kayit.onayli).size).toBe(kayit.onayli.length)
+    expect(kayit.insanOnayi).toBe(false)
+    expect(kayit.telefonKontrolu).toMatch(/^bekliyor/)
   })
 
   it('istemci tanımı yalnız çizim alanlarını taşır', () => {

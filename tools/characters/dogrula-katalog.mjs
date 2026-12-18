@@ -19,6 +19,7 @@ function hakBul(parca, t) {
   const ozgun = { gozluk: 'gozluk:', kupe: 'kupe:', balikci: 'yaka:balikci', kivircik: 'sac:kivircik', topuz: 'sac:topuz' }
   if (parca === 'body') return haklar.find(h => h.parca === 'taban-mesh-ve-hedefler')
   if (parca === 'kesit') return { parca: 'kesit-kapagi', lisans: 'proje' }
+  if (parca === 'sakal') return haklar.find(h => h.parca === 'sakal' || h.parca === 'biyik')
   if (ozgun[parca]) return haklar.find(h => h.parca.startsWith(ozgun[parca]))
   return haklar.find(h => h.parca === `${parca}.mhclo`)
 }

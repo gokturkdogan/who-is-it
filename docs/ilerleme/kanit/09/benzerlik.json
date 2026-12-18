@@ -1,0 +1,283 @@
+{
+ "cift": 124750,
+ "yuzGeometri": {
+  "birim": "mm (normalize, ortalama ölçeğe çevrilmiş RMS)",
+  "dagilim": {
+   "min": 0.619,
+   "y01": 0.999,
+   "y1": 1.38,
+   "medyan": 4.659,
+   "max": 8.011
+  },
+  "enBenzer": [
+   {
+    "a": "k0164",
+    "b": "k0384",
+    "mesafe": 0.619
+   },
+   {
+    "a": "k0145",
+    "b": "k0440",
+    "mesafe": 0.622
+   },
+   {
+    "a": "k0282",
+    "b": "k0372",
+    "mesafe": 0.631
+   },
+   {
+    "a": "k0006",
+    "b": "k0345",
+    "mesafe": 0.649
+   },
+   {
+    "a": "k0098",
+    "b": "k0327",
+    "mesafe": 0.698
+   },
+   {
+    "a": "k0187",
+    "b": "k0213",
+    "mesafe": 0.698
+   },
+   {
+    "a": "k0397",
+    "b": "k0432",
+    "mesafe": 0.706
+   },
+   {
+    "a": "k0282",
+    "b": "k0403",
+    "mesafe": 0.726
+   },
+   {
+    "a": "k0176",
+    "b": "k0277",
+    "mesafe": 0.729
+   },
+   {
+    "a": "k0033",
+    "b": "k0112",
+    "mesafe": 0.734
+   },
+   {
+    "a": "k0041",
+    "b": "k0384",
+    "mesafe": 0.759
+   },
+   {
+    "a": "k0404",
+    "b": "k0451",
+    "mesafe": 0.763
+   }
+  ]
+ },
+ "tablaIci": {
+  "tekilCift": 31,
+  "farklar": [
+   {
+    "a": "k0023",
+    "b": "k0261",
+    "mesafe": 0.0071,
+    "fark": [
+     "+sac-tonu:kahverengi",
+     "+gozluk:koseli",
+     "-sac-tonu:kizil",
+     "-gozluk:yuvarlak"
+    ]
+   },
+   {
+    "a": "k0079",
+    "b": "k0354",
+    "mesafe": 0.0074,
+    "fark": [
+     "+gozluk:koseli",
+     "+yaka:bisiklet",
+     "-yaka:v"
+    ]
+   },
+   {
+    "a": "k0028",
+    "b": "k0265",
+    "mesafe": 0.0082,
+    "fark": [
+     "+sac-tonu:siyah",
+     "+gozluk:yuvarlak",
+     "-sac-tonu:kahverengi",
+     "-gozluk:koseli"
+    ]
+   },
+   {
+    "a": "k0226",
+    "b": "k0408",
+    "mesafe": 0.0087,
+    "fark": [
+     "+gozluk:yuvarlak",
+     "+kupe"
+    ]
+   },
+   {
+    "a": "k0035",
+    "b": "k0338",
+    "mesafe": 0.009,
+    "fark": [
+     "+sac:kel",
+     "-sac:kisa-toplu",
+     "-sac-tonu:gri",
+     "-yuz-kili:biyik"
+    ]
+   },
+   {
+    "a": "k0446",
+    "b": "k0487",
+    "mesafe": 0.0096,
+    "fark": [
+     "+yuz-kili:biyik",
+     "+kupe",
+     "-gozluk:yuvarlak",
+     "-yuz-kili:sakal"
+    ]
+   },
+   {
+    "a": "k0265",
+    "b": "k0412",
+    "mesafe": 0.0099,
+    "fark": [
+     "+gozluk:koseli",
+     "+yaka:v",
+     "-yaka:bisiklet"
+    ]
+   },
+   {
+    "a": "k0206",
+    "b": "k0489",
+    "mesafe": 0.0099,
+    "fark": [
+     "+yaka:v",
+     "-gozluk:yuvarlak",
+     "-yaka:bisiklet"
+    ]
+   },
+   {
+    "a": "k0168",
+    "b": "k0411",
+    "mesafe": 0.0099,
+    "fark": [
+     "+yuz-kili:biyik",
+     "-gozluk:koseli"
+    ]
+   },
+   {
+    "a": "k0017",
+    "b": "k0397",
+    "mesafe": 0.0101,
+    "fark": [
+     "+sac-tonu:kizil",
+     "+gozluk:koseli",
+     "-sac-tonu:kahverengi",
+     "-kupe"
+    ]
+   },
+   {
+    "a": "k0282",
+    "b": "k0342",
+    "mesafe": 0.0102,
+    "fark": [
+     "+yuz-kili:biyik",
+     "-gozluk:yuvarlak"
+    ]
+   },
+   {
+    "a": "k0062",
+    "b": "k0330",
+    "mesafe": 0.0105,
+    "fark": [
+     "+sac-tonu:siyah",
+     "+gozluk:yuvarlak",
+     "+kupe",
+     "-sac-tonu:kahverengi"
+    ]
+   }
+  ],
+  "el": 10000,
+  "tabla": 20000,
+  "havuz": "onaylı",
+  "esik": 0.012,
+  "esikAltiTabla": 853,
+  "enDusuk": 0.0071,
+  "y1": 0.0099,
+  "medyan": 0.0214
+ },
+ "portre": {
+  "birim": "ortalama mutlak RGB farkı (0–1), 16×20",
+  "dagilim": {
+   "min": 0.006,
+   "y01": 0.013,
+   "y1": 0.028,
+   "medyan": 0.102,
+   "max": 0.208
+  },
+  "enBenzer": [
+   {
+    "a": "k0163",
+    "b": "k0325",
+    "mesafe": 0.0063
+   },
+   {
+    "a": "k0100",
+    "b": "k0320",
+    "mesafe": 0.0065
+   },
+   {
+    "a": "k0014",
+    "b": "k0278",
+    "mesafe": 0.0065
+   },
+   {
+    "a": "k0324",
+    "b": "k0421",
+    "mesafe": 0.0065
+   },
+   {
+    "a": "k0019",
+    "b": "k0449",
+    "mesafe": 0.0066
+   },
+   {
+    "a": "k0073",
+    "b": "k0152",
+    "mesafe": 0.0068
+   },
+   {
+    "a": "k0130",
+    "b": "k0239",
+    "mesafe": 0.0071
+   },
+   {
+    "a": "k0023",
+    "b": "k0261",
+    "mesafe": 0.0071
+   },
+   {
+    "a": "k0398",
+    "b": "k0414",
+    "mesafe": 0.0074
+   },
+   {
+    "a": "k0374",
+    "b": "k0396",
+    "mesafe": 0.0074
+   },
+   {
+    "a": "k0079",
+    "b": "k0354",
+    "mesafe": 0.0074
+   },
+   {
+    "a": "k0038",
+    "b": "k0170",
+    "mesafe": 0.0074
+   }
+  ]
+ }
+}

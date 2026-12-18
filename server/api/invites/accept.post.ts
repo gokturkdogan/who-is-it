@@ -1,14 +1,13 @@
+import { oyunDagit } from '../../game/oyunDagitimi'
 import { uygulamaVeritabani } from '../../db/baglanti'
 import { davetBul, komutIsle, uyelik } from '../../db/oda'
-import { elDagit } from '../../game/dagitim'
 import { kriptoRastgele } from '../../game/rastgele'
-import { KATALOG } from '../../katalog/index'
 import { hataEsle } from '../../guvenlik/hata'
 import { istemciIp, jsonGovde, sinirla } from '../../guvenlik/istek'
 import { oturumGerekli } from '../../guvenlik/oturum'
 import { davetKabulDogrula } from '../../guvenlik/sema'
 
-const ortam = { rng: kriptoRastgele, dagit: () => elDagit(KATALOG.karakterler, kriptoRastgele) }
+const ortam = { rng: kriptoRastgele, dagit: () => oyunDagit(kriptoRastgele) }
 
 // Davet yalnız açık POST ile kullanılır (bağlantı önizleme GET'i koltuk alamaz). Belirteç gövdede gelir.
 export default defineEventHandler(async (event) => {

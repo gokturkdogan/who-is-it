@@ -142,3 +142,15 @@ DB, oturum, oda, yayın hesabı ve 3B sahne sonraki fazlarda. Bu fazda hesap vey
 | Çekirdek `bust.py`, toplu `katalog_bust.py`, Node hattı `uret-katalog.mjs` | Girdi özeti (tarif + standart + kod) ve dosya özeti eşleşirse atlanır. 20'lik gruplar, hatalı karakter grubu durdurmaz, geçici dosyadan doğrulama sonrası atomik taşıma. |
 | Doğrulama `dogrula-katalog.mjs` | GLB geri okuma, zorunlu parçalar, doku ve WebP başlığı, iki LOD'da aynı parça ve ±%3 ölçü, parça başına lisans kaydı, yüz tekilliği (her çiftte en az bir nokta ≥2 mm). |
 | Sürümlü yollar `/modeller/v1/…` ve manifest `model-manifest.v1.json` | Yeni sürüm `v2` yanına yazılır. Oda kaydı katalog sürümünü taşır, aktif odalar süreleri bitene kadar eski yolları kullanır. |
+
+## Faz 09 · Ayırt edilebilirlik ve görsel onay
+
+| Karar | Gerekçe |
+|---|---|
+| Oyun yalnız `OYNANABILIR` (model.durum = onayli) üzerinden dağıtır (`server/game/oyunDagitimi.ts`) | Onaysız veya eksik modelli karakter tablaya ve hedefe giremez. |
+| Onay kaynağı `tools/characters/katalog/onay.v1.json`; `insanOnayi: false`, `telefonKontrolu: bekliyor` | Asistanın 25 sayfa görsel incelemesi insan veya telefon onayı yerine yazılmaz. |
+| Önden saç sınıfı: kısa, atkuyruğu, topuz → `kisa-toplu` | Önden bakışta ayırt edilmiyorlar. Görünürlük modeli görünmeyen farkı sayıyordu. |
+| Kel ile saçlı ayrımı yalnız saç-ten karşıtlığı ≥0,12 ise sayılır | Koyu tende kısa siyah saç önden kel gibi görünüyor. |
+| Kıvırcık kulağı örter (`KULAK_ORTEN`) | Küpe kıvırcık saçın altında kalıyordu. |
+| Şapkalıda saç varlığı yok | Saç fötrün kenarından ve tepesinden taşıyor, gizli sayılan saç tonunu sızdırıyordu. |
+| Benzerlik ölçümü algoritmik, onay görsel | Portre metriği küçük aksesuarı (gözlük biçimi, bıyık) yakalayamıyor. Eşik 0,012 montajlara bakılarak ayarlandı, yalnız inceleme sırası için kullanılır. |

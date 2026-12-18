@@ -1,16 +1,15 @@
 // YALNIZ GELİŞTİRME: Faz 03 hakemini bellek içi depoyla çalıştıran yerel deneme adaptörü.
 // Üretim derlemesine girmez (nuxt.config $production.nitro.ignore). Gerçek API Faz 06'da gelir.
+import { oyunDagit } from '../game/oyunDagitimi.ts'
 import { randomUUID } from 'node:crypto'
 import type { OyuncuGorunumu } from '../../shared/gorunum.ts'
-import { elDagit } from '../game/dagitim.ts'
 import { oyuncuGorunumu } from '../game/gorunum.ts'
 import { calistir, HakemHatasi, koltukBul, odaOlustur } from '../game/hakem.ts'
 import type { Komut, OdaDurumu } from '../game/hakem.ts'
 import { kriptoRastgele } from '../game/rastgele.ts'
-import { KATALOG } from '../katalog/index.ts'
 
 const odalar = new Map<string, OdaDurumu>()
-const ortam = { rng: kriptoRastgele, dagit: () => elDagit(KATALOG.karakterler, kriptoRastgele) }
+const ortam = { rng: kriptoRastgele, dagit: () => oyunDagit(kriptoRastgele) }
 
 export interface LabYaniti {
   gorunum: OyuncuGorunumu | null

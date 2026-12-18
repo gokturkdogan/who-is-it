@@ -9,7 +9,7 @@ import { MeshoptDecoder, MeshoptEncoder } from 'meshoptimizer'
 import { kok } from './ortak.mjs'
 
 export const SURUM = 'v1'
-export const HAT_SURUMU = 'hat-2'
+export const HAT_SURUMU = 'hat-3'
 export const CIKTI = join(kok, 'tools/characters/output/katalog', SURUM)
 export const DURUM_YOLU = join(CIKTI, 'durum.json')
 export const OZEL_KAYIT = join(kok, 'tools/characters/output/katalog/uretim.v1.json')
@@ -130,6 +130,7 @@ export function beklenenParcalar(t) {
   if (oz.kupe) p.push('kupe')
   if (oz.balikci) p.push('balikci')
   if (oz.kivircik) p.push('kivircik')
+  if (oz.sakal) p.push('sakal')
   if ((t.sac_islem ?? []).includes('topuz') && !t.giysi.some(g => g.startsWith('fedora'))) p.push('topuz')
   return p
 }

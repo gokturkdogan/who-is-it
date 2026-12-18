@@ -16,3 +16,6 @@ export function karakter(id: string): Karakter {
 export function cizimTanimi(k: Karakter): CizimTanimi {
   return { id: k.id, ad: k.ad, model: { tabla: k.model.lod.tabla, yakin: k.model.lod.yakin, onayli: k.model.durum === 'onayli' }, surum: k.surum }
 }
+
+/** Oyuna seçilebilecekler: yalnız modeli üretilmiş ve görsel onayı verilmiş karakterler. */
+export const OYNANABILIR: Karakter[] = KATALOG.karakterler.filter(k => k.model.durum === 'onayli')

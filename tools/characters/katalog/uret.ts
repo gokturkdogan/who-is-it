@@ -15,6 +15,9 @@ import { tohumluRastgele } from '../../ortak/tohumlu.ts'
 import { ERKEK_ADLARI, KADIN_ADLARI } from './adlar.ts'
 
 export const KATALOG_TOHUMU = 20261217
+/** Görsel inceleme onay kaydı (Faz 09). Onaylılar katalogda model.durum = 'onayli' olur ve oyuna seçilebilir. */
+const ONAY_YOLU = fileURLToPath(new URL('./onay.v1.json', import.meta.url))
+const ONAYLI: ReadonlySet<string> = new Set(existsSync(ONAY_YOLU) ? (JSON.parse(readFileSync(ONAY_YOLU, 'utf8')) as { onayli: string[] }).onayli : [])
 const N = 500
 
 const kok = fileURLToPath(new URL('../../../', import.meta.url))
@@ -143,15 +146,23 @@ function giysiVarligi(yaka: Yaka, y: YuzTarifi, id: string): { varlik: string, b
   }
 }
 
-const GOZLUK_RENKLERI: [number, number, number][] = [[0.05, 0.04, 0.035], [0.25, 0.12, 0.05], [0.55, 0.42, 0.22], [0.6, 0.6, 0.62]]
-const KUPE_RENKLERI: [number, number, number][] = [[0.85, 0.65, 0.3], [0.85, 0.85, 0.88]]
+// Küçük kartta okunması için çerçeve rengi cilde karşı kontrastlı seçilir (Faz 09):
+// açık tende koyu (siyah, koyu kahve, lacivert, bordo), koyu tende parlak (altın, gümüş, kırmızı, mavi).
+const GOZLUK_KOYU: [number, number, number][] = [[0.02, 0.018, 0.016], [0.12, 0.05, 0.02], [0.03, 0.05, 0.14], [0.2, 0.03, 0.04]]
+const GOZLUK_PARLAK: [number, number, number][] = [[0.9, 0.7, 0.28], [0.85, 0.85, 0.88], [0.75, 0.1, 0.08], [0.2, 0.5, 0.85]]
+/** Sakal/bıyık rengi: saç tonunun koyu, cilde karşı kontrastlı karşılığı. */
+const KIL_RGB: Record<SacTonu | 'yok', [number, number, number]> = {
+  siyah: [0.02, 0.016, 0.014], kahverengi: [0.07, 0.04, 0.022], sari: [0.28, 0.18, 0.08], kizil: [0.3, 0.09, 0.03], gri: [0.3, 0.3, 0.29], yok: [0.05, 0.035, 0.025]
+}
+const KUPE_RENKLERI: [number, number, number][] = [[0.95, 0.75, 0.3], [0.92, 0.92, 0.95]]
 
 function uretimKaydi(k: Karakter, rng: Rastgele): UretimKaydi {
   const y = k.yuz
-  const sac = sacVarligi(k.sac.bicim, y, k.id)
+  // Şapka saçı tamamen örter: şapkalıda saç varlığı yok (Faz 09: kenardan taşan saç gizli sayılan ipucunu sızdırıyordu).
+  const sac = k.sapka ? { varlik: null, islem: [], ozgun: null } : sacVarligi(k.sac.bicim, y, k.id)
   const giysi = giysiVarligi(k.yaka, y, k.id)
   const ozgun: string[] = [`ust-rengi:${k.ustRengi}`]
-  if (k.sac.ton !== 'yok') ozgun.push(`sac-tonu:${k.sac.ton}`)
+  if (k.sac.ton !== 'yok' && !k.sapka) ozgun.push(`sac-tonu:${k.sac.ton}`)
   if (sac.ozgun) ozgun.push(`sac:${sac.ozgun}`)
   if (sac.islem.includes('percem-kirp')) ozgun.push('sac:kut-percem')
   if (giysi.balikci) ozgun.push('yaka:balikci')
@@ -185,12 +196,12 @@ function uretimKaydi(k: Karakter, rng: Rastgele): UretimKaydi {
   }
   const hedef = hedefler(y, rng)
   const sacRengi = k.sac.ton === 'yok' ? null : SAC_RGB[k.sac.ton]
-  const kilRengi = sacRengi && k.sac.ton !== 'sari' ? sacRengi.map(v => +(v * 0.9).toFixed(3)) : [0.09, 0.065, 0.05]
+  const kilRengi = KIL_RGB[k.sac.ton]
   const oz: Record<string, unknown> = {}
-  if (k.gozluk !== 'yok') oz.gozluk = { bicim: k.gozluk === 'yuvarlak' ? 'yuvarlak' : 'dikdortgen', renk: sec(GOZLUK_RENKLERI, rng) }
+  if (k.gozluk !== 'yok') oz.gozluk = { bicim: k.gozluk === 'yuvarlak' ? 'yuvarlak' : 'dikdortgen', renk: sec(y.ten >= 4 ? GOZLUK_PARLAK : GOZLUK_KOYU, rng) }
   if (k.kupe !== 'yok') oz.kupe = { bicim: k.kupe === 'halka' ? 'halka' : 'tas', renk: sec(KUPE_RENKLERI, rng) }
-  if (k.yuzKili !== 'yok') oz.sakal = { renk: kilRengi, yogunluk: k.yuzKili === 'biyik' ? 0.78 : 0.62, bolge: k.yuzKili === 'biyik' ? 'biyik' : 'sakal' }
-  if (giysi.balikci) oz.balikci = { renk: UST_RGB[k.ustRengi].map(v => +(v * 0.85).toFixed(3)) }
+  if (k.yuzKili !== 'yok') oz.sakal = { renk: kilRengi, yogunluk: k.yuzKili === 'biyik' ? 0.88 : 0.8, bolge: k.yuzKili === 'biyik' ? 'biyik' : 'sakal' }
+  if (giysi.balikci) oz.balikci = { renk: UST_RGB[k.ustRengi].map(v => +(v * 0.62).toFixed(3)) }
   if (sac.ozgun === 'kivircik') oz.kivircik = { renk: sacRengi ?? SAC_RGB.siyah, hacim: +(0.012 + rng(6) / 1000).toFixed(3) }
   const blender = {
     id: k.id,
@@ -361,7 +372,7 @@ export function katalogUret(tohum = KATALOG_TOHUMU): { katalog: Katalog, uretim:
       ustRengi: renk[i]!,
       ipuclari: [],
       model: {
-        durum: 'tarif',
+        durum: ONAYLI.has(id) ? 'onayli' : 'tarif',
         parcalar: [],
         lod: { tabla: `/modeller/${KATALOG_SURUMU}/${id}-tabla.glb`, yakin: `/modeller/${KATALOG_SURUMU}/${id}-yakin.glb` }
       },
@@ -420,5 +431,5 @@ if (import.meta.url === `file://${process.argv[1]}`) {
   writeFileSync(OZEL_YOL, ozel)
   const eksik = new Map<string, number>()
   for (const u of uretim) for (const e of u.eksik) eksik.set(e, (eksik.get(e) ?? 0) + 1)
-  console.log(`${katalog.karakterler.length} tarif yazıldı. Onaylı model: 0. Eksik varlık: ${[...eksik].map(([a, n]) => `${a}=${n}`).join(', ')}`)
+  console.log(`${katalog.karakterler.length} tarif yazıldı. Onaylı model: ${katalog.karakterler.filter(k => k.model.durum === 'onayli').length}. Eksik varlık: ${[...eksik].map(([a, n]) => `${a}=${n}`).join(', ')}`)
 }

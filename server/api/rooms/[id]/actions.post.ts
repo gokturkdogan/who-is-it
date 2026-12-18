@@ -1,14 +1,13 @@
+import { oyunDagit } from '../../../game/oyunDagitimi'
 import { uygulamaVeritabani } from '../../../db/baglanti'
 import { komutIsle, odaOku, uyelik } from '../../../db/oda'
-import { elDagit } from '../../../game/dagitim'
 import { kriptoRastgele } from '../../../game/rastgele'
-import { KATALOG } from '../../../katalog/index'
 import { hataEsle } from '../../../guvenlik/hata'
 import { jsonGovde, sinirla } from '../../../guvenlik/istek'
 import { oturumGerekli } from '../../../guvenlik/oturum'
 import { aksiyonDogrula, odaIdDogrula } from '../../../guvenlik/sema'
 
-const ortam = { rng: kriptoRastgele, dagit: () => elDagit(KATALOG.karakterler, kriptoRastgele) }
+const ortam = { rng: kriptoRastgele, dagit: () => oyunDagit(kriptoRastgele) }
 
 // Oyun aksiyonu: önce üyelik, sonra tek transaction (kilit + işlem kimliği + beklenen sürüm + hakem).
 // Reddedilirse 409 ve güvenli güncel görünüm döner; istemci onunla uzlaşır.

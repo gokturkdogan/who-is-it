@@ -346,7 +346,7 @@ def uret(k, cikti):
     ek += topuz(k, pisik, baglam)
     if "kivircik" in k.get("ozgun", {}):
         ek += kivircik_sac(baglam, pisik, k["ozgun"]["kivircik"])
-    sakal_uygula(k, baglam, pisik)
+    ek += sakal_uygula(k, baglam, pisik)
 
     yuz_dosyasi = os.path.join(cikti, f"{k['id']}-yuz.f32")
     yuz_tanimi(baglam).tofile(yuz_dosyasi)
@@ -442,15 +442,15 @@ def gozluk(baglam, ayar):
             x = rx * math.copysign(abs(c) ** (2 / us), c)
             z = rz * math.copysign(abs(s) ** (2 / us), s)
             noktalar.append((m.x + x, m.y + 0.004 * (abs(x) / rx) ** 2, m.z + z))
-        parcalar.append(egri_nesnesi("cerceve", noktalar, 0.0016, True, mat))
+        parcalar.append(egri_nesnesi("cerceve", noktalar, 0.0023, True, mat))
         kenar.append((m.x + math.copysign(rx, m.x), m.y + 0.004, m.z + rz * 0.4))
     ic_sol = (sol.x - math.copysign(rx, sol.x), on_y - 0.012, sol.z + 0.006)
     ic_sag = (sag.x - math.copysign(rx, sag.x), on_y - 0.012, sag.z + 0.006)
-    parcalar.append(egri_nesnesi("kopru", [ic_sol, (0, on_y - 0.014, sol.z + 0.01), ic_sag], 0.0014, False, mat))
+    parcalar.append(egri_nesnesi("kopru", [ic_sol, (0, on_y - 0.014, sol.z + 0.01), ic_sag], 0.002, False, mat))
     for (x, y, z) in kenar:
         isaret = math.copysign(1, x)
         arka = (isaret * (bas_yari + 0.004), kulak_y, z - 0.004)
-        parcalar.append(egri_nesnesi("sap", [(x, y, z), (isaret * (bas_yari + 0.005), y + 0.02, z), arka, (arka[0] - isaret * 0.004, arka[1] + 0.012, z - 0.018)], 0.0013, False, mat))
+        parcalar.append(egri_nesnesi("sap", [(x, y, z), (isaret * (bas_yari + 0.005), y + 0.02, z), arka, (arka[0] - isaret * 0.004, arka[1] + 0.012, z - 0.018)], 0.0019, False, mat))
     return parcalar
 
 
@@ -468,10 +468,10 @@ def kupe(baglam, ayar):
         if ayar["bicim"] == "halka":
             r = 0.012
             noktalar = [(p.x + isaret * 0.001, p.y + r * math.sin(2 * math.pi * i / 24), p.z - r + r * math.cos(2 * math.pi * i / 24)) for i in range(24)]
-            parcalar.append(egri_nesnesi("halka", noktalar, 0.0016, True, mat))
+            parcalar.append(egri_nesnesi("halka", noktalar, 0.0021, True, mat))
         else:
             bm = bmesh.new()
-            bmesh.ops.create_icosphere(bm, subdivisions=2, radius=0.0038, matrix=Matrix.Translation((p.x + isaret * 0.0025, p.y, p.z + 0.002)))
+            bmesh.ops.create_icosphere(bm, subdivisions=2, radius=0.0068, matrix=Matrix.Translation((p.x + isaret * 0.0025, p.y, p.z + 0.002)))
             me = bpy.data.meshes.new("tas")
             bm.to_mesh(me)
             bm.free()
@@ -497,11 +497,13 @@ def ozgun_parcalar(k, baglam):
 
 
 def sakal_uygula(k, baglam, pisik):
+    """Sakal/bıyık: cilde kıl gölgesi boyanır ve kıl dokulu ince kabuk eklenir (koyu tende de okunur)."""
     ayar = k.get("ozgun", {}).get("sakal")
     if not ayar:
-        return
-    from sakal import sakal_dokusu  # aynı klasörde
+        return []
+    from sakal import sakal_dokusu, sakal_kabugu  # aynı klasörde
     sakal_dokusu(baglam, pisik, ayar)
+    return sakal_kabugu(baglam, pisik, ayar)
 
 
 # --- Faz 08 eklemeleri ---------------------------------------------------
@@ -618,36 +620,48 @@ def topuz(k, nesneler, baglam):
 
 
 def balikci(baglam, ayar):
-    """Özgün balıkçı yaka: boyun profilini izleyen kalın örgü halka."""
+    """Özgün balıkçı yaka: tişört yakasından çene altına kadar boynu saran kalın, giysi renginde boyunluk.
+    Alt kenarı genişleyip tişört yakasını örter; üstte kıvrım kalınlaşır."""
     e = baglam["eklem"]
     co = baglam["co"][baglam["govde_ix"]]
-    alt = e["joint-neck"].z - 0.01
-    ust = e["cene"].z - 0.028
-    halka, dilim = 32, 8
+    eksen = np.array([0.0, e["joint-neck"].y])
+    alt = e["joint-neck"].z - 0.035
+    ust = e["cene"].z - 0.018
+    halka, dilim = 36, 10
     koseler, yuzler = [], []
+    onceki = 0.058
     for j in range(dilim + 1):
         z = alt + (ust - alt) * j / dilim
-        bant_ = co[(np.abs(co[:, 2] - z) < 0.006) & (np.hypot(co[:, 0], co[:, 1] - e["joint-neck"].y) < 0.085)]
-        merkez = bant_[:, :2].mean(axis=0) if len(bant_) else np.array([0.0, e["joint-neck"].y])
-        aci = np.arctan2(bant_[:, 1] - merkez[1], bant_[:, 0] - merkez[0]) if len(bant_) else np.array([])
-        yar = np.linalg.norm(bant_[:, :2] - merkez, axis=1) if len(bant_) else np.array([])
-        kalin = 0.006 + (0.006 if j >= dilim - 1 else 0.0)  # üstte kıvrım
+        bant_ = co[(np.abs(co[:, 2] - z) < 0.007) & (np.hypot(co[:, 0], co[:, 1] - eksen[1]) < 0.08)]
+        merkez = bant_[:, :2].mean(axis=0) if len(bant_) > 8 else eksen
+        aci = np.arctan2(bant_[:, 1] - merkez[1], bant_[:, 0] - merkez[0]) if len(bant_) > 8 else np.array([])
+        yar = np.linalg.norm(bant_[:, :2] - merkez, axis=1) if len(bant_) > 8 else np.array([])
+        alt_pay = 0.012 * max(0.0, 1 - j / 3)  # alt kenar tişört yakasını örtecek kadar geniş
+        kivrim = 0.004 if j >= dilim - 2 else 0.0
         for i in range(halka):
             t = 2 * math.pi * i / halka - math.pi
-            fark = np.abs((aci - t + math.pi) % (2 * math.pi) - math.pi)
-            r = float(yar[fark < 0.25].max()) if (fark < 0.25).any() else 0.055
+            if len(yar):
+                fark = np.abs((aci - t + math.pi) % (2 * math.pi) - math.pi)
+                r = float(yar[fark < 0.3].max()) if (fark < 0.3).any() else onceki
+            else:
+                r = onceki
+            r = max(r, 0.048)
+            onceki = r
+            kalin = 0.008 + alt_pay + kivrim
             koseler.append((merkez[0] + (r + kalin) * math.cos(t), merkez[1] + (r + kalin) * math.sin(t), z))
     for j in range(dilim):
         for i in range(halka):
-            a = j * halka + i
-            b = j * halka + (i + 1) % halka
-            yuzler.append((a, b, b + halka, a + halka))
+            a_ = j * halka + i
+            b_ = j * halka + (i + 1) % halka
+            yuzler.append((a_, b_, b_ + halka, a_ + halka))
     me = bpy.data.meshes.new("balikci")
     me.from_pydata(koseler, [], yuzler)
     me.update()
     for f in me.polygons:
         f.use_smooth = True
-    me.materials.append(malzeme("balikci", ayar["renk"], puruz=0.92))
+    mat = malzeme("balikci", ayar["renk"], puruz=0.95)
+    mat.use_backface_culling = False
+    me.materials.append(mat)
     ob = bpy.data.objects.new("balikci", me)
     bpy.context.scene.collection.objects.link(ob)
     return [ob]

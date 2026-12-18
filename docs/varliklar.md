@@ -78,3 +78,13 @@ Ek CC0 varlıklar (aynı sistem paketi): bob02, short01/04, long01, ponytail01, 
 | Giysi ve saç rengi | CC0 dokuların parlaklık korunarak renklendirilmesi |
 
 Yayın dosyaları: `tools/characters/output/katalog/v1/kNNNN-{tabla,yakin}.glb` (meshopt + nicemleme) ve içerik özetli `dokular/*.webp`. Genel manifest `server/katalog/model-manifest.v1.json` parça başına lisans içerir; kaynak yolları ve üretim parametreleri yalnız yerel `durum.json` ve `uretim.v1.json` içindedir (Git dışı).
+
+## Faz 09 · Görsel düzeltmeler
+
+| Parça | Değişiklik |
+|---|---|
+| Sakal / bıyık | UV boyama yerine yüz bölgesinden (ağırlık ≥0,3) türetilen ince kabuk (`sakal.py sakal_kabugu`), özgün kıl dokusu; renk saç tonundan (`KIL_RGB`) |
+| Gözlük | Çerçeve kalınlaştırıldı; renk tene göre koyu ya da parlak palet |
+| Küpe | Halka ve taş büyütüldü |
+| Balıkçı yaka | Boynu saran tüp, üst renginin koyu tonu |
+| Fötr | Şapkalıda saç üretilmez (saç taşması giderildi) |

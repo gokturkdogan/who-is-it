@@ -158,8 +158,8 @@ export class PortreLab {
   }
 
   /** Yük denemesi: aynı modelleri 20 yuvada tekrar kullanır. Nihai 20'li seçim değildir. */
-  async yuvaGoster(idler: string[]) {
-    const sahneler = await Promise.all(idler.map(id => this.modelYukle(id, 'tabla')))
+  async yuvaGoster(idler: string[], lod: Lod = 'tabla', aciDerece = 0) {
+    const sahneler = await Promise.all(idler.map(id => this.modelYukle(id, lod)))
     this.kip = 'yuva'
     this.kokuTemizle()
     this.kok.rotation.y = 0
@@ -175,6 +175,7 @@ export class PortreLab {
       const bust = kaynak.scene.clone() // geometri ve malzeme paylaşılır
       bust.scale.setScalar(0.9)
       bust.position.set(x, y - KART.yukseklik / 2 + 0.03, 0)
+      bust.rotation.y = MathUtils.degToRad(aciDerece)
       this.kok.add(bust)
     }
     this.kok.add(kartlar)

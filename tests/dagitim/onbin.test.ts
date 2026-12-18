@@ -1,10 +1,11 @@
 import { describe, expect, it } from 'vitest'
 import { elDagit } from '../../server/game/dagitim.ts'
-import { KATALOG } from '../../server/katalog/index.ts'
+import { OYNANABILIR } from '../../server/katalog/index.ts'
 import { tohumluRastgele } from '../../tools/ortak/tohumlu.ts'
 import { eliDenetle } from '../yardim/el.ts'
 
-const tum = KATALOG.karakterler
+// Onaylı (oynanabilir) karakterler üzerinde: modeli eksik veya onaysız olan dağıtıma girmez.
+const tum = OYNANABILIR
 const harita = new Map(tum.map(k => [k.id, k]))
 
 describe('10.000 el', () => {

@@ -1,13 +1,12 @@
+import { oyunDagit } from '../../server/game/oyunDagitimi.ts'
 import { randomBytes } from 'node:crypto'
 import { migrate } from 'drizzle-orm/node-postgres/migrator'
 import pg from 'pg'
 import { havuzOlustur, veritabani } from '../../server/db/baglanti.ts'
 import type { Veritabani } from '../../server/db/baglanti.ts'
 import { davetYenile, komutIsle, odaKur, odaOku, ozet } from '../../server/db/oda.ts'
-import { elDagit } from '../../server/game/dagitim.ts'
 import type { Komut } from '../../server/game/hakem.ts'
 import { kriptoRastgele } from '../../server/game/rastgele.ts'
-import { KATALOG } from '../../server/katalog/index.ts'
 import { kok, ortamYukle } from '../../tools/db/ortam.ts'
 
 ortamYukle()
@@ -61,7 +60,7 @@ export async function testDbKur(): Promise<TestDb> {
   }
 }
 
-export const ortam = { rng: kriptoRastgele, dagit: () => elDagit(KATALOG.karakterler, kriptoRastgele) }
+export const ortam = { rng: kriptoRastgele, dagit: () => oyunDagit(kriptoRastgele) }
 export const kimlik = () => randomBytes(8).toString('hex')
 export const oturum = (ad: string) => ozet(`oturum-${ad}-${randomBytes(4).toString('hex')}`)
 

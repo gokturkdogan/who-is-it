@@ -1,0 +1,63 @@
+{
+ "surum": "v1",
+ "kaynak": "asistan, büyük önden + küçük sayfalar, 2026-12-18",
+ "sayfalar": {
+  "1": "incelendi",
+  "2": "incelendi",
+  "3": "incelendi",
+  "4": "incelendi",
+  "5": "incelendi",
+  "6": "incelendi",
+  "7": "incelendi",
+  "8": "incelendi",
+  "9": "incelendi",
+  "10": "incelendi",
+  "11": "incelendi",
+  "12": "incelendi",
+  "13": "incelendi",
+  "14": "incelendi",
+  "15": "incelendi",
+  "16": "incelendi",
+  "17": "incelendi",
+  "18": "incelendi",
+  "19": "incelendi",
+  "20": "incelendi",
+  "21": "incelendi",
+  "22": "incelendi",
+  "23": "incelendi",
+  "24": "incelendi",
+  "25": "incelendi"
+ },
+ "bekleyen": [],
+ "gozlem": [
+  {
+   "konu": "koyu tende bıyık/sakal düşük karşıtlık",
+   "kimlikler": [
+    "k0049",
+    "k0067",
+    "k0200",
+    "k0215",
+    "k0223",
+    "k0405",
+    "k0446",
+    "k0102",
+    "k0300",
+    "k0375",
+    "k0485"
+   ],
+   "karar": "kritik değil (küçük kartta seçiliyor); telefon kontrolü #5"
+  },
+  {
+   "konu": "sakal kabuğu kenarı tırtıklı",
+   "karar": "kozmetik, açık"
+  },
+  {
+   "konu": "yuvarlak/köşeli gözlük küçük kartta ince",
+   "karar": "telefon kontrolü #4"
+  },
+  {
+   "konu": "balıkçı yaka üst ile aynı renkte silik",
+   "karar": "kozmetik, açık"
+  }
+ ]
+}
