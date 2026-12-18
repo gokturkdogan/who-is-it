@@ -56,49 +56,24 @@
 
 ---
 
-## 🎲 How a hand is dealt
-
-Every hand starts from the full approved catalog. Neither the catalog nor the 200-candidate shortlist ever reaches the phone.
+## 🎲 How it plays
 
 ```mermaid
 flowchart LR
-    C["📚 Catalog<br/><b>500</b> approved characters"] -->|"crypto RNG,<br/>no repeats"| P["🎯 Hand pool<br/><b>200</b> candidates"]
+    C["📚 <b>500</b><br/>characters"] -->|"🎲 crypto RNG"| P["🎯 <b>200</b><br/>candidates"]
     P --> A["📱 Player A<br/><b>20</b> cards"]
     P --> B["📱 Player B<br/><b>20</b> cards"]
-    A -. "B's secret is<br/>somewhere here" .- SB(("🙈 B's secret"))
-    B -. "A's secret is<br/>somewhere here" .- SA(("🙈 A's secret"))
-    classDef cat fill:#103D40,stroke:#FFCA64,color:#FFF5E1;
-    classDef pool fill:#122C30,stroke:#F16C50,color:#FFF5E1;
-    classDef phone fill:#FFF5E1,stroke:#103D40,color:#122C30;
-    class C cat; class P pool; class A,B phone;
+    A <-.->|"🗣️ ask out loud"| B
+    A -->|"🃏 close · pass turn"| R{{"⚖️ Server referee"}}
+    B -->|"🎯 guess"| R
+    R -->|"🏆 result · 🔁 rematch"| W(["🎉 Winner"])
+    classDef dark fill:#103D40,stroke:#FFCA64,color:#FFF5E1;
+    classDef ivory fill:#FFF5E1,stroke:#103D40,color:#122C30;
+    classDef coral fill:#F16C50,stroke:#122C30,color:#122C30;
+    class C,P dark; class A,B ivory; class R,W coral;
 ```
 
-- The two tables are **disjoint**, so 40 different faces are on screen per hand.
-- The deal enforces visual-feature quotas per table: glasses, beards, hats, hair, collars, colours. This keeps every table playable, so a question like *"Is the person wearing glasses?"* always splits it.
-- Two people in the same table **never** share a name, in either language.
-
-## 🔁 A turn, end to end
-
-```mermaid
-sequenceDiagram
-    autonumber
-    participant A as 📱 Player A
-    participant S as ☁️ Referee (Nitro on Vercel)
-    participant DB as 🐘 Neon Postgres
-    participant B as 📱 Player B
-    Note over A,B: "Is your person wearing a hat?" — asked out loud 🗣️
-    A->>A: tap cards → local draft (survives reload)
-    A->>S: POST /actions {handId, revision, closed[], requestId}
-    S->>DB: lock room · check turn, revision, idempotency key
-    DB-->>S: ✔ committed (revision + 1)
-    S-->>A: safe view (no secrets)
-    B->>S: GET /state (polling, paused in hidden tabs)
-    S-->>B: "Your turn" — A's closed cards are not revealed
-    B->>S: POST /actions {tur: "tahmin", aday}
-    S->>DB: compare with A's hidden character
-    S-->>A: result + both characters revealed
-    S-->>B: result + both characters revealed
-```
+Two **disjoint** tables (40 faces per hand), feature quotas so a question like *"glasses?"* always splits the table, and no duplicate names. The catalog, the shortlist and the opponent's secret never reach the phone; every move is one row-locked, exactly-once transaction.
 
 ---
 
@@ -135,59 +110,30 @@ flowchart LR
 ## 🏗️ Architecture
 
 ```mermaid
-flowchart TB
-    subgraph Phone["📱 Phone browser"]
-        UI["Nuxt 4 · Vue 3 UI<br/>TR / RU dictionaries"]
-        GL["Three.js · single WebGL2 renderer<br/>BatchedMesh · shared textures & materials"]
-        UI --- GL
+flowchart LR
+    subgraph PH["📱 Phone"]
+        direction TB
+        UI["🖥️ Nuxt 4 · Vue 3<br/>TR · RU"]
+        GL["🧊 Three.js<br/>WebGL2 · BatchedMesh"]
     end
-
-    subgraph Vercel["▲ Vercel · fra1"]
-        CDN["Edge CDN<br/>/_nuxt · /modeller (immutable)"]
-        FN["Nitro server function<br/>SSR · referee · API"]
-        CRON["Daily cron<br/>expired-room cleanup"]
+    subgraph VC["▲ Vercel · fra1"]
+        direction TB
+        FN["⚙️ Nitro<br/>referee · API · SSR"]
+        CDN["🌐 Edge CDN<br/>3D models · immutable"]
     end
-
-    subgraph Neon["🐘 Neon · eu-central-1"]
-        PG[("rooms · room_players<br/>room_invites · processed_commands<br/>rate_limits")]
-    end
-
-    subgraph Offline["💻 Offline (developer machine)"]
-        PIPE["Blender + MPFB → glTF → verify → review"]
-    end
-
-    UI -- "HTTPS · __Host- cookie · CSRF header" --> FN
-    GL -- "GLB / WebP (cached forever)" --> CDN
-    FN -- "pooled connection · transactions" --> PG
-    CRON --> FN
-    PIPE -- "models:publish (SHA-256)" --> CDN
+    DB[("🐘 Neon<br/>Postgres")]
+    OFF["💻 Blender + MPFB<br/>offline pipeline"]
+    UI ==>|"HTTPS · __Host- cookie"| FN
+    GL ==>|"GLB · WebP"| CDN
+    FN ==>|"transactions"| DB
+    OFF -.->|"publish · SHA-256"| CDN
+    classDef node fill:#FFF5E1,stroke:#103D40,stroke-width:2px,color:#122C30;
+    classDef data fill:#00E599,stroke:#103D40,stroke-width:2px,color:#122C30;
+    classDef off fill:#FFCA64,stroke:#122C30,color:#122C30;
+    class UI,GL,FN,CDN node; class DB data; class OFF off;
+    style PH fill:#103D40,stroke:#FFCA64,color:#FFF5E1
+    style VC fill:#122C30,stroke:#F16C50,color:#FFF5E1
 ```
-
-### Design principles
-
-| Principle | How it shows up |
-|---|---|
-| **Server is the referee** | All rules run on the server inside one row-locked transaction. The client never sends the winner, the turn or a seat. |
-| **Secrets stay secret** | The opponent's target, the deal seed and the closed cards of the other player are never in any response. A test changes only the opponent's secret and checks that the player's HTTP responses, SSR HTML, accessibility tree, model URLs, request order and error bodies stay **byte-identical**. |
-| **Exactly-once moves** | Every action carries a `requestId` and an expected `revision`. Retries after lost responses are safe; the same id with a different body is rejected. |
-| **Polite polling** | ~2 s while waiting, ~10 s on your own turn, stopped in hidden tabs, slowed down then stopped in silent rooms. |
-| **Private by default** | Invites live in the URL fragment (never sent to the server). Logs contain only error codes. Hash-based CSP with no `unsafe-inline` scripts. |
-
----
-
-## ⚡ Rendering & performance
-
-One WebGL2 context, one tabletop and 20 busts. The table only draws when something changes.
-
-| Metric (20-card table) | Before | After |
-|---|---:|---:|
-| Draw calls | 223–232 | **95–105** |
-| Texture requests (first open) | 142 | **74** |
-| First playable scene | ~5.2 MB | **~3.6 MB** |
-| Revisit transfer for models | 4.8 MB | **0 B** (immutable + `?v=hash`) |
-| Slow 4G: first face visible | 17.2 s (all at once) | **3.7 s** (progressive) |
-
-Shared textures and materials, one `BatchedMesh` per material, progressive loading in table order (so nothing hints at the target), retries with a *Reload* button and WebGL context-loss recovery.
 
 ---
 
