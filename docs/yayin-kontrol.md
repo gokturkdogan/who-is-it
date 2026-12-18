@@ -18,8 +18,9 @@ Yayın öncesi tek otomatik komut: **`pnpm verify:release`**.
 | 5 | Yayın modelleri | `pnpm models:publish` | Yalnız onaylı modeller ve dokular; her dosya manifestteki SHA-256 ile aynı; fazla dosya yok |
 | 6 | DB | `pnpm test:db` | Eşzamanlı katılım ve devirde tek kazanan, işlem kimliği tekrarı ve çakışması, yarım transaction, süre |
 | 7 | Build | `pnpm build` | Üretim derlemesi |
-| 8 | Paket taraması | `node tools/yayin/paket-tara.mjs` | Yalnız izinli 8 API rotası. Lab/debug yolu, test DB adı, test RNG'si, ölçüm kancası, `.env.local` değerleri, herkese açık kaynak haritası, özel üretim dosyaları yok |
+| 8 | Paket taraması | `node tools/yayin/paket-tara.mjs` | Yalnız izinli 9 API rotası (temizlik ucu dahil). Lab/debug yolu, test DB adı, test RNG'si, ölçüm kancası, `.env.local` değerleri, herkese açık kaynak haritası, özel üretim dosyaları yok |
 | 9 | Sunucu günlüğü | `node tools/yayin/log-tara.mjs` | Tam el ve 400–415 hataları oynatılır. Günlükte ham davet, çerez değeri, gizli kişi, oda kimliği, istek yolu yok |
+| 9b | Geri dönüş ve temizlik | `node tools/yayin/bakim-cron.mjs` | Bakım modu: sayfalar iki dilli 503, API 503, sağlık ve statik açık, oda verisi değişmez. Temizlik ucu: sırsız 404, yetkisiz 401, süresi geçmiş odayı siler, geçerli odaya dokunmaz. |
 | 10 | Tarayıcı | `pnpm test:e2e` | Chromium + WebKit, 4 ekran, üretim derlemesi (aşağıdaki matris) |
 | 11 | Lab | `pnpm test:lab` | Yüklenemeyen ve bozuk GLB, Tekrar yükle, bütçe, gizli sekme, bağlam kaybı, yerel tam el |
 | 12 | Bağımlılıklar | `pnpm audit --prod --json` | Çalışan pakette (`.output/server/node_modules` ve istemci) yüksek/kritik açık 0 |

@@ -17,7 +17,7 @@ const metinMi = f => /\.(m?js|json|html|css|txt|map)$/.test(f) && !f.includes('/
 
 // 1. Sunucu rotaları: yalnız izinli API uçları.
 const IZINLI = new Set(['api/health.get', 'api/session.get', 'api/session.post', 'api/rooms.post', 'api/rooms/_id/state.get',
-  'api/rooms/_id/actions.post', 'api/rooms/_id/invite.post', 'api/invites/accept.post', 'renderer'])
+  'api/rooms/_id/actions.post', 'api/rooms/_id/invite.post', 'api/invites/accept.post', 'api/cron/temizle.get', 'renderer'])
 const rotalar = dosyalar.map(goreli).filter(f => f.startsWith('server/chunks/routes/') && f.endsWith('.mjs')).map(f => f.replace('server/chunks/routes/', '').replace('.mjs', ''))
 for (const r of rotalar) if (!IZINLI.has(r)) hatalar.push(`beklenmeyen sunucu rotası: ${r}`)
 for (const r of IZINLI) if (!rotalar.includes(r)) hatalar.push(`eksik sunucu rotası: ${r}`)

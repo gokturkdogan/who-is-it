@@ -1,12 +1,12 @@
 {
- "tarih": "2026-12-18T11:32:57.905Z",
+ "tarih": "2026-12-18T11:47:31.993Z",
  "otomatik": "GEÇTİ",
  "adimlar": [
   {
    "ad": "Kurallar, tip, lint ve birim testleri",
    "durum": "GEÇTİ",
-   "ozet": "   Start at  14:28:46 ⏎    Duration  2.83s (tests 97%, import 2%, transform 1%)",
-   "sn": 9,
+   "ozet": "   Start at  14:42:50 ⏎    Duration  3.40s (tests 97%, import 2%, transform 1%)",
+   "sn": 11,
    "gunluk": "test-results/verify-release/01.log"
   },
   {
@@ -19,8 +19,8 @@
   {
    "ad": "Dağıtım: 10.000 el (onaylı havuz)",
    "durum": "GEÇTİ",
-   "ozet": "hedef olma diğer: 24–60 (ort 40) · şapkalı: 30–49 ⏎ seçim oranı: gozluk 1.011 · yuvarlakGozluk 1.011 · yuzKili 1.043 · kupe 0.989 · gomlek 0.994 · sapka 0.997 · kel 1.063",
-   "sn": 8,
+   "ozet": "hedef olma diğer: 19–58 (ort 40) · şapkalı: 30–52 ⏎ seçim oranı: gozluk 1.011 · yuvarlakGozluk 1.012 · yuzKili 1.045 · kupe 0.986 · gomlek 0.994 · sapka 1 · kel 1.059",
+   "sn": 10,
    "gunluk": "test-results/verify-release/03.log"
   },
   {
@@ -34,27 +34,27 @@
    "ad": "Yayın modelleri (manifest özeti, yalnız onaylı)",
    "durum": "GEÇTİ",
    "ozet": "Yayın modelleri (.yayin/modeller/v1): 500 onaylı karakter · 1512 dosya · 126.4 MB · hata 0",
-   "sn": 1,
+   "sn": 2,
    "gunluk": "test-results/verify-release/05.log"
   },
   {
    "ad": "DB yarışları ve kalıcılık",
    "durum": "GEÇTİ",
-   "ozet": "   Start at  14:29:05 ⏎    Duration  641ms (tests 57%, import 37%, transform 5%)",
-   "sn": 1,
+   "ozet": "   Start at  14:43:13 ⏎    Duration  974ms (tests 60%, import 31%, transform 8%)",
+   "sn": 2,
    "gunluk": "test-results/verify-release/06.log"
   },
   {
    "ad": "Üretim derlemesi",
    "durum": "GEÇTİ",
    "ozet": "- Adjust chunk size limit for this warning via build.chunkSizeWarningLimit. ⏎  WARN  The css.devSourcemap option is deprecated. Please use dev.sourcemap.css instead.",
-   "sn": 4,
+   "sn": 6,
    "gunluk": "test-results/verify-release/07.log"
   },
   {
    "ad": "Üretim paketi taraması",
    "durum": "GEÇTİ",
-   "ozet": "Paket taraması: 1861 dosya, 88 metin tarandı · rota 9 · model 1000 · özel değer anahtarı 6 · hata 0",
+   "ozet": "Paket taraması: 1865 dosya, 92 metin tarandı · rota 10 · model 1000 · özel değer anahtarı 6 · hata 0",
    "sn": 0,
    "gunluk": "test-results/verify-release/08.log"
   },
@@ -62,29 +62,36 @@
    "ad": "Sunucu günlüğü (davet, çerez, hedef yok)",
    "durum": "GEÇTİ",
    "ozet": "Günlük denetimi: 1 satır günlük · aranan 8 değer · bulunan 0",
-   "sn": 1,
+   "sn": 2,
    "gunluk": "test-results/verify-release/09.log"
+  },
+  {
+   "ad": "Geri dönüş (bakım modu) ve zamanlanmış temizlik",
+   "durum": "GEÇTİ",
+   "ozet": "Bakım ve temizlik denetimi: GEÇTİ · hata 0",
+   "sn": 2,
+   "gunluk": "test-results/verify-release/10.log"
   },
   {
    "ad": "Tarayıcı: Chromium + WebKit, 4 ekran (üretim derlemesi)",
    "durum": "GEÇTİ",
    "ozet": "100 geçti, 0 kaldı, 124 atlandı (izinli)",
-   "sn": 138,
-   "gunluk": "test-results/verify-release/10.log"
+   "sn": 160,
+   "gunluk": "test-results/verify-release/11.log"
   },
   {
    "ad": "Lab: kaynak yönetimi ve yerel oyun",
    "durum": "GEÇTİ",
    "ozet": "[WebServer]  WARN  The css.devSourcemap option is deprecated. Please use dev.sourcemap.css instead. (x2) ⏎ [WebServer]",
-   "sn": 87,
-   "gunluk": "test-results/verify-release/11.log"
+   "sn": 86,
+   "gunluk": "test-results/verify-release/12.log"
   },
   {
    "ad": "Bağımlılık açıkları",
    "durum": "GEÇTİ",
    "ozet": "çalışan pakette yüksek/kritik 0 · yalnız derleme aracında 21 (tar; .output içinde yok)",
    "sn": 2,
-   "gunluk": "test-results/verify-release/12.log"
+   "gunluk": "test-results/verify-release/13.log"
   }
  ],
  "manuel": [

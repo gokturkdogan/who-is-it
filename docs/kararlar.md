@@ -188,7 +188,7 @@ DB, oturum, oda, yayın hesabı ve 3B sahne sonraki fazlarda. Bu fazda hesap vey
 | Neon eu-central-1, Vercel `fra1` (`vercel.json`) | Aynı bölge: yerel makineden Frankfurt'a işlem p50 1,3 sn; aynı bölgede gidiş-dönüş çok kısa. |
 | `sslmode=verify-full` + `channel_binding=require` | pg'nin bugünkü güvenli davranışını açık yazar (gelecek sürümde `require` zayıflıyor). |
 | Migration yalnız yerelden, direct adresle (`pnpm db:migrate`) | Vercel build'i şemaya dokunmaz; direct adres Vercel'e konmaz. |
-| Tek veritabanı URL'si: `.env.local` Neon'u gösterir (geliştirme dahil); `DATABASE_URL_TEST` yerel kalır | Proje sahibinin isteği. Testler geçici veritabanı açıp siler ve tablo temizler; bunu canlıda yapmamak için test adresi yereldir (araçlar yerel olmayanı reddeder). `pnpm dev` canlı veritabanına yazar. |
+| Tek veritabanı URL'si: `.env.local` Neon'u gösterir (geliştirme dahil); `DATABASE_URL_TEST` yerel kalır | Proje sahibinin isteği. Testler geçici veritabanı açıp siler ve tablo temizler; bunu canlıda yapmamak için test adresi yereldir (araçlar yerel olmayanı reddeder). `.env.local`'i yalnız DB komutları ve araçlar okur (`db:migrate`, `db:clean`, `tools/yayin/*`); `nuxt dev` yüklemez. |
 | Modeller için önerilen yol: `public/modeller/v1` Git'e (126,4 MB) | Hobby'de CLI yükleme sınırı 100 MB; Git build çıktısı için belgelenmiş sınır yok; ücretli depolama yok. Karar ve commit proje sahibinde. |
 | `/modeller/**` için `immutable` başlığı `routeRules` ile | Vercel CDN'de de geçerli (`config.json`'da doğrulandı). |
 

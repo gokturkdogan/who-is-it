@@ -68,6 +68,7 @@ const ADIMLAR = [
   { ad: 'Üretim derlemesi', komut: 'pnpm build' },
   { ad: 'Üretim paketi taraması', komut: 'node tools/yayin/paket-tara.mjs' },
   { ad: 'Sunucu günlüğü (davet, çerez, hedef yok)', komut: 'node tools/yayin/log-tara.mjs' },
+  { ad: 'Geri dönüş (bakım modu) ve zamanlanmış temizlik', komut: 'node tools/yayin/bakim-cron.mjs', on: () => (process.env.DATABASE_URL_TEST ? null : 'DATABASE_URL_TEST yok') },
   {
     ad: 'Tarayıcı: Chromium + WebKit, 4 ekran (üretim derlemesi)',
     komut: 'pnpm exec playwright test --reporter=list,json',
