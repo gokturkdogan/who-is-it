@@ -3,12 +3,16 @@ import type { LabKipi, LabOlcum, PortreLab } from '~/game3d/portreLab'
 
 useSeoMeta({ title: 'Portre lab · Kim Saklı?', robots: 'noindex' })
 
-const MODELLER = ['lab-01', 'lab-02', 'lab-03', 'lab-04', 'lab-05', 'lab-06'] as const
+const route = useRoute()
+// ?katalog=N: üretilmiş katalogdan kN..kN+19 (20 yuva). Yoksa Faz 01 deneme büstleri.
+const katalogBas = Number(route.query.katalog ?? 0)
+const MODELLER: string[] = katalogBas
+  ? Array.from({ length: 20 }, (_, i) => `k${String(katalogBas + i).padStart(4, '0')}`)
+  : ['lab-01', 'lab-02', 'lab-03', 'lab-04', 'lab-05', 'lab-06']
 
 const tuval = ref<HTMLCanvasElement | null>(null)
-const route = useRoute()
-const kip = ref<LabKipi>(route.query.kip === 'yuva' ? 'yuva' : 'tek')
-const secili = ref<string>(MODELLER[0])
+const kip = ref<LabKipi>(route.query.kip === 'yuva' || katalogBas ? 'yuva' : 'tek')
+const secili = ref<string>(MODELLER[0]!)
 const aci = ref(0)
 const yukleniyor = ref(true)
 const hata = ref('')
@@ -81,7 +85,7 @@ onBeforeUnmount(() => {
 
     <div class="lab__sahne" :data-hazir="!yukleniyor && !hata">
       <canvas ref="tuval" class="lab__tuval" aria-label="3B portre önizlemesi" />
-      <p v-if="kip === 'yuva'" class="lab__not">Yük denemesi: 6 model 20 yuvada tekrar kullanılıyor. Nihai 20'li seçim değildir.</p>
+      <p v-if="kip === 'yuva'" class="lab__not">{{ katalogBas ? `Katalog grubu k${String(katalogBas).padStart(4, '0')}–k${String(katalogBas + 19).padStart(4, '0')} · görsel onay bekliyor` : "Yük denemesi: 6 model 20 yuvada tekrar kullanılıyor. Nihai 20'li seçim değildir." }}</p>
       <p v-if="yukleniyor" class="lab__durum" role="status">Yükleniyor…</p>
       <p v-if="hata" class="lab__durum lab__durum--hata" role="alert">{{ hata }}</p>
     </div>
@@ -89,7 +93,7 @@ onBeforeUnmount(() => {
     <footer class="lab__alt">
       <template v-if="kip === 'tek'">
         <div class="lab__modeller" role="group" aria-label="Büst">
-          <button v-for="m in MODELLER" :key="m" type="button" :aria-pressed="secili === m" @click="secili = m">{{ m.slice(4) }}</button>
+          <button v-for="m in MODELLER" :key="m" type="button" :aria-pressed="secili === m" @click="secili = m">{{ m.startsWith('k') ? m.slice(1) : m.slice(4) }}</button>
         </div>
         <label class="lab__aci">Dönüş {{ aci }}°
           <input v-model.number="aci" type="range" min="-35" max="35" step="1">

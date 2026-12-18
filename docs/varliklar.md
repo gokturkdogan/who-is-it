@@ -61,3 +61,20 @@ Deneme GLB'leri `tools/characters/output/lab` altında, Git dışında. Yalnız 
 | Yakın LOD | Tam mesh · doku ≤1024 px · WebP q80 · ~14–19k üçgen |
 | Alfa | Cilt ve giysi opak; saç, göz ve fötr MASK; kaş ve kirpik BLEND |
 | Yeniden üretim | `pnpm models:setup` bir kez, sonra `pnpm models:lab`. İki çalıştırmada 12/12 GLB bayt bayt aynı. |
+
+## Faz 08 · Katalog üretimi (500 kimlik)
+
+Ek CC0 varlıklar (aynı sistem paketi): bob02, short01/04, long01, ponytail01, male_casualsuit01, male_casualsuit06, male_elegantsuit01, female_casualsuit01, female_elegantsuit01, female_sportsuit01, fedora01, tüm eyebrow001–012, eyelashes01–04, göz dokuları (brown, brownlight, green, blue, grey), 18 cilt dokusu. Kullanılmayanlar: afro01 (alfa testinde bozuk), bob01/braid01/short02/short03 (gözü kapatır veya saç çizgisi bozuk).
+
+Özgün üretim (proje, `tools/characters/blender/bust.py`):
+
+| Parça | Yöntem |
+|---|---|
+| Kısa kıvırcık saç | Kafa derisi yüzlerinden türetilen kabarık kabuk + numpy ile üretilen kıvrım dokusu |
+| Küt perçem | bob02 perçeminin kaş üstünde düz kesime sabitlenmesi (CC0 uyarlama) |
+| Topuz | ponytail01 kuyruğu kırpılır, saç dokulu küre eklenir (CC0 uyarlama + özgün) |
+| Balıkçı yaka | Boyun profilini izleyen halka mesh |
+| Bıyık | `sakal.py` bıyık bölgesi, cilt dokusuna UV'de boyama |
+| Giysi ve saç rengi | CC0 dokuların parlaklık korunarak renklendirilmesi |
+
+Yayın dosyaları: `tools/characters/output/katalog/v1/kNNNN-{tabla,yakin}.glb` (meshopt + nicemleme) ve içerik özetli `dokular/*.webp`. Genel manifest `server/katalog/model-manifest.v1.json` parça başına lisans içerir; kaynak yolları ve üretim parametreleri yalnız yerel `durum.json` ve `uretim.v1.json` içindedir (Git dışı).

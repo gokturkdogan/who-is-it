@@ -5,6 +5,7 @@ import {
 } from 'three'
 import type { Material, Mesh, Object3D } from 'three'
 import { GLTFLoader } from 'three/addons/loaders/GLTFLoader.js'
+import { MeshoptDecoder } from 'three/addons/libs/meshopt_decoder.module.js'
 import type { GLTF } from 'three/addons/loaders/GLTFLoader.js'
 import { RoomEnvironment } from 'three/addons/environments/RoomEnvironment.js'
 
@@ -41,7 +42,7 @@ export class PortreLab {
   private readonly sahne = new Scene()
   private readonly kamera = new OrthographicCamera()
   private readonly kok = new Group()
-  private readonly yukleyici = new GLTFLoader()
+  private readonly yukleyici = new GLTFLoader().setMeshoptDecoder(MeshoptDecoder)
   private readonly onbellek = new Map<string, Promise<GLTF>>()
   private readonly kartGeometri = new PlaneGeometry(KART.genislik * 0.94, KART.yukseklik * 0.94)
   private readonly kartMalzeme = new MeshStandardMaterial({ color: new Color('#FFF5E1'), roughness: 0.95 })
@@ -125,7 +126,8 @@ export class PortreLab {
   }
 
   private modelYukle(id: string, lod: Lod): Promise<GLTF> {
-    const url = `${MODEL_YOLU}${id}-${lod}.glb`
+    // Katalog kimlikleri (kNNNN) üretim yolundan, deneme büstleri lab yolundan.
+    const url = /^k\d{4}$/.test(id) ? `/modeller/v1/${id}-${lod}.glb` : `${MODEL_YOLU}${id}-${lod}.glb`
     let vaat = this.onbellek.get(url)
     if (!vaat) {
       vaat = this.yukleyici.loadAsync(url).then((gltf) => {
@@ -244,7 +246,7 @@ export class PortreLab {
     const sirali = [...araliklar].sort((a, b) => a - b)
     const ort = (d: number[]) => d.reduce((t, x) => t + x, 0) / Math.max(d.length, 1)
     const kaynaklar = performance.getEntriesByType('resource') as PerformanceResourceTiming[]
-    const modeller = kaynaklar.filter(k => k.name.includes(MODEL_YOLU) && k.name.endsWith('.glb'))
+    const modeller = kaynaklar.filter(k => (k.name.includes(MODEL_YOLU) || k.name.includes('/modeller/v1/')) && /\.(glb|webp|png|jpg)$/.test(k.name))
     const info = this.renderer.info
     const boyut = this.renderer.getDrawingBufferSize(new Vector2())
     return {

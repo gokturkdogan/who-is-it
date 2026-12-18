@@ -8,8 +8,21 @@ def _yumusak(x, genislik):
     return t * t * (3 - 2 * t)
 
 
-def _agirlik(p, e):
+def _biyik(p, e):
+    """Yalnız üst dudakla burun tabanı arası, ağız köşelerinden hafif aşağı."""
+    agiz = e["dudak"]
+    x, y, z = p[:, 0], p[:, 1], p[:, 2]
+    ax = np.abs(x)
+    ust = agiz.z + 0.02 - 0.15 * np.maximum(ax - 0.015, 0.0)
+    alt = agiz.z + 0.006 - 0.45 * np.maximum(ax - 0.018, 0.0)
+    w = _yumusak(ust - z, 0.004) * _yumusak(z - alt, 0.003) * _yumusak(0.036 - ax, 0.006) * _yumusak(agiz.y + 0.02 - y, 0.006)
+    return w
+
+
+def _agirlik(p, e, bolge="sakal"):
     """Pivot koordinatında köşe başına sakal ağırlığı (0..1)."""
+    if bolge == "biyik":
+        return _biyik(p, e)
     agiz, cene, goz = e["dudak"], e["cene"], (e["joint-l-eye"] + e["joint-r-eye"]) / 2
     x, y, z = p[:, 0], p[:, 1], p[:, 2]
     ax = np.abs(x)
@@ -73,7 +86,7 @@ def sakal_dokusu(baglam, nesneler, ayar):
     co = np.empty(len(me.vertices) * 3)
     me.vertices.foreach_get("co", co)
     co = co.reshape(-1, 3)
-    w = _agirlik(co, baglam["eklem"])
+    w = _agirlik(co, baglam["eklem"], ayar.get("bolge", "sakal"))
     uv_katman = me.uv_layers.active.data
     maske = np.zeros((H, W), dtype=np.float32)
     for poli in me.polygons:

@@ -143,7 +143,7 @@ onBeforeUnmount(() => {
           <span v-if="kapali.has(k.id)" class="yuva__isaret" aria-hidden="true">✕</span>
           {{ ad(k.id) }}
         </span>
-        <span v-if="gecici(k.id)" class="yuva__gecici" aria-hidden="true" title="Geçici model">G</span>
+        <span v-if="gecici(k.id)" class="yuva__gecici" aria-hidden="true" title="Görsel onay bekliyor">G</span>
         <span v-if="k.eksik && !kapali.has(k.id)" class="yuva__eksik" aria-hidden="true">görsel yüklenemedi</span>
       </button>
     </div>
@@ -157,7 +157,7 @@ onBeforeUnmount(() => {
     >
       <div class="tabla__odak-ust">
         <p class="tabla__odak-ad">{{ odakEtiketi }}</p>
-        <p v-if="dev && odakKart.model.onayli === false" class="tabla__odak-gecici">Geçici model · lab</p>
+        <p v-if="dev && odakKart.model.onayli === false" class="tabla__odak-gecici">Görsel onay bekliyor · lab</p>
       </div>
       <slot name="odak" />
     </div>

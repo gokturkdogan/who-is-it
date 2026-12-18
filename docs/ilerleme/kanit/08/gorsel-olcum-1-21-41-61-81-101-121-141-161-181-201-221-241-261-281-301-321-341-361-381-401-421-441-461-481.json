@@ -1,0 +1,505 @@
+{
+  "not": "Masaüstü headless Chromium, gerçek telefon değil.",
+  "gruplar": {
+    "1": {
+      "kip": "yuva",
+      "kare": 90,
+      "kareOrtMs": 16.64,
+      "kareP95Ms": 18.1,
+      "cizimOrtMs": 2.47,
+      "cizimCagrisi": 196,
+      "ucgen": 97432,
+      "geometri": 157,
+      "doku": 141,
+      "program": 13,
+      "modelBayt": 1958824,
+      "modelDosya": 46,
+      "renderer": "ANGLE (Apple, ANGLE Metal Renderer: Apple M4 Pro, Unspecified Version)",
+      "piksel": [
+        780,
+        1380
+      ],
+      "pikselOrani": 2
+    },
+    "21": {
+      "kip": "yuva",
+      "kare": 90,
+      "kareOrtMs": 16.57,
+      "kareP95Ms": 19.4,
+      "cizimOrtMs": 2.6,
+      "cizimCagrisi": 204,
+      "ucgen": 101292,
+      "geometri": 165,
+      "doku": 142,
+      "program": 13,
+      "modelBayt": 2062284,
+      "modelDosya": 46,
+      "renderer": "ANGLE (Apple, ANGLE Metal Renderer: Apple M4 Pro, Unspecified Version)",
+      "piksel": [
+        780,
+        1380
+      ],
+      "pikselOrani": 2
+    },
+    "41": {
+      "kip": "yuva",
+      "kare": 90,
+      "kareOrtMs": 16.59,
+      "kareP95Ms": 19.6,
+      "cizimOrtMs": 2.81,
+      "cizimCagrisi": 204,
+      "ucgen": 100609,
+      "geometri": 165,
+      "doku": 140,
+      "program": 13,
+      "modelBayt": 2048026,
+      "modelDosya": 46,
+      "renderer": "ANGLE (Apple, ANGLE Metal Renderer: Apple M4 Pro, Unspecified Version)",
+      "piksel": [
+        780,
+        1380
+      ],
+      "pikselOrani": 2
+    },
+    "61": {
+      "kip": "yuva",
+      "kare": 90,
+      "kareOrtMs": 16.58,
+      "kareP95Ms": 19.6,
+      "cizimOrtMs": 2.7,
+      "cizimCagrisi": 204,
+      "ucgen": 100137,
+      "geometri": 165,
+      "doku": 139,
+      "program": 13,
+      "modelBayt": 2110884,
+      "modelDosya": 46,
+      "renderer": "ANGLE (Apple, ANGLE Metal Renderer: Apple M4 Pro, Unspecified Version)",
+      "piksel": [
+        780,
+        1380
+      ],
+      "pikselOrani": 2
+    },
+    "81": {
+      "kip": "yuva",
+      "kare": 90,
+      "kareOrtMs": 16.6,
+      "kareP95Ms": 19.6,
+      "cizimOrtMs": 2.83,
+      "cizimCagrisi": 204,
+      "ucgen": 95426,
+      "geometri": 165,
+      "doku": 141,
+      "program": 14,
+      "modelBayt": 2016190,
+      "modelDosya": 46,
+      "renderer": "ANGLE (Apple, ANGLE Metal Renderer: Apple M4 Pro, Unspecified Version)",
+      "piksel": [
+        780,
+        1380
+      ],
+      "pikselOrani": 2
+    },
+    "101": {
+      "kip": "yuva",
+      "kare": 90,
+      "kareOrtMs": 16.58,
+      "kareP95Ms": 19.6,
+      "cizimOrtMs": 2.85,
+      "cizimCagrisi": 197,
+      "ucgen": 95891,
+      "geometri": 158,
+      "doku": 137,
+      "program": 13,
+      "modelBayt": 1981372,
+      "modelDosya": 46,
+      "renderer": "ANGLE (Apple, ANGLE Metal Renderer: Apple M4 Pro, Unspecified Version)",
+      "piksel": [
+        780,
+        1380
+      ],
+      "pikselOrani": 2
+    },
+    "121": {
+      "kip": "yuva",
+      "kare": 90,
+      "kareOrtMs": 16.6,
+      "kareP95Ms": 19.7,
+      "cizimOrtMs": 2.8,
+      "cizimCagrisi": 203,
+      "ucgen": 100181,
+      "geometri": 164,
+      "doku": 142,
+      "program": 14,
+      "modelBayt": 1959864,
+      "modelDosya": 46,
+      "renderer": "ANGLE (Apple, ANGLE Metal Renderer: Apple M4 Pro, Unspecified Version)",
+      "piksel": [
+        780,
+        1380
+      ],
+      "pikselOrani": 2
+    },
+    "141": {
+      "kip": "yuva",
+      "kare": 90,
+      "kareOrtMs": 16.59,
+      "kareP95Ms": 19.5,
+      "cizimOrtMs": 2.72,
+      "cizimCagrisi": 201,
+      "ucgen": 102053,
+      "geometri": 162,
+      "doku": 140,
+      "program": 13,
+      "modelBayt": 2021148,
+      "modelDosya": 46,
+      "renderer": "ANGLE (Apple, ANGLE Metal Renderer: Apple M4 Pro, Unspecified Version)",
+      "piksel": [
+        780,
+        1380
+      ],
+      "pikselOrani": 2
+    },
+    "161": {
+      "kip": "yuva",
+      "kare": 90,
+      "kareOrtMs": 16.57,
+      "kareP95Ms": 19.5,
+      "cizimOrtMs": 2.9,
+      "cizimCagrisi": 198,
+      "ucgen": 97256,
+      "geometri": 159,
+      "doku": 138,
+      "program": 13,
+      "modelBayt": 1976262,
+      "modelDosya": 46,
+      "renderer": "ANGLE (Apple, ANGLE Metal Renderer: Apple M4 Pro, Unspecified Version)",
+      "piksel": [
+        780,
+        1380
+      ],
+      "pikselOrani": 2
+    },
+    "181": {
+      "kip": "yuva",
+      "kare": 90,
+      "kareOrtMs": 16.58,
+      "kareP95Ms": 20.4,
+      "cizimOrtMs": 3.01,
+      "cizimCagrisi": 196,
+      "ucgen": 100519,
+      "geometri": 157,
+      "doku": 142,
+      "program": 14,
+      "modelBayt": 2106338,
+      "modelDosya": 46,
+      "renderer": "ANGLE (Apple, ANGLE Metal Renderer: Apple M4 Pro, Unspecified Version)",
+      "piksel": [
+        780,
+        1380
+      ],
+      "pikselOrani": 2
+    },
+    "201": {
+      "kip": "yuva",
+      "kare": 90,
+      "kareOrtMs": 16.57,
+      "kareP95Ms": 19.7,
+      "cizimOrtMs": 2.9,
+      "cizimCagrisi": 195,
+      "ucgen": 94814,
+      "geometri": 156,
+      "doku": 136,
+      "program": 13,
+      "modelBayt": 2023760,
+      "modelDosya": 46,
+      "renderer": "ANGLE (Apple, ANGLE Metal Renderer: Apple M4 Pro, Unspecified Version)",
+      "piksel": [
+        780,
+        1380
+      ],
+      "pikselOrani": 2
+    },
+    "221": {
+      "kip": "yuva",
+      "kare": 90,
+      "kareOrtMs": 16.59,
+      "kareP95Ms": 18.3,
+      "cizimOrtMs": 2.92,
+      "cizimCagrisi": 201,
+      "ucgen": 102231,
+      "geometri": 162,
+      "doku": 144,
+      "program": 14,
+      "modelBayt": 1970610,
+      "modelDosya": 46,
+      "renderer": "ANGLE (Apple, ANGLE Metal Renderer: Apple M4 Pro, Unspecified Version)",
+      "piksel": [
+        780,
+        1380
+      ],
+      "pikselOrani": 2
+    },
+    "241": {
+      "kip": "yuva",
+      "kare": 90,
+      "kareOrtMs": 16.57,
+      "kareP95Ms": 19.8,
+      "cizimOrtMs": 2.91,
+      "cizimCagrisi": 198,
+      "ucgen": 95833,
+      "geometri": 159,
+      "doku": 141,
+      "program": 13,
+      "modelBayt": 1932608,
+      "modelDosya": 46,
+      "renderer": "ANGLE (Apple, ANGLE Metal Renderer: Apple M4 Pro, Unspecified Version)",
+      "piksel": [
+        780,
+        1380
+      ],
+      "pikselOrani": 2
+    },
+    "261": {
+      "kip": "yuva",
+      "kare": 90,
+      "kareOrtMs": 16.58,
+      "kareP95Ms": 19.5,
+      "cizimOrtMs": 2.94,
+      "cizimCagrisi": 201,
+      "ucgen": 99373,
+      "geometri": 162,
+      "doku": 143,
+      "program": 14,
+      "modelBayt": 2032896,
+      "modelDosya": 46,
+      "renderer": "ANGLE (Apple, ANGLE Metal Renderer: Apple M4 Pro, Unspecified Version)",
+      "piksel": [
+        780,
+        1380
+      ],
+      "pikselOrani": 2
+    },
+    "281": {
+      "kip": "yuva",
+      "kare": 90,
+      "kareOrtMs": 16.59,
+      "kareP95Ms": 19.7,
+      "cizimOrtMs": 2.96,
+      "cizimCagrisi": 203,
+      "ucgen": 102087,
+      "geometri": 164,
+      "doku": 139,
+      "program": 13,
+      "modelBayt": 2095032,
+      "modelDosya": 46,
+      "renderer": "ANGLE (Apple, ANGLE Metal Renderer: Apple M4 Pro, Unspecified Version)",
+      "piksel": [
+        780,
+        1380
+      ],
+      "pikselOrani": 2
+    },
+    "301": {
+      "kip": "yuva",
+      "kare": 90,
+      "kareOrtMs": 16.57,
+      "kareP95Ms": 19.5,
+      "cizimOrtMs": 2.8,
+      "cizimCagrisi": 194,
+      "ucgen": 100396,
+      "geometri": 155,
+      "doku": 137,
+      "program": 13,
+      "modelBayt": 1920450,
+      "modelDosya": 46,
+      "renderer": "ANGLE (Apple, ANGLE Metal Renderer: Apple M4 Pro, Unspecified Version)",
+      "piksel": [
+        780,
+        1380
+      ],
+      "pikselOrani": 2
+    },
+    "321": {
+      "kip": "yuva",
+      "kare": 90,
+      "kareOrtMs": 16.57,
+      "kareP95Ms": 19.8,
+      "cizimOrtMs": 2.95,
+      "cizimCagrisi": 199,
+      "ucgen": 100034,
+      "geometri": 160,
+      "doku": 146,
+      "program": 14,
+      "modelBayt": 2077598,
+      "modelDosya": 46,
+      "renderer": "ANGLE (Apple, ANGLE Metal Renderer: Apple M4 Pro, Unspecified Version)",
+      "piksel": [
+        780,
+        1380
+      ],
+      "pikselOrani": 2
+    },
+    "341": {
+      "kip": "yuva",
+      "kare": 90,
+      "kareOrtMs": 16.58,
+      "kareP95Ms": 19.5,
+      "cizimOrtMs": 2.91,
+      "cizimCagrisi": 199,
+      "ucgen": 96924,
+      "geometri": 160,
+      "doku": 139,
+      "program": 14,
+      "modelBayt": 1873472,
+      "modelDosya": 46,
+      "renderer": "ANGLE (Apple, ANGLE Metal Renderer: Apple M4 Pro, Unspecified Version)",
+      "piksel": [
+        780,
+        1380
+      ],
+      "pikselOrani": 2
+    },
+    "361": {
+      "kip": "yuva",
+      "kare": 90,
+      "kareOrtMs": 16.58,
+      "kareP95Ms": 19.3,
+      "cizimOrtMs": 2.92,
+      "cizimCagrisi": 198,
+      "ucgen": 94704,
+      "geometri": 159,
+      "doku": 139,
+      "program": 13,
+      "modelBayt": 1842916,
+      "modelDosya": 46,
+      "renderer": "ANGLE (Apple, ANGLE Metal Renderer: Apple M4 Pro, Unspecified Version)",
+      "piksel": [
+        780,
+        1380
+      ],
+      "pikselOrani": 2
+    },
+    "381": {
+      "kip": "yuva",
+      "kare": 90,
+      "kareOrtMs": 16.57,
+      "kareP95Ms": 20.2,
+      "cizimOrtMs": 2.86,
+      "cizimCagrisi": 197,
+      "ucgen": 98803,
+      "geometri": 158,
+      "doku": 145,
+      "program": 13,
+      "modelBayt": 2043858,
+      "modelDosya": 46,
+      "renderer": "ANGLE (Apple, ANGLE Metal Renderer: Apple M4 Pro, Unspecified Version)",
+      "piksel": [
+        780,
+        1380
+      ],
+      "pikselOrani": 2
+    },
+    "401": {
+      "kip": "yuva",
+      "kare": 90,
+      "kareOrtMs": 16.57,
+      "kareP95Ms": 20.4,
+      "cizimOrtMs": 2.83,
+      "cizimCagrisi": 198,
+      "ucgen": 98606,
+      "geometri": 159,
+      "doku": 140,
+      "program": 14,
+      "modelBayt": 1962164,
+      "modelDosya": 46,
+      "renderer": "ANGLE (Apple, ANGLE Metal Renderer: Apple M4 Pro, Unspecified Version)",
+      "piksel": [
+        780,
+        1380
+      ],
+      "pikselOrani": 2
+    },
+    "421": {
+      "kip": "yuva",
+      "kare": 90,
+      "kareOrtMs": 16.57,
+      "kareP95Ms": 20.3,
+      "cizimOrtMs": 2.91,
+      "cizimCagrisi": 201,
+      "ucgen": 101886,
+      "geometri": 162,
+      "doku": 146,
+      "program": 14,
+      "modelBayt": 2036860,
+      "modelDosya": 46,
+      "renderer": "ANGLE (Apple, ANGLE Metal Renderer: Apple M4 Pro, Unspecified Version)",
+      "piksel": [
+        780,
+        1380
+      ],
+      "pikselOrani": 2
+    },
+    "441": {
+      "kip": "yuva",
+      "kare": 90,
+      "kareOrtMs": 16.59,
+      "kareP95Ms": 20.3,
+      "cizimOrtMs": 3.03,
+      "cizimCagrisi": 196,
+      "ucgen": 95443,
+      "geometri": 157,
+      "doku": 141,
+      "program": 14,
+      "modelBayt": 1933658,
+      "modelDosya": 46,
+      "renderer": "ANGLE (Apple, ANGLE Metal Renderer: Apple M4 Pro, Unspecified Version)",
+      "piksel": [
+        780,
+        1380
+      ],
+      "pikselOrani": 2
+    },
+    "461": {
+      "kip": "yuva",
+      "kare": 90,
+      "kareOrtMs": 16.57,
+      "kareP95Ms": 20,
+      "cizimOrtMs": 2.95,
+      "cizimCagrisi": 201,
+      "ucgen": 96825,
+      "geometri": 162,
+      "doku": 145,
+      "program": 14,
+      "modelBayt": 1952828,
+      "modelDosya": 46,
+      "renderer": "ANGLE (Apple, ANGLE Metal Renderer: Apple M4 Pro, Unspecified Version)",
+      "piksel": [
+        780,
+        1380
+      ],
+      "pikselOrani": 2
+    },
+    "481": {
+      "kip": "yuva",
+      "kare": 90,
+      "kareOrtMs": 16.58,
+      "kareP95Ms": 19.9,
+      "cizimOrtMs": 2.85,
+      "cizimCagrisi": 197,
+      "ucgen": 94105,
+      "geometri": 158,
+      "doku": 140,
+      "program": 13,
+      "modelBayt": 1919686,
+      "modelDosya": 46,
+      "renderer": "ANGLE (Apple, ANGLE Metal Renderer: Apple M4 Pro, Unspecified Version)",
+      "piksel": [
+        780,
+        1380
+      ],
+      "pikselOrani": 2
+    }
+  }
+}

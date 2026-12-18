@@ -5,6 +5,7 @@ import {
 } from 'three'
 import type { Material, Object3D } from 'three'
 import { GLTFLoader } from 'three/addons/loaders/GLTFLoader.js'
+import { MeshoptDecoder } from 'three/addons/libs/meshopt_decoder.module.js'
 import type { GLTF } from 'three/addons/loaders/GLTFLoader.js'
 import { RoomEnvironment } from 'three/addons/environments/RoomEnvironment.js'
 
@@ -96,7 +97,7 @@ export class OyunSahnesi {
   private readonly odakKamera = new PerspectiveCamera(22, 1, 0.05, 20)
   private readonly odakKok = new Group()
   private readonly izgara = new Group()
-  private readonly yukleyici = new GLTFLoader()
+  private readonly yukleyici = new GLTFLoader().setMeshoptDecoder(MeshoptDecoder)
   private readonly onbellek = new Map<string, Promise<GLTF>>()
   private readonly kartGeo = new BoxGeometry(KART.w, KART.h, KART.d)
   private readonly kartMat = new MeshStandardMaterial({ color: new Color('#FFF5E1'), roughness: 0.85 })

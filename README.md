@@ -25,6 +25,8 @@ pnpm dev                                # http://localhost:3000
 | `pnpm db:migrate` / `db:clean` | Migration'ı direct adresle uygular / süresi geçen kayıtları temizler |
 | `pnpm test:deal` | 10.000 el dağıtım testi ve rapor (`docs/ilerleme/kanit/02`) |
 | `pnpm catalog:build` / `catalog:check` | 500 tariflik kataloğu üretir / güncelliğini denetler |
+| `pnpm characters:build -- --from 1 --to 20` | Katalog karakterlerini üretir (`--id k0042`, `--zorla`); güncel olanları atlar, kaldığı yerden devam eder |
+| `pnpm characters:verify` | 500 kimliği doğrular, `server/katalog/model-manifest.v1.json` yazar |
 | `pnpm models:setup` | Blender MPFB eklentisi ve CC0 varlık paketini hazırlar (Blender 5.3 gerekir) |
 | `pnpm models:lab` | Faz 01 deneme büstlerini üretir, `/lab/portre` (yalnız dev) |
 | `pnpm models:measure` | Lab ölçümü ve kanıt görüntüleri (masaüstü Chromium) |

@@ -131,3 +131,14 @@ DB, oturum, oda, yayın hesabı ve 3B sahne sonraki fazlarda. Bu fazda hesap vey
 | Bekleyen komut (`ks:bekleyen:<oda>`) | Devir ve tahmin aynı requestId ve aynı gövdeyle uzlaşır (ağ hatası, yenileme, bağlantı dönüşü). Sıra zaten değiştiyse yeniden gönderilmez. |
 | Gönderim sırasında eylem kilidi | Onay gelmeden sonuç gösterilmez. İki sekmeden eski taslak 409 ile reddedilir. |
 | Model yüklenemezse kart düz kalır, adla oynanır | Sahte portre yok. Ağ hatasında ve onaylı model yokken oyun sürer. |
+
+## Faz 08 · 500 karakter üretimi
+
+| Karar | Gerekçe |
+|---|---|
+| Karakter başına pişmiş GLB (tabla + yakın) + içerik özetli paylaşımlı dokular | Ölçüm: 20'lik tabla ilk indirme 1,80–2,06 MB, deformasyon maliyeti yok. Paylaşılan taban + morf: ~100 hedef × ~18 KB ≈ 1,8 MB sabit veri, ama saç, giysi, gözlük ve sakal morfla uyum sağlamaz, karakter başına inceltme yapılamaz, köşe gölgelendiricisi maliyeti 20 × ~20 etki. |
+| meshopt + nicemleme (gltf-transform 4.5.1, meshoptimizer 1.3.0) | Tabla GLB ortalama 65 KB (sıkıştırmasız ~140 KB). Çözücü three'nin yerel modülü. |
+| Dokular `dokular/<sha>.webp`, GLB dış URI ile | 500 karakter, 507 tekil doku (17,4 MB). Aynı doku bir kez iner, tarayıcıda önbelleğe girer. |
+| Çekirdek `bust.py`, toplu `katalog_bust.py`, Node hattı `uret-katalog.mjs` | Girdi özeti (tarif + standart + kod) ve dosya özeti eşleşirse atlanır. 20'lik gruplar, hatalı karakter grubu durdurmaz, geçici dosyadan doğrulama sonrası atomik taşıma. |
+| Doğrulama `dogrula-katalog.mjs` | GLB geri okuma, zorunlu parçalar, doku ve WebP başlığı, iki LOD'da aynı parça ve ±%3 ölçü, parça başına lisans kaydı, yüz tekilliği (her çiftte en az bir nokta ≥2 mm). |
+| Sürümlü yollar `/modeller/v1/…` ve manifest `model-manifest.v1.json` | Yeni sürüm `v2` yanına yazılır. Oda kaydı katalog sürümünü taşır, aktif odalar süreleri bitene kadar eski yolları kullanır. |

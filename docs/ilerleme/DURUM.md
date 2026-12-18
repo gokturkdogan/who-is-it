@@ -1,5 +1,5 @@
 # Kim Saklı?
-Son: Faz 07 GEÇTİ (yerel, masaüstü). Gerçek API ile davetten rövanşa iki bağlam; tek izleyici (1,5–2/8–12/3–5 sn), sessionStorage taslak, aynı requestId ile uzlaşma, çevrimdışı ve kayıp yanıt testli. e2e 28 geçti.
-Açık iş: iki fiziksel telefon, onaylı modeller (şimdi "görsel yüklenemedi"), HTTPS/Neon/Vercel, zamanlanmış db:clean.
-Karar: taslakta yalnız kapalı kimlikler; model hatası oyunu durdurmaz; eski sürüm 409.
-Sıradaki komut `/kim-sakli 08`.
+Son: Faz 08 GEÇTİ (teknik). 500/500 gerçek 3B büst, 2 LOD, meshopt + paylaşımlı 507 doku; characters:verify 0 hata, yüz çiftleri ≥2 mm farklı; deterministik ve kaldığı yerden devam. 20'lik ilk indirme ~1,9 MB (masaüstü).
+Açık iş: görsel inceleme/onay (09), ~200 çizim çağrısı, yayında model barındırma, telefon testi.
+Karar: karakter başına pişmiş GLB; manifest v1 sürümlü yollarla.
+Sıradaki komut `/kim-sakli 09`.

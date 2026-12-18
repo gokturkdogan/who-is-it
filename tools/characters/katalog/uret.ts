@@ -48,6 +48,16 @@ export interface UretimKaydi {
   ozgun: string[]
   eksik: string[]
   haklar: Hak[]
+  /** Blender çekirdeğinin (tools/characters/blender/bust.py) doğrudan kullandığı tarif. */
+  blender: Record<string, unknown>
+}
+
+/** Görünür renk tonlarının doğrusal RGB karşılıkları. */
+export const SAC_RGB: Record<SacTonu, [number, number, number]> = {
+  siyah: [0.035, 0.03, 0.028], kahverengi: [0.2, 0.11, 0.055], sari: [0.72, 0.55, 0.28], kizil: [0.5, 0.17, 0.06], gri: [0.58, 0.58, 0.57]
+}
+export const UST_RGB: Record<UstRengi, [number, number, number]> = {
+  kirmizi: [0.7, 0.09, 0.08], mavi: [0.1, 0.28, 0.68], yesil: [0.1, 0.45, 0.18], sari: [0.86, 0.7, 0.1], mor: [0.42, 0.18, 0.58], gri: [0.48, 0.48, 0.5]
 }
 
 const CC0 = { kaynak: 'makehuman_system_assets (MPFB 2.0.18)', lisans: 'CC0-1.0' }
@@ -78,6 +88,23 @@ function hedefler(y: YuzTarifi, rng: Rastgele): Record<string, number> {
   if (y.kas === 'kalin') h['eyebrows-trans-down'] = d(0.1, 0.2)
   if (y.gozAraligi === 'dar') iki('eye-trans-in', d(0.1, 0.15))
   if (y.gozAraligi === 'genis') iki('eye-trans-out', d(0.1, 0.15))
+  // Bölgesel çeşitlilik (anatomik sınırlar içinde küçük değerler): alın, burun köprüsü ve ucu, dudak, göz biçimi.
+  const yon = (a: string, b: string) => (rng(2) === 0 ? a : b)
+  h[yon('forehead-scale-vert-incr', 'forehead-scale-vert-decr')] = d(0.05, 0.2)
+  h[yon('nose-point-width-incr', 'nose-point-width-decr')] = d(0.05, 0.2)
+  h[yon('nose-width1-incr', 'nose-width1-decr')] = d(0.05, 0.15)
+  h[yon('mouth-upperlip-volume-incr', 'mouth-upperlip-volume-decr')] = d(0.05, 0.2)
+  h[yon('mouth-lowerlip-volume-incr', 'mouth-lowerlip-volume-decr')] = d(0.05, 0.2)
+  const gozBicimi = yon('eye-height2-incr', 'eye-height2-decr')
+  // Doğal asimetri: sol ve sağ aynı hedefi küçük farkla alır.
+  const sol = d(0.05, 0.2)
+  h['l-' + gozBicimi] = sol
+  h['r-' + gozBicimi] = +(sol * (0.85 + rng(30) / 100)).toFixed(3)
+  h[yon('l-cheek-trans-up', 'r-cheek-trans-up')] = d(0.02, 0.08)
+  // Kulak ve çene yüksekliği: bireysel ayrım (görünür ipucu sayılmaz).
+  iki(sec(['ear-shape-round', 'ear-shape-square', 'ear-shape-pointed', 'ear-lobe-incr', 'ear-scale-decr'], rng), d(0.1, 0.25))
+  h[yon('chin-height-incr', 'chin-height-decr')] = d(0.05, 0.2)
+  h[yon('nose-curve-convex', 'nose-curve-concave')] = d(0.05, 0.2)
   return h
 }
 
@@ -87,41 +114,51 @@ function ciltDokusu(y: YuzTarifi): string {
   return `${yas}_${grup}_${y.cinsiyetGorunumu === 'kadin' ? 'female' : 'male'}.mhmat`
 }
 
-function sacVarligi(b: SacBicimi, y: YuzTarifi): string | null {
-  // Faz 01 bulgusu: afro01, bob01/02 ve braid01 uygun değil. Karşılığı olmayanlar özgün üretilecek.
-  const tablo: Partial<Record<SacBicimi, string>> = {
-    kisa: y.cinsiyetGorunumu === 'erkek' ? 'short01.mhclo' : 'short04.mhclo',
-    uzun: 'long01.mhclo',
-    atkuyrugu: 'ponytail01.mhclo'
+/** Saç: CC0 varlık + işlem, ya da özgün kıvırcık saç. Faz 01 bulguları: afro01 alfa testinde bozuk, bob02 perçemi gözü kapatır. */
+function sacVarligi(b: SacBicimi, y: YuzTarifi, id: string): { varlik: string | null, islem: string[], ozgun: string | null } {
+  const erkek = y.cinsiyetGorunumu === 'erkek'
+  const tek = Number(id.slice(1)) % 2 === 0
+  switch (b) {
+    case 'kisa': return { varlik: erkek ? (tek ? 'short01.mhclo' : 'short04.mhclo') : 'short04.mhclo', islem: [], ozgun: null }
+    case 'uzun': return { varlik: 'long01.mhclo', islem: [], ozgun: null }
+    case 'atkuyrugu': return { varlik: 'ponytail01.mhclo', islem: [], ozgun: null }
+    case 'kut': return { varlik: 'bob02.mhclo', islem: ['percem-kirp'], ozgun: null }
+    case 'topuz': return { varlik: 'ponytail01.mhclo', islem: ['topuz'], ozgun: 'topuz' }
+    case 'kivircik': return { varlik: null, islem: [], ozgun: 'kivircik' }
+    case 'kel': return { varlik: null, islem: [], ozgun: null }
   }
-  return tablo[b] ?? null
 }
 
-function giysiVarligi(yaka: Yaka, y: YuzTarifi): string | null {
-  const k = y.cinsiyetGorunumu === 'kadin'
-  const tablo: Record<Yaka, string | null> = {
-    gomlek: k ? 'female_elegantsuit01.mhclo' : 'male_elegantsuit01.mhclo',
-    bisiklet: k ? 'female_casualsuit01.mhclo' : 'male_worksuit01.mhclo',
-    v: k ? 'female_sportsuit01.mhclo' : null,
-    balikci: null
+/** Yaka → taban giysi (CC0) + özgün renk/yaka. Düz ve açık renkli giysiler renklendirmeye en uygun olanlar. */
+function giysiVarligi(yaka: Yaka, y: YuzTarifi, id: string): { varlik: string, beyazKoru: boolean, balikci: boolean } {
+  const kadin = y.cinsiyetGorunumu === 'kadin'
+  const takim = !kadin && Number(id.slice(1)) % 3 === 0
+  switch (yaka) {
+    case 'gomlek': return kadin
+      ? { varlik: 'female_elegantsuit01.mhclo', beyazKoru: false, balikci: false }
+      : takim ? { varlik: 'male_elegantsuit01.mhclo', beyazKoru: true, balikci: false } : { varlik: 'male_casualsuit01.mhclo', beyazKoru: false, balikci: false }
+    case 'bisiklet': return { varlik: kadin ? 'female_casualsuit01.mhclo' : 'male_casualsuit06.mhclo', beyazKoru: false, balikci: false }
+    case 'v': return { varlik: 'female_sportsuit01.mhclo', beyazKoru: false, balikci: false }
+    case 'balikci': return { varlik: kadin ? 'female_casualsuit01.mhclo' : 'male_casualsuit06.mhclo', beyazKoru: false, balikci: true }
   }
-  return tablo[yaka]
 }
+
+const GOZLUK_RENKLERI: [number, number, number][] = [[0.05, 0.04, 0.035], [0.25, 0.12, 0.05], [0.55, 0.42, 0.22], [0.6, 0.6, 0.62]]
+const KUPE_RENKLERI: [number, number, number][] = [[0.85, 0.65, 0.3], [0.85, 0.85, 0.88]]
 
 function uretimKaydi(k: Karakter, rng: Rastgele): UretimKaydi {
   const y = k.yuz
-  const sac = k.sac.bicim === 'kel' ? null : sacVarligi(k.sac.bicim, y)
-  const giysi = giysiVarligi(k.yaka, y)
-  const eksik: string[] = []
+  const sac = sacVarligi(k.sac.bicim, y, k.id)
+  const giysi = giysiVarligi(k.yaka, y, k.id)
   const ozgun: string[] = [`ust-rengi:${k.ustRengi}`]
-  if (k.sac.bicim !== 'kel' && !sac) eksik.push(`sac:${k.sac.bicim}`)
-  if (!giysi) eksik.push(`yaka:${k.yaka}`)
   if (k.sac.ton !== 'yok') ozgun.push(`sac-tonu:${k.sac.ton}`)
+  if (sac.ozgun) ozgun.push(`sac:${sac.ozgun}`)
+  if (sac.islem.includes('percem-kirp')) ozgun.push('sac:kut-percem')
+  if (giysi.balikci) ozgun.push('yaka:balikci')
   if (k.gozluk !== 'yok') ozgun.push(`gozluk:${k.gozluk}`)
   if (k.kupe !== 'yok') ozgun.push(`kupe:${k.kupe}`)
-  if (k.yuzKili === 'sakal') ozgun.push('sakal')
-  if (k.yuzKili === 'biyik') { ozgun.push('biyik'); eksik.push('biyik-uretici') }
-  const giysiler = [giysi, k.sapka ? 'fedora01.mhclo' : null].filter((g): g is string => g !== null)
+  if (k.yuzKili !== 'yok') ozgun.push(k.yuzKili)
+  const giysiler = [giysi.varlik, ...(k.sapka ? ['fedora01.mhclo'] : [])]
   const parcalar = {
     cilt: ciltDokusu(y),
     goz: sec(['brown.mhmat', 'brownlight.mhmat', 'green.mhmat', 'blue.mhmat', 'grey.mhmat'], rng),
@@ -130,32 +167,54 @@ function uretimKaydi(k: Karakter, rng: Rastgele): UretimKaydi {
   }
   const haklar: Hak[] = [
     { parca: 'taban-mesh-ve-hedefler', ...CC0 },
-    ...[parcalar.cilt, parcalar.goz, parcalar.kas, parcalar.kirpik, 'high-poly.mhclo', ...(sac ? [sac] : []), ...giysiler]
+    ...[parcalar.cilt, parcalar.goz, parcalar.kas, parcalar.kirpik, 'high-poly.mhclo', ...(sac.varlik ? [sac.varlik] : []), ...giysiler]
       .map(p => ({ parca: p, ...CC0 })),
     ...ozgun.map(p => ({ parca: p, ...OZGUN }))
   ]
   const tenAgirligi = [0.85, 0.7, 0.35, 0.2, 0.1, 0.05][y.ten - 1]!
+  const fenotip = {
+    gender: y.cinsiyetGorunumu === 'kadin' ? 0 : 1,
+    age: YAS_DEGERI[y.yas],
+    muscle: +(0.4 + rng(30) / 100).toFixed(2),
+    weight: +(0.4 + rng(30) / 100).toFixed(2),
+    proportions: +(0.45 + rng(20) / 100).toFixed(2),
+    height: 0.5,
+    cupsize: 0.5,
+    firmness: 0.5,
+    race: { caucasian: tenAgirligi, asian: +((1 - tenAgirligi) / 2).toFixed(3), african: +((1 - tenAgirligi) / 2).toFixed(3) }
+  }
+  const hedef = hedefler(y, rng)
+  const sacRengi = k.sac.ton === 'yok' ? null : SAC_RGB[k.sac.ton]
+  const kilRengi = sacRengi && k.sac.ton !== 'sari' ? sacRengi.map(v => +(v * 0.9).toFixed(3)) : [0.09, 0.065, 0.05]
+  const oz: Record<string, unknown> = {}
+  if (k.gozluk !== 'yok') oz.gozluk = { bicim: k.gozluk === 'yuvarlak' ? 'yuvarlak' : 'dikdortgen', renk: sec(GOZLUK_RENKLERI, rng) }
+  if (k.kupe !== 'yok') oz.kupe = { bicim: k.kupe === 'halka' ? 'halka' : 'tas', renk: sec(KUPE_RENKLERI, rng) }
+  if (k.yuzKili !== 'yok') oz.sakal = { renk: kilRengi, yogunluk: k.yuzKili === 'biyik' ? 0.78 : 0.62, bolge: k.yuzKili === 'biyik' ? 'biyik' : 'sakal' }
+  if (giysi.balikci) oz.balikci = { renk: UST_RGB[k.ustRengi].map(v => +(v * 0.85).toFixed(3)) }
+  if (sac.ozgun === 'kivircik') oz.kivircik = { renk: sacRengi ?? SAC_RGB.siyah, hacim: +(0.012 + rng(6) / 1000).toFixed(3) }
+  const blender = {
+    id: k.id,
+    fenotip,
+    hedefler: hedef,
+    cilt: parcalar.cilt,
+    goz: parcalar.goz,
+    kas: parcalar.kas,
+    kirpik: parcalar.kirpik,
+    sac: sac.varlik ?? '',
+    sac_islem: sac.islem,
+    ...(sac.varlik && sacRengi ? { sac_rengi: sacRengi } : {}),
+    giysi: giysiler,
+    giysi_rengi: { renk: UST_RGB[k.ustRengi], beyaz_koru: giysi.beyazKoru },
+    ozgun: oz
+  }
   return {
     id: k.id,
-    mpfb: {
-      fenotip: {
-        gender: y.cinsiyetGorunumu === 'kadin' ? 0 : 1,
-        age: YAS_DEGERI[y.yas],
-        muscle: +(0.4 + rng(30) / 100).toFixed(2),
-        weight: +(0.4 + rng(30) / 100).toFixed(2),
-        proportions: +(0.45 + rng(20) / 100).toFixed(2),
-        height: 0.5,
-        race: { caucasian: tenAgirligi, asian: +(1 - tenAgirligi) / 2, african: +(1 - tenAgirligi) / 2 }
-      },
-      hedefler: hedefler(y, rng),
-      ...parcalar,
-      sac,
-      giysi: giysiler
-    },
+    mpfb: { fenotip, hedefler: hedef, ...parcalar, sac: sac.varlik, giysi: giysiler },
     renk: { sac: k.sac.ton, ust: k.ustRengi },
     ozgun,
-    eksik,
-    haklar
+    eksik: [],
+    haklar,
+    blender
   }
 }
 
@@ -318,7 +377,7 @@ export function katalogUret(tohum = KATALOG_TOHUMU): { katalog: Katalog, uretim:
   for (const [i, k] of karakterler.entries()) {
     const u = uretim[i]!
     k.model.parcalar = [
-      'taban', ...(u.mpfb.sac ? ['sac'] : []), 'giysi', ...(k.sapka ? ['sapka'] : []),
+      'taban', ...(u.mpfb.sac || k.sac.bicim === 'kivircik' ? ['sac'] : []), 'giysi', ...(k.sapka ? ['sapka'] : []),
       ...(k.gozluk !== 'yok' ? ['gozluk'] : []), ...(k.kupe !== 'yok' ? ['kupe'] : []), ...(k.yuzKili !== 'yok' ? [k.yuzKili] : [])
     ]
   }

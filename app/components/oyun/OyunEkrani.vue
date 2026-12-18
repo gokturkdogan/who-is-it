@@ -148,7 +148,7 @@ onBeforeUnmount(() => {
     </section>
 
     <template v-else-if="el">
-      <p v-if="geciciVar" class="oyun__lab">Lab: geçici modeller (G) · 6 deneme büstü tekrar ediyor</p>
+      <p v-if="geciciVar" class="oyun__lab">Lab: modeller görsel onay bekliyor (G)</p>
       <header class="oyun__ust">
         <template v-if="asama === 'oynaniyor'">
           <p class="oyun__durum" :class="{ 'oyun__durum--ben': siraBende }">

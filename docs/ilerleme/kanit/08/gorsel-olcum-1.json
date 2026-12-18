@@ -1,0 +1,25 @@
+{
+  "not": "Masaüstü headless Chromium, gerçek telefon değil.",
+  "gruplar": {
+    "1": {
+      "kip": "yuva",
+      "kare": 90,
+      "kareOrtMs": 16.57,
+      "kareP95Ms": 19.5,
+      "cizimOrtMs": 2.15,
+      "cizimCagrisi": 196,
+      "ucgen": 97429,
+      "geometri": 157,
+      "doku": 141,
+      "program": 13,
+      "modelBayt": 1939966,
+      "modelDosya": 46,
+      "renderer": "ANGLE (Apple, ANGLE Metal Renderer: Apple M4 Pro, Unspecified Version)",
+      "piksel": [
+        780,
+        1380
+      ],
+      "pikselOrani": 2
+    }
+  }
+}
