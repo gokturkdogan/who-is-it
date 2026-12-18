@@ -1,0 +1,53 @@
+{
+ "not": "Yerel üretim derlemesi + uzak veritabanı; tarayıcı masaüstü Chromium (mobil emülasyonu). Gerçek telefon değil.",
+ "veritabani": ".env.neon.local",
+ "sema": "drizzle 0000_oda_temeli + 0001_api_oturum",
+ "kurulumMs": 9401,
+ "toplamMs": 21356,
+ "eksikModel": 0,
+ "karsiTarafUstBilgi": "● Sıra sende20 / 20 açıkİncele",
+ "sonuc": [
+  "Arkadaşın kazandı",
+  "Kazandın!"
+ ],
+ "api": {
+  "GET /api/session": {
+   "adet": 1,
+   "p50": 17,
+   "p95": 17
+  },
+  "POST /api/session": {
+   "adet": 2,
+   "p50": 614,
+   "p95": 614
+  },
+  "POST /api/rooms": {
+   "adet": 1,
+   "p50": 1376,
+   "p95": 1376
+  },
+  "GET /api/rooms/:id/state": {
+   "adet": 12,
+   "p50": 486,
+   "p95": 1064
+  },
+  "POST /api/invites/accept": {
+   "adet": 1,
+   "p50": 1142,
+   "p95": 1142
+  },
+  "POST /api/rooms/:id/actions": {
+   "adet": 8,
+   "p50": 1327,
+   "p95": 1598
+  }
+ },
+ "apiToplam": {
+  "adet": 25,
+  "bayt": 65103
+ },
+ "model": {
+  "adet": 394,
+  "bayt": 12359415
+ }
+}

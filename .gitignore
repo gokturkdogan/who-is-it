@@ -473,3 +473,6 @@ __pycache__/
 
 # Yayınlanabilir model kopyası (pnpm models:publish); Git dışı.
 .yayin/
+
+# Vercel CLI proje bağlantısı ve yerel vercel build çıktısı.
+.vercel/

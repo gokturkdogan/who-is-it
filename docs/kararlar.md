@@ -179,3 +179,14 @@ DB, oturum, oda, yayın hesabı ve 3B sahne sonraki fazlarda. Bu fazda hesap vey
 | Katalog sürümü değişen oda süresi dolmuş sayılır (410) | Oda katalog sürümünü saklıyordu ama okunmuyordu; kaldırılmış kimlikte görünüm 500 verirdi. Çoklu katalog desteği gelene kadar güvenli kapanış. |
 | E2E: Chromium + WebKit × 360×740, 390×844, 430×932, 844×390; proje başına ayrı istemci IP'si (TEST-NET-2) ve en çok 4 işçi | WebKit http'de `Secure` çerez saklamaz; WebKit projeleri aynı derlemenin `KS_CEREZ_GUVENLI=0` ile açılan ikinci yerel sunucusuna gider. `__Host-` akışı Chromium'da ve Faz 12'de gerçek TLS ile denenir. IP başına sınırlar değişmedi. |
 | Doğrulayıcı manifesti içerik aynıysa yeniden damgalamaz | `verify:release` izlenen dosyayı gereksiz değiştirmesin. |
+
+## Faz 12 · Neon ve Vercel hazırlığı
+
+| Karar | Gerekçe |
+|---|---|
+| Tek Neon dalı (production), önizleme de onu kullanır | Proje sahibinin kararı. Planın "Preview ve Production DB ayrı" önerisinden bilinçli sapma: önizleme odaları canlı veritabanına yazılır, süreyle kapanır. |
+| Neon eu-central-1, Vercel `fra1` (`vercel.json`) | Aynı bölge: yerel makineden Frankfurt'a işlem p50 1,3 sn; aynı bölgede gidiş-dönüş çok kısa. |
+| `sslmode=verify-full` + `channel_binding=require` | pg'nin bugünkü güvenli davranışını açık yazar (gelecek sürümde `require` zayıflıyor). |
+| Migration yalnız yerelden, direct adresle (`KS_ORTAM_DOSYASI`) | Vercel build'i şemaya dokunmaz; direct adres Vercel'e konmaz. |
+| Modeller için önerilen yol: `public/modeller/v1` Git'e (126,4 MB) | Hobby'de CLI yükleme sınırı 100 MB; Git build çıktısı için belgelenmiş sınır yok; ücretli depolama yok. Karar ve commit proje sahibinde. |
+| `/modeller/**` için `immutable` başlığı `routeRules` ile | Vercel CDN'de de geçerli (`config.json`'da doğrulandı). |

@@ -1,11 +1,11 @@
 {
- "tarih": "2026-12-18T09:39:44.338Z",
+ "tarih": "2026-12-18T11:09:23.366Z",
  "otomatik": "GEÇTİ",
  "adimlar": [
   {
    "ad": "Kurallar, tip, lint ve birim testleri",
    "durum": "GEÇTİ",
-   "ozet": "   Start at  12:32:13 ⏎    Duration  2.60s (tests 96%, import 3%, transform 1%)",
+   "ozet": "   Start at  14:01:15 ⏎    Duration  2.71s (tests 94%, import 3%, transform 2%)",
    "sn": 9,
    "gunluk": "test-results/verify-release/01.log"
   },
@@ -19,28 +19,28 @@
   {
    "ad": "Dağıtım: 10.000 el (onaylı havuz)",
    "durum": "GEÇTİ",
-   "ozet": "hedef olma diğer: 22–62 (ort 40.1) · şapkalı: 20–54 ⏎ seçim oranı: gozluk 1.009 · yuvarlakGozluk 1.014 · yuzKili 1.043 · kupe 0.985 · gomlek 0.993 · sapka 1 · kel 1.05",
-   "sn": 8,
+   "ozet": "hedef olma diğer: 22–66 (ort 40) · şapkalı: 29–49 ⏎ seçim oranı: gozluk 1.014 · yuvarlakGozluk 1.014 · yuzKili 1.042 · kupe 0.988 · gomlek 0.991 · sapka 1.006 · kel 1.045",
+   "sn": 10,
    "gunluk": "test-results/verify-release/03.log"
   },
   {
    "ad": "3B dosya bütünlüğü ve lisans kaydı",
    "durum": "GEÇTİ",
    "ozet": "Geçerli 500/500 · hata 0 · en yakın yüz k0231/k0438 en büyük nokta farkı 2.87 mm ⏎ Toplam tabla 32.2 MB · yakın 76.1 MB · doku 512 dosya 18.1 MB",
-   "sn": 4,
+   "sn": 5,
    "gunluk": "test-results/verify-release/04.log"
   },
   {
    "ad": "Yayın modelleri (manifest özeti, yalnız onaylı)",
    "durum": "GEÇTİ",
-   "ozet": "Yayın modelleri: 500 onaylı karakter · 1512 dosya · 126.4 MB · hata 0",
-   "sn": 1,
+   "ozet": "Yayın modelleri (.yayin/modeller/v1): 500 onaylı karakter · 1512 dosya · 126.4 MB · hata 0",
+   "sn": 2,
    "gunluk": "test-results/verify-release/05.log"
   },
   {
    "ad": "DB yarışları ve kalıcılık",
    "durum": "GEÇTİ",
-   "ozet": "   Start at  12:32:32 ⏎    Duration  646ms (tests 54%, import 40%, transform 5%)",
+   "ozet": "   Start at  14:01:37 ⏎    Duration  791ms (tests 56%, import 37%, transform 6%)",
    "sn": 1,
    "gunluk": "test-results/verify-release/06.log"
   },
@@ -48,7 +48,7 @@
    "ad": "Üretim derlemesi",
    "durum": "GEÇTİ",
    "ozet": "- Adjust chunk size limit for this warning via build.chunkSizeWarningLimit. ⏎  WARN  The css.devSourcemap option is deprecated. Please use dev.sourcemap.css instead.",
-   "sn": 4,
+   "sn": 5,
    "gunluk": "test-results/verify-release/07.log"
   },
   {
@@ -69,21 +69,21 @@
    "ad": "Tarayıcı: Chromium + WebKit, 4 ekran (üretim derlemesi)",
    "durum": "GEÇTİ",
    "ozet": "98 geçti, 0 kaldı, 118 atlandı (izinli)",
-   "sn": 339,
+   "sn": 370,
    "gunluk": "test-results/verify-release/10.log"
   },
   {
    "ad": "Lab: kaynak yönetimi ve yerel oyun",
    "durum": "GEÇTİ",
    "ozet": "[WebServer]  WARN  The css.devSourcemap option is deprecated. Please use dev.sourcemap.css instead. (x2) ⏎ [WebServer]",
-   "sn": 86,
+   "sn": 85,
    "gunluk": "test-results/verify-release/11.log"
   },
   {
    "ad": "Bağımlılık açıkları",
    "durum": "GEÇTİ",
    "ozet": "çalışan pakette yüksek/kritik 0 · yalnız derleme aracında 21 (tar; .output içinde yok)",
-   "sn": 1,
+   "sn": 2,
    "gunluk": "test-results/verify-release/12.log"
   }
  ],

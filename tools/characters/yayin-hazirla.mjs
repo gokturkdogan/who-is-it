@@ -1,4 +1,4 @@
-// Yayınlanabilir model klasörünü hazırlar: pnpm models:publish
+// Yayınlanabilir model klasörünü hazırlar: pnpm models:publish [-- --hedef public] [--denetle]
 // Yalnız onaylı karakterlerin tabla/yakın GLB'leri ve manifestte adı geçen içerik özetli dokular kopyalanır.
 // Her dosyanın SHA-256 özeti genel manifestle karşılaştırılır. Üretim durumu, yüz tanımlayıcıları,
 // doğrulama raporu ve ham kaynaklar kopyalanmaz. Çıktı: .yayin/modeller/v1 (Git dışı).
@@ -10,7 +10,9 @@ import { KATALOG } from '../../server/katalog/index.ts'
 import { kok } from './ortak.mjs'
 import { CIKTI } from './katalog-hatti.mjs'
 
-const YAYIN = join(kok, '.yayin/modeller/v1')
+// --hedef public: Git ile dağıtım için public/modeller/v1 (Vercel Git build'i modelleri yeniden üretmez, depodan alır).
+const hedefPublic = process.argv.includes('--hedef') && process.argv[process.argv.indexOf('--hedef') + 1] === 'public'
+const YAYIN = join(kok, hedefPublic ? 'public/modeller/v1' : '.yayin/modeller/v1')
 const denetle = process.argv.includes('--denetle')
 const manifest = JSON.parse(readFileSync(join(kok, 'server/katalog/model-manifest.v1.json'), 'utf8'))
 const ozet = f => createHash('sha256').update(readFileSync(f)).digest('hex')
@@ -52,6 +54,6 @@ for (const [ad, sha] of dosyalar) {
 const fazla = [...readdirSync(YAYIN).filter(f => f !== 'dokular'), ...readdirSync(join(YAYIN, 'dokular')).map(f => `dokular/${f}`)].filter(f => !dosyalar.has(f))
 for (const f of fazla) hatalar.push(`${f}: beklenmeyen dosya`)
 
-console.log(`Yayın modelleri: ${onayli.size} onaylı karakter · ${dosyalar.size} dosya · ${(bayt / 2 ** 20).toFixed(1)} MB · hata ${hatalar.length}`)
+console.log(`Yayın modelleri (${hedefPublic ? 'public/modeller/v1' : '.yayin/modeller/v1'}): ${onayli.size} onaylı karakter · ${dosyalar.size} dosya · ${(bayt / 2 ** 20).toFixed(1)} MB · hata ${hatalar.length}`)
 for (const h of hatalar.slice(0, 20)) console.error('  ' + h)
 if (hatalar.length) process.exit(1)

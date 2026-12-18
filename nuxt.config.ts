@@ -30,8 +30,11 @@ export default defineNuxtConfig({
     // Geliştirme adaptörü, deneme modelleri ve bellek içi oyun deposu üretim derlemesine girmez.
     nitro: {
       ignore: ['routes/lab-api/**', 'routes/lab-modeller/**', 'routes/modeller/**', 'lab/**'],
-      publicAssets: existsSync(YAYIN_MODELLER) ? [{ dir: `../${YAYIN_MODELLER}`, baseURL: '/modeller', maxAge: 31_536_000 }] : []
+      // Modeller public/modeller altında (Git ile dağıtım) varsa onlar, yoksa .yayin kopyası sunulur.
+      publicAssets: existsSync(YAYIN_MODELLER) && !existsSync('public/modeller') ? [{ dir: `../${YAYIN_MODELLER}`, baseURL: '/modeller', maxAge: 31_536_000 }] : []
     },
+    // Vercel CDN dahil her ortamda: dokular özetli adla, modeller ?v=<özet> ile istenir.
+    routeRules: { '/modeller/**': { headers: { 'cache-control': 'public, max-age=31536000, immutable' } } },
     hooks: {
       'pages:extend'(sayfalar) {
         const lab = sayfalar.filter(s => s.path.startsWith('/lab'))

@@ -1,11 +1,15 @@
 // Yerel .env.local varsa yükler. Değerler hiçbir çıktıya yazılmaz.
+// KS_ORTAM_DOSYASI ile başka bir Git dışı dosya seçilebilir (ör. .env.neon.local); yalnız .env*.local adları kabul edilir.
 import { existsSync } from 'node:fs'
 import { fileURLToPath } from 'node:url'
 
 export const kok = fileURLToPath(new URL('../../', import.meta.url))
 
 export function ortamYukle() {
-  const yol = kok + '.env.local'
+  const ad = process.env.KS_ORTAM_DOSYASI ?? '.env.local'
+  if (!/^\.env(\.[a-z0-9-]+)?\.local$/.test(ad)) throw new Error('KS_ORTAM_DOSYASI yalnız .env*.local olabilir.')
+  const yol = kok + ad
+  if (process.env.KS_ORTAM_DOSYASI && !existsSync(yol)) throw new Error(`${ad} bulunamadı.`)
   if (existsSync(yol)) process.loadEnvFile(yol)
 }
 
