@@ -1,6 +1,6 @@
 {
  "adres": "https://who-is-it-seven.vercel.app",
- "tarih": "2026-12-18T11:56:56.246Z",
+ "tarih": "2026-12-18T12:04:55.825Z",
  "tarayicilar": {
   "chromium": {
    "adimlar": [
@@ -8,15 +8,15 @@
     "davetle katılım, iki hazır, tabla açıldı",
     "5 kapat + yenile: 15/20 korundu",
     "devir: karşı tarafta \"Sıra sende\"",
-    "tahmin ve sonuç: Kazandın! / Arkadaşın kazandı",
+    "tahmin ve sonuç: Arkadaşın kazandı / Kazandın!",
     "rövanş: yeni el açıldı"
    ],
    "hatalar": [],
    "csp": [],
-   "eksikModel": 20,
+   "eksikModel": 0,
    "modelIstek": {
-    "ok": 0,
-    "hata": 308
+    "ok": 358,
+    "hata": 0
    }
   },
   "webkit": {
@@ -30,10 +30,10 @@
    ],
    "hatalar": [],
    "csp": [],
-   "eksikModel": 20,
+   "eksikModel": 0,
    "modelIstek": {
-    "ok": 0,
-    "hata": 326
+    "ok": 406,
+    "hata": 0
    }
   }
  },
