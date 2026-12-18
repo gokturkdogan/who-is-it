@@ -1,5 +1,5 @@
 # Kim Saklı?
-Son: Faz 12 KISMİ. Neon (tek dal, Frankfurt) şeması kuruldu, yerel üretim + Neon duman eli geçti; Vercel benzetimi ve yönergesi hazır. Önizleme URL'si ve telefon denemesi yok.
-Açık iş (sahip): Vercel projesi + ortam değişkenleri, modelleri Git'e (public/modeller, 126 MB), önizleme + iki telefon (docs/vercel-onizleme.md), Neon parolasını yenile.
-Karar: tek Neon dalı; fra1; migration yalnız yerelden.
+Son: Faz 12.2 GEÇTİ (otomatik). Rusça: tüm ekranlar ve 240 ad Kiril, sabit TR/RU seçici, çerezle kalıcı, davet dili taşır; verify:release 12/12. Faz 12 KISMİ: Neon hazır, Vercel önizlemesi sahipte.
+Açık iş: Vercel + modelleri Git'e (public/modeller), iki telefon kabulü, Rusça anadil gözden geçirmesi, Neon parolası yenileme.
+Karar: tek Neon dalı; özel i18n sözlüğü; adlar elle Kiril.
 Sıradaki: önizleme kabulü, sonra `/kim-sakli 13` (canlıya çıkış, açık talep ister).

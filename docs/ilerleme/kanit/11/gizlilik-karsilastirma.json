@@ -7,7 +7,7 @@
   },
   "ssr": {
    "ayni": true,
-   "boyut": 8900
+   "boyut": 10011
   },
   "hata1": {
    "ayni": true,
@@ -15,15 +15,15 @@
   },
   "hata2": {
    "ayni": true,
-   "boyut": 4733
+   "boyut": 4730
   },
   "erisilebilirlik": {
    "ayni": true,
-   "boyut": 1073
+   "boyut": 1143
   },
   "dom": {
    "ayni": true,
-   "boyut": 3342
+   "boyut": 3549
   },
   "ilkAlti": {
    "ayni": true,
@@ -46,11 +46,11 @@
   "High"
  ],
  "ilkAlti": [
-  "/modeller/v1/k0382-tabla.glb?v=4715b4e93caba2a3",
-  "/modeller/v1/k0110-tabla.glb?v=aeb7725ca30091ce",
-  "/modeller/v1/k0375-tabla.glb?v=6efae3f28ebe493f",
-  "/modeller/v1/k0111-tabla.glb?v=c8d31d4e06cd5023",
-  "/modeller/v1/k0423-tabla.glb?v=96d66434600c29d9",
-  "/modeller/v1/k0453-tabla.glb?v=9d42703d3aac4764"
+  "/modeller/v1/k0149-tabla.glb?v=77e91fc89b514e0d",
+  "/modeller/v1/k0146-tabla.glb?v=3f0c51be7cf9245a",
+  "/modeller/v1/k0498-tabla.glb?v=47148d2f5d65a860",
+  "/modeller/v1/k0344-tabla.glb?v=a7b0b3538baffda5",
+  "/modeller/v1/k0429-tabla.glb?v=fff0d087d2f0e998",
+  "/modeller/v1/k0147-tabla.glb?v=6efe0e38560e4e87"
  ]
 }

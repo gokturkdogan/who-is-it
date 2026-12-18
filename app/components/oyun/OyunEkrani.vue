@@ -4,6 +4,7 @@ import type { OyunIstemcisi } from '~/oyun/istemci'
 const props = defineProps<{ istemci: OyunIstemcisi, anahtar: string }>()
 
 const o = useOyun(props.istemci, props.anahtar)
+const { t } = useDil()
 const { gorunum, el, mod, taslak, siraBende, acikSayisi, hepsiKapali, tahminAdayi, incelenen, uyari, duyuru, gonderiliyor, bitti, bekleyenVar } = o
 
 const webgl2 = ref(true)
@@ -28,18 +29,19 @@ const odakKart = computed(() => {
 const odakEtiketi = computed(() => {
   const e = el.value
   if (!e || !odakKart.value) return ''
-  if (asama.value === 'sonuc') return sonucGosterilen.value === 'rakip' ? `Arkadaşının karakteri: ${odakKart.value.ad}` : `Senin karakterin: ${odakKart.value.ad}`
-  if (gizliAcik.value) return `Senin karakterin: ${odakKart.value.ad}`
-  return `${odakKart.value.ad} · ${taslak.value.has(odakKart.value.id) ? 'kapalı' : 'açık'}`
+  const ad = odakKart.value.ad
+  if (asama.value === 'sonuc') return sonucGosterilen.value === 'rakip' ? t('oyun.rakipKarakteri', { ad }) : t('oyun.seninKarakterin', { ad })
+  if (gizliAcik.value) return t('oyun.seninKarakterin', { ad })
+  return t('oyun.odakKart', { ad, kapali: taslak.value.has(odakKart.value.id) })
 })
-const durumMetni = computed(() => (siraBende.value ? 'Sıra sende' : 'Arkadaşın düşünüyor'))
+const durumMetni = computed(() => (siraBende.value ? t('oyun.siraSende') : t('oyun.dusunuyor')))
 const ipucu = computed(() => {
   if (!el.value || asama.value !== 'oynaniyor') return ''
-  if (mod.value === 'tahmin') return 'Tahmin edeceğin kişiyi seç.'
-  if (mod.value === 'incele') return 'İncelemek istediğin karta dokun.'
-  if (!siraBende.value) return 'Sıra arkadaşında. Kartları inceleyebilirsin.'
-  if (hepsiKapali.value) return 'Hepsini kapattın. Bir kartı geri aç.'
-  return 'Uymayan kartlara dokunup kapat. Uzun basış inceler.'
+  if (mod.value === 'tahmin') return t('oyun.ipucuTahmin')
+  if (mod.value === 'incele') return t('oyun.ipucuIncele')
+  if (!siraBende.value) return t('oyun.ipucuSiraKarsida')
+  if (hepsiKapali.value) return t('oyun.ipucuHepsiKapali')
+  return t('oyun.ipucuEleme')
 })
 
 // --- Gizli karakter: basılıyken açık; bırakınca, odak kaybında, sekme değişiminde kapanır ---
@@ -104,68 +106,68 @@ onBeforeUnmount(() => {
   <div class="oyun" :data-asama="asama ?? 'yukleniyor'">
     <p class="gizli-metin" role="status" aria-live="polite">{{ duyuru }}</p>
     <div v-if="o.sessiz.value && !bitti" class="sessiz" aria-live="polite">
-      <span>Oda bir süredir sessiz, güncelleme durdu.</span>
-      <button type="button" class="dugme" @click="o.yenile">Yenile</button>
+      <span>{{ t('oyun.sessiz') }}</span>
+      <button type="button" class="dugme" @click="o.yenile">{{ t('oyun.yenile') }}</button>
     </div>
 
     <section v-if="!webgl2" class="panel">
-      <h1>Bu tarayıcı 3B tablayı açamıyor</h1>
-      <p>Kim Saklı? için WebGL2 gerekir. Telefonunun güncel Safari veya Chrome sürümüyle tekrar dene. Donanım hızlandırma kapalıysa aç.</p>
+      <h1>{{ t('oyun.webglBaslik') }}</h1>
+      <p>{{ t('oyun.webglMetin') }}</p>
     </section>
 
     <section v-else-if="bitti" class="panel">
-      <h1>Odanın süresi doldu</h1>
-      <p>Bu oda artık kullanılamıyor. Sonuç uydurulmaz; yeni bir oda kurabilirsin.</p>
-      <NuxtLink to="/" class="eylem eylem--ana">Yeni oda</NuxtLink>
+      <h1>{{ t('oyun.sureBaslik') }}</h1>
+      <p>{{ t('oyun.sureMetin') }}</p>
+      <NuxtLink to="/" class="eylem eylem--ana">{{ t('oyun.yeniOda') }}</NuxtLink>
     </section>
 
     <section v-else-if="!o.yuklendi.value" class="panel" role="status">
-      <p>Oda yükleniyor…</p>
+      <p>{{ t('oyun.yukleniyor') }}</p>
     </section>
 
     <section v-else-if="!gorunum && o.katilabilir.value" class="panel">
-      <h1>Arkadaşın seni odaya çağırdı</h1>
-      <p>İkiniz de kendi telefonunuzdan bakarsınız. Sorular yüz yüze, sesli sorulur.</p>
-      <button type="button" class="eylem eylem--ana" :disabled="gonderiliyor" @click="o.katil">Odaya katıl</button>
+      <h1>{{ t('oyun.cagriBaslik') }}</h1>
+      <p>{{ t('oyun.cagriMetin') }}</p>
+      <button type="button" class="eylem eylem--ana" :disabled="gonderiliyor" @click="o.katil">{{ t('oyun.katil') }}</button>
     </section>
 
     <section v-else-if="!gorunum" class="panel">
-      <h1>Bu odaya girilemiyor</h1>
-      <p>Oda dolu ya da bağlantı geçersiz.</p>
-      <NuxtLink to="/" class="eylem eylem--ana">Ana ekrana dön</NuxtLink>
+      <h1>{{ t('oyun.girilemiyor') }}</h1>
+      <p>{{ t('oyun.girilemiyorMetin') }}</p>
+      <NuxtLink to="/" class="eylem eylem--ana">{{ t('oyun.anaEkran') }}</NuxtLink>
     </section>
 
     <section v-else-if="asama === 'bekleme'" class="panel">
-      <h1>Arkadaşını bekliyorsun</h1>
-      <p>Bağlantıyı açınca bu ekran kendiliğinden ilerler.</p>
+      <h1>{{ t('oyun.bekliyorsun') }}</h1>
+      <p>{{ t('oyun.bekliyorsunMetin') }}</p>
       <slot name="davet" />
     </section>
 
     <section v-else-if="asama === 'hazirlik'" class="panel">
-      <h1>{{ gorunum.ben.hazir ? 'Arkadaşın bekleniyor' : 'Hazır mısın?' }}</h1>
-      <p>{{ gorunum.rakip.hazir ? 'Arkadaşın hazır.' : 'Arkadaşın henüz hazır değil.' }}</p>
-      <button v-if="!gorunum.ben.hazir" type="button" class="eylem eylem--ana" :disabled="gonderiliyor" @click="o.hazir">Hazırım</button>
+      <h1>{{ gorunum.ben.hazir ? t('oyun.arkadasBekleniyor') : t('oyun.hazirMisin') }}</h1>
+      <p>{{ gorunum.rakip.hazir ? t('oyun.arkadasHazir') : t('oyun.arkadasHazirDegil') }}</p>
+      <button v-if="!gorunum.ben.hazir" type="button" class="eylem eylem--ana" :disabled="gonderiliyor" @click="o.hazir">{{ t('oyun.hazirim') }}</button>
     </section>
 
     <section v-else-if="asama === 'kapali'" class="panel">
-      <h1>Oda kapandı</h1>
-      <p>{{ gorunum.kapanisNedeni === 'sure' ? 'Odanın süresi doldu.' : 'Arkadaşın odadan ayrıldı.' }} Sonuç kaydedilmedi.</p>
-      <NuxtLink to="/" class="eylem eylem--ana">Yeni oda</NuxtLink>
+      <h1>{{ t('oyun.kapandi') }}</h1>
+      <p>{{ gorunum.kapanisNedeni === 'sure' ? t('oyun.kapanisSure') : t('oyun.kapanisAyrildi') }} {{ t('oyun.kaydedilmedi') }}</p>
+      <NuxtLink to="/" class="eylem eylem--ana">{{ t('oyun.yeniOda') }}</NuxtLink>
     </section>
 
     <template v-else-if="el">
-      <p v-if="geciciVar" class="oyun__lab">Lab: modeller görsel onay bekliyor (G)</p>
+      <p v-if="geciciVar" class="oyun__lab">{{ t('oyun.lab') }}</p>
       <header class="oyun__ust">
         <template v-if="asama === 'oynaniyor'">
           <p class="oyun__durum" :class="{ 'oyun__durum--ben': siraBende }">
             <span aria-hidden="true">{{ siraBende ? '●' : '○' }}</span> {{ durumMetni }}
           </p>
-          <p class="oyun__sayi">{{ acikSayisi }} / {{ el.tabla.length }} açık</p>
-          <button type="button" class="dugme dugme--kucuk" :aria-pressed="mod === 'incele'" @click="modDegistir('incele')">İncele</button>
+          <p class="oyun__sayi">{{ t('oyun.acikSayi', { n: acikSayisi, toplam: el.tabla.length }) }}</p>
+          <button type="button" class="dugme dugme--kucuk" :aria-pressed="mod === 'incele'" @click="modDegistir('incele')">{{ t('oyun.incele') }}</button>
         </template>
         <template v-else>
-          <p class="oyun__durum oyun__durum--ben">{{ el.sonuc?.kazananBen ? 'Kazandın!' : 'Arkadaşın kazandı' }}</p>
-          <p class="oyun__sayi">{{ el.sonuc?.dogru ? 'Doğru tahmin' : 'Yanlış tahmin' }}</p>
+          <p class="oyun__durum oyun__durum--ben">{{ el.sonuc?.kazananBen ? t('oyun.kazandin') : t('oyun.arkadasKazandi') }}</p>
+          <p class="oyun__sayi">{{ el.sonuc?.dogru ? t('oyun.dogruTahmin') : t('oyun.yanlisTahmin') }}</p>
         </template>
       </header>
 
@@ -184,12 +186,12 @@ onBeforeUnmount(() => {
       >
         <template #odak>
           <div v-if="asama === 'sonuc'" class="oyun__odak-eylem">
-            <button type="button" class="dugme" :aria-pressed="sonucGosterilen === 'rakip'" @click="sonucGosterilen = 'rakip'">Onunki</button>
-            <button type="button" class="dugme" :aria-pressed="sonucGosterilen === 'ben'" @click="sonucGosterilen = 'ben'">Seninki</button>
+            <button type="button" class="dugme" :aria-pressed="sonucGosterilen === 'rakip'" @click="sonucGosterilen = 'rakip'">{{ t('oyun.onunki') }}</button>
+            <button type="button" class="dugme" :aria-pressed="sonucGosterilen === 'ben'" @click="sonucGosterilen = 'ben'">{{ t('oyun.seninki') }}</button>
           </div>
           <div v-else-if="incelenen && !gizliAcik" class="oyun__odak-eylem">
-            <p class="oyun__odak-not">Sürükleyerek döndür</p>
-            <button type="button" class="dugme" @click="incelemeyiKapat">Kapat</button>
+            <p class="oyun__odak-not">{{ t('oyun.dondur') }}</p>
+            <button type="button" class="dugme" @click="incelemeyiKapat">{{ t('oyun.kapat') }}</button>
           </div>
         </template>
       </OyunTabla>
@@ -210,34 +212,34 @@ onBeforeUnmount(() => {
             @click="gizliTikla"
             @contextmenu.prevent
           >
-            Karakterime bak
+            {{ t('oyun.karakterimeBak') }}
           </button>
           <template v-if="bekleyenVar && !gonderiliyor">
-            <button type="button" class="eylem eylem--ana dugme--genis" @click="o.tekrarDene">Tekrar dene</button>
+            <button type="button" class="eylem eylem--ana dugme--genis" @click="o.tekrarDene">{{ t('oyun.tekrarDene') }}</button>
           </template>
           <template v-else-if="mod === 'tahmin'">
-            <button type="button" class="dugme" @click="o.vazgec">Vazgeç</button>
+            <button type="button" class="dugme" @click="o.vazgec">{{ t('oyun.vazgec') }}</button>
           </template>
           <template v-else>
-            <button type="button" class="dugme" :disabled="!siraBende || gonderiliyor || !o.geriYigini.value.length" @click="o.geriAl">Geri al</button>
-            <button type="button" class="dugme" :disabled="!siraBende || gonderiliyor || hepsiKapali || tablaDurumu.yukleniyor" @click="modDegistir('tahmin')">Tahmin et</button>
-            <button type="button" class="eylem eylem--ana dugme--genis" :disabled="!siraBende || gonderiliyor" :aria-busy="gonderiliyor" @click="o.siraVer">{{ gonderiliyor ? 'Gönderiliyor…' : 'Sırayı ver' }}</button>
+            <button type="button" class="dugme" :disabled="!siraBende || gonderiliyor || !o.geriYigini.value.length" @click="o.geriAl">{{ t('oyun.geriAl') }}</button>
+            <button type="button" class="dugme" :disabled="!siraBende || gonderiliyor || hepsiKapali || tablaDurumu.yukleniyor" @click="modDegistir('tahmin')">{{ t('oyun.tahminEt') }}</button>
+            <button type="button" class="eylem eylem--ana dugme--genis" :disabled="!siraBende || gonderiliyor" :aria-busy="gonderiliyor" @click="o.siraVer">{{ gonderiliyor ? t('oyun.gonderiliyor') : t('oyun.siraVer') }}</button>
           </template>
         </template>
         <template v-else>
-          <button v-if="!gorunum.ben.rovans" type="button" class="eylem eylem--ana dugme--genis" :disabled="gonderiliyor" @click="o.rovans">Tekrar oyna</button>
-          <p v-else class="oyun__bekle">{{ gorunum.rakip.rovans ? 'Yeni el hazırlanıyor…' : 'Arkadaşın bekleniyor' }}</p>
-          <NuxtLink to="/" class="dugme">Çık</NuxtLink>
+          <button v-if="!gorunum.ben.rovans" type="button" class="eylem eylem--ana dugme--genis" :disabled="gonderiliyor" @click="o.rovans">{{ t('oyun.tekrarOyna') }}</button>
+          <p v-else class="oyun__bekle">{{ gorunum.rakip.rovans ? t('oyun.yeniElHazirlaniyor') : t('oyun.arkadasBekleniyor') }}</p>
+          <NuxtLink to="/" class="dugme">{{ t('oyun.cik') }}</NuxtLink>
         </template>
       </footer>
 
       <div v-if="tahminKarti" class="onay" role="alertdialog" aria-modal="true" aria-labelledby="onay-baslik" aria-describedby="onay-aciklama">
         <div class="onay__kutu">
-          <h2 id="onay-baslik">{{ tahminKarti.ad }} mı?</h2>
-          <p id="onay-aciklama">Yanlış tahminde bu eli kaybedersin.<template v-if="tablaDurumu.eksik.includes(tahminKarti.id)"> Bu kartın görseli yüklenemedi; adından emin ol.</template></p>
+          <h2 id="onay-baslik">{{ t('oyun.onaySoru', { ad: tahminKarti.ad }) }}</h2>
+          <p id="onay-aciklama">{{ t('oyun.onayAciklama') }}<template v-if="tablaDurumu.eksik.includes(tahminKarti.id)">{{ t('oyun.onayEksik') }}</template></p>
           <div class="onay__eylem">
-            <button ref="onayDugmesi" type="button" class="eylem eylem--ana" :disabled="gonderiliyor" @click="o.tahminOnayla">Evet, {{ tahminKarti.ad }}</button>
-            <button type="button" class="dugme" @click="o.vazgec">Vazgeç</button>
+            <button ref="onayDugmesi" type="button" class="eylem eylem--ana" :disabled="gonderiliyor" @click="o.tahminOnayla">{{ t('oyun.onayEvet', { ad: tahminKarti.ad }) }}</button>
+            <button type="button" class="dugme" @click="o.vazgec">{{ t('oyun.vazgec') }}</button>
           </div>
         </div>
       </div>
@@ -299,7 +301,8 @@ onBeforeUnmount(() => {
   gap: 0.25rem 0.75rem;
   align-items: center;
   justify-content: space-between;
-  padding: 0.4rem 0.75rem;
+  /* Sağda sabit dil seçici (DilSecici, ~100 px) için yer. */
+  padding: 0.4rem 6.75rem 0.4rem 0.75rem;
 }
 
 .oyun__durum {

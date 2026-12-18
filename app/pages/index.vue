@@ -2,16 +2,17 @@
 import { istekKimligi, odaKurApi } from '~/oyun/api'
 import { davetKoy } from '~/oyun/davetBellegi'
 
-useSeoMeta({ title: 'Kim Saklı?' })
+const { t } = useDil()
+useSeoMeta({ title: () => t('uygulama.ad') })
 
 const kuruluyor = ref(false)
-const hata = ref('')
+const hata = ref(false)
 const yarim = ref<{ id: string } | null>(null)
 let requestId = ''
 
 async function odaKur() {
   kuruluyor.value = true
-  hata.value = ''
+  hata.value = false
   requestId ||= istekKimligi() // yanıt kaybolursa aynı kimlik aynı odayı döndürür
   try {
     const { odaId, davet } = await odaKurApi(requestId)
@@ -20,7 +21,7 @@ async function odaKur() {
     await navigateTo(`/oda/${odaId}`)
   }
   catch {
-    hata.value = 'Oda kurulamadı. Bağlantını kontrol edip tekrar dene.'
+    hata.value = true
   }
   finally {
     kuruluyor.value = false
@@ -41,16 +42,16 @@ onMounted(async () => {
     </div>
 
     <div class="giris__metin">
-      <p class="giris__etiket">Çalışma adı</p>
-      <h1 class="giris__baslik">Kim Saklı?</h1>
-      <p class="giris__alt">Bir arkadaşınla yüz yüze oyna</p>
+      <p class="giris__etiket">{{ t('giris.etiket') }}</p>
+      <h1 class="giris__baslik">{{ t('uygulama.ad') }}</h1>
+      <p class="giris__alt">{{ t('giris.alt') }}</p>
     </div>
 
     <div class="giris__eylemler">
-      <button type="button" class="eylem eylem--ana giris__oda" :disabled="kuruluyor" @click="odaKur">{{ kuruluyor ? 'Oda kuruluyor…' : 'Oda kur' }}</button>
-      <NuxtLink v-if="yarim" :to="`/oda/${yarim.id}`" class="eylem eylem--ikincil">Odana dön</NuxtLink>
-      <p v-if="hata" class="giris__hata" role="alert">{{ hata }}</p>
-      <p class="giris__not">Mikrofon gerekmez. Sorular yüz yüze sorulur. <NuxtLink to="/ornek">Nasıl oynanır?</NuxtLink></p>
+      <button type="button" class="eylem eylem--ana giris__oda" :disabled="kuruluyor" @click="odaKur">{{ kuruluyor ? t('giris.kuruluyor') : t('giris.odaKur') }}</button>
+      <NuxtLink v-if="yarim" :to="`/oda/${yarim.id}`" class="eylem eylem--ikincil">{{ t('giris.odanaDon') }}</NuxtLink>
+      <p v-if="hata" class="giris__hata" role="alert">{{ t('giris.hata') }}</p>
+      <p class="giris__not">{{ t('giris.not') }} <NuxtLink to="/ornek">{{ t('giris.nasil') }}</NuxtLink></p>
     </div>
   </main>
 </template>

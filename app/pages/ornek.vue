@@ -1,27 +1,22 @@
 <script setup lang="ts">
-useSeoMeta({ title: 'Nasıl oynanır · Kim Saklı?' })
+const { t } = useDil()
+useSeoMeta({ title: () => t('baslik.ornek') })
 
-const adimlar = [
-  'Oda kurarsın, arkadaşın davet bağlantısıyla katılır.',
-  'İkinize de ayrı 20 kart ve gizli birer karakter verilir.',
-  'Sıran gelince sesli bir soru sorarsın, arkadaşın yüz yüze yanıtlar.',
-  'Uymayan kartları kapatır, sırayı arkadaşına verirsin.',
-  'Emin olunca tahmin edersin. Yanlış tahmin eli kaybettirir.'
-] as const
+const adimlar = computed(() => (['ornek.adim1', 'ornek.adim2', 'ornek.adim3', 'ornek.adim4', 'ornek.adim5'] as const).map(k => t(k)))
 </script>
 
 <template>
   <main class="sayfa ornek">
-    <h1 class="ornek__baslik">Nasıl oynanır?</h1>
+    <h1 class="ornek__baslik">{{ t('ornek.baslik') }}</h1>
 
     <section class="ornek__kart" aria-labelledby="nasil">
-      <h2 id="nasil">Bir el nasıl oynanır?</h2>
+      <h2 id="nasil">{{ t('ornek.el') }}</h2>
       <ol class="ornek__adimlar">
         <li v-for="adim in adimlar" :key="adim">{{ adim }}</li>
       </ol>
     </section>
 
-    <NuxtLink to="/" class="eylem eylem--ikincil ornek__geri">Ana ekrana dön</NuxtLink>
+    <NuxtLink to="/" class="eylem eylem--ikincil ornek__geri">{{ t('ornek.geri') }}</NuxtLink>
   </main>
 </template>
 

@@ -1,28 +1,32 @@
 <script setup lang="ts">
 import { davetKabulApi, istekKimligi } from '~/oyun/api'
 import { OyunHatasi } from '~/oyun/istemci'
+import type { Anahtar } from '~/dil/tr'
 
 // Davet fragment'te gelir (/katil#d=...). Sunucuya hiç gitmez; okunur, adres çubuğundan silinir,
 // yalnız bellekte tutulur ve açık "Odaya katıl" eylemiyle POST gövdesinde gönderilir.
-useSeoMeta({ title: 'Odaya katıl · Kim Saklı?', robots: 'noindex, nofollow', referrer: 'no-referrer' })
+const { t, oner } = useDil()
+useSeoMeta({ title: () => t('baslik.katil'), robots: 'noindex, nofollow', referrer: 'no-referrer' })
 
 const davet = ref<string | null>(null)
 const hazir = ref(false)
 const gonderiliyor = ref(false)
-const hata = ref('')
+const hata = ref<Anahtar | null>(null)
 let requestId = ''
 
-const HATA: Record<string, string> = {
-  'davet-kullanildi': 'Bu davet kullanılmış. Arkadaşından yeni bağlantı iste.',
-  'davet-suresi-doldu': 'Davetin süresi dolmuş. Arkadaşından yeni bağlantı iste.',
-  'gecersiz-davet': 'Bu davet geçersiz veya yenilenmiş. Arkadaşından yeni bağlantı iste.',
-  'oda-dolu': 'Oda dolu.',
-  'cok-fazla-istek': 'Çok sık denendi. Biraz bekleyip tekrar dene.'
+const HATA: Record<string, Anahtar> = {
+  'davet-kullanildi': 'katil.davetKullanildi',
+  'davet-suresi-doldu': 'katil.davetSuresi',
+  'gecersiz-davet': 'katil.gecersizDavet',
+  'oda-dolu': 'katil.odaDolu',
+  'cok-fazla-istek': 'katil.cokFazla'
 }
 
 onMounted(() => {
   const eslesme = /(?:^|&)d=([A-Za-z0-9_-]{22,64})(?:&|$)/.exec(location.hash.slice(1))
   davet.value = eslesme?.[1] ?? null
+  // Davet edenin dili: kişi henüz dil seçmediyse aynı dilde açılır.
+  oner(/(?:^|&)l=(tr|ru)(?:&|$)/.exec(location.hash.slice(1))?.[1])
   if (location.hash) history.replaceState(history.state, '', location.pathname)
   hazir.value = true
 })
@@ -30,7 +34,7 @@ onMounted(() => {
 async function katil() {
   if (!davet.value) return
   gonderiliyor.value = true
-  hata.value = ''
+  hata.value = null
   requestId ||= istekKimligi() // kayıp yanıtta aynı kimlikle tekrar
   try {
     const { odaId } = await davetKabulApi(davet.value, requestId)
@@ -40,10 +44,10 @@ async function katil() {
   catch (e) {
     const kod = e instanceof OyunHatasi ? e.kod : ''
     if (kod === 'kendi-davetin') {
-      hata.value = 'Bu senin kendi davetin. Kendi odana dönmek için ana ekranı kullan.'
+      hata.value = 'katil.kendiDavetin'
     }
     else {
-      hata.value = HATA[kod] ?? 'Katılınamadı. Bağlantını kontrol edip tekrar dene.'
+      hata.value = HATA[kod] ?? 'katil.genel'
     }
   }
   finally {
@@ -54,19 +58,19 @@ async function katil() {
 
 <template>
   <main class="sayfa katil">
-    <h1>Kim Saklı?</h1>
+    <h1>{{ t('uygulama.ad') }}</h1>
     <template v-if="!hazir">
-      <p>Davet okunuyor…</p>
+      <p>{{ t('katil.okunuyor') }}</p>
     </template>
     <template v-else-if="davet">
-      <p class="katil__metin">Arkadaşın seni yüz yüze oynanan bir tahmin oyununa çağırdı. İkiniz de kendi telefonunuzdan bakarsınız; sorular sesli sorulur.</p>
-      <button type="button" class="eylem eylem--ana" :disabled="gonderiliyor" @click="katil">Odaya katıl</button>
+      <p class="katil__metin">{{ t('katil.metin') }}</p>
+      <button type="button" class="eylem eylem--ana" :disabled="gonderiliyor" @click="katil">{{ t('katil.katil') }}</button>
     </template>
     <template v-else>
-      <p class="katil__metin">Bu sayfa yalnız davet bağlantısıyla açılır. Arkadaşından bağlantıyı tekrar iste.</p>
-      <NuxtLink to="/" class="eylem eylem--ikincil">Ana ekran</NuxtLink>
+      <p class="katil__metin">{{ t('katil.yalnizDavet') }}</p>
+      <NuxtLink to="/" class="eylem eylem--ikincil">{{ t('katil.anaEkran') }}</NuxtLink>
     </template>
-    <p v-if="hata" class="katil__hata" role="alert">{{ hata }}</p>
+    <p v-if="hata" class="katil__hata" role="alert">{{ t(hata) }}</p>
   </main>
 </template>
 

@@ -32,7 +32,10 @@ let sahne: OyunSahnesi | null = null
 let gozlemci: ResizeObserver | null = null
 let hareketSorgusu: MediaQueryList | null = null
 
-const ad = (id: string) => props.kartlar.find(k => k.id === id)?.ad ?? ''
+const { t, ad: adCevir } = useDil()
+/** Kartın adı seçili dilde (Rusçada Kiril); kimlik ve oyun durumu dilden bağımsız. */
+const ad = (id: string) => adCevir(props.kartlar.find(k => k.id === id)?.ad ?? '')
+const hamAd = (id: string) => props.kartlar.find(k => k.id === id)?.ad ?? ''
 const gecici = (id: string) => import.meta.dev && props.kartlar.find(k => k.id === id)?.model.onayli === false
 
 // --- Dokunma: kısa dokunuş, uzun basış (inceleme), hareket eşiği, iptal ---
@@ -146,10 +149,10 @@ onBeforeUnmount(() => {
 <template>
   <div ref="kap" class="tabla" :data-hazir="hazir" :data-yerlesim="yerlesim">
     <canvas ref="tuval" class="tabla__tuval" aria-hidden="true" />
-    <p v-if="baglamKayip" class="tabla__bildirim" aria-live="polite">Görüntü yeniden kuruluyor…</p>
+    <p v-if="baglamKayip" class="tabla__bildirim" aria-live="polite">{{ t('tabla.yenidenKuruluyor') }}</p>
     <div v-else-if="hazir && eksikler.length && !odakKart" class="tabla__bildirim" aria-live="polite">
-      <span>{{ eksikler.length }} kartın görseli yüklenemedi.</span>
-      <button type="button" class="tabla__dugme" :disabled="yeniden" :aria-busy="yeniden" @click="tekrarYukle">{{ yeniden ? 'Yükleniyor…' : 'Tekrar yükle' }}</button>
+      <span>{{ t('tabla.eksik', { n: eksikler.length }) }}</span>
+      <button type="button" class="tabla__dugme" :disabled="yeniden" :aria-busy="yeniden" @click="tekrarYukle">{{ yeniden ? t('tabla.yukleniyor') : t('tabla.tekrarYukle') }}</button>
     </div>
     <div v-show="!odakKart" class="tabla__katman" role="group" :aria-label="ipucu">
       <button
@@ -160,7 +163,7 @@ onBeforeUnmount(() => {
         :class="{ 'yuva--kapali': kapali.has(k.id), 'yuva--secili': secili === k.id }"
         :style="{ left: `${k.x}px`, top: `${k.y}px`, width: `${k.w}px`, height: `${k.h}px` }"
         :aria-pressed="kapali.has(k.id)"
-        :aria-label="`${ad(k.id)}, ${kapali.has(k.id) ? 'kapalı' : 'açık'}`"
+        :aria-label="t('tabla.kartEtiketi', { ad: hamAd(k.id), kapali: kapali.has(k.id) })"
         :data-id="k.id"
         @pointerdown="basildi($event, k.id)"
         @pointermove="hareket"
@@ -174,8 +177,8 @@ onBeforeUnmount(() => {
           <span v-if="kapali.has(k.id)" class="yuva__isaret" aria-hidden="true">✕</span>
           {{ ad(k.id) }}
         </span>
-        <span v-if="gecici(k.id)" class="yuva__gecici" aria-hidden="true" title="Görsel onay bekliyor">G</span>
-        <span v-if="k.eksik && !kapali.has(k.id)" class="yuva__eksik" aria-hidden="true">görsel yüklenemedi</span>
+        <span v-if="gecici(k.id)" class="yuva__gecici" aria-hidden="true" :title="t('tabla.onayBekliyor')">{{ t('tabla.onayHarf') }}</span>
+        <span v-if="k.eksik && !kapali.has(k.id)" class="yuva__eksik" aria-hidden="true">{{ t('tabla.gorselYok') }}</span>
       </button>
     </div>
     <div
@@ -188,7 +191,7 @@ onBeforeUnmount(() => {
     >
       <div class="tabla__odak-ust">
         <p class="tabla__odak-ad">{{ odakEtiketi }}</p>
-        <p v-if="dev && odakKart.model.onayli === false" class="tabla__odak-gecici">Görsel onay bekliyor · lab</p>
+        <p v-if="dev && odakKart.model.onayli === false" class="tabla__odak-gecici">{{ t('tabla.onayBekliyorLab') }}</p>
       </div>
       <slot name="odak" />
     </div>

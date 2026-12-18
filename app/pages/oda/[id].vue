@@ -2,7 +2,8 @@
 import { apiIstemcisi } from '~/oyun/api'
 
 // Oda içeriği yalnız istemcide, oturum çereziyle çekilir: SSR HTML'e ve Nuxt yüküne oda verisi girmez.
-useSeoMeta({ title: 'Oda · Kim Saklı?', robots: 'noindex, nofollow', referrer: 'no-referrer' })
+const { t } = useDil()
+useSeoMeta({ title: () => t('baslik.oda'), robots: 'noindex, nofollow', referrer: 'no-referrer' })
 const route = useRoute()
 const odaId = String(route.params.id ?? '')
 const istemci = import.meta.client ? apiIstemcisi(odaId) : null

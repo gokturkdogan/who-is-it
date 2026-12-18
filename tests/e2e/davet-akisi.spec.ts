@@ -21,8 +21,8 @@ test('iki telefon: oda kur, QR yerel, davetle katıl, ikisi hazır', async ({ br
   await expect(A.getByRole('heading', { name: 'Arkadaşını bekliyorsun' })).toBeVisible()
   await expect(A.getByRole('img', { name: 'Davet bağlantısının QR kodu' })).toBeVisible()
   const baglanti = await A.locator('.davet__baglanti').inputValue()
-  expect(baglanti).toMatch(new RegExp(`^${baseURL}/katil#d=[A-Za-z0-9_-]{32}$`))
-  const belirtec = baglanti.split('#d=')[1]!
+  expect(baglanti).toMatch(new RegExp(`^${baseURL}/katil#d=[A-Za-z0-9_-]{32}&l=tr$`)) // davet edenin dili (Faz 12.2)
+  const belirtec = baglanti.split('#d=')[1]!.split('&')[0]! // yalnız belirteç (dil eki hariç): sızıntı araması tam belirteçle
   await A.screenshot({ path: `${kanit}/${info.project.name}-davet.png` })
 
   // QR ve bağlantı hiçbir dış servise gitmez; belirteç hiçbir istek URL'sinde veya gövdesinde yok.

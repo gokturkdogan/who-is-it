@@ -1,21 +1,23 @@
 import type { OyuncuGorunumu } from '#shared/gorunum'
 import { OyunHatasi } from '~/oyun/istemci'
 import type { IstemciKomutu, OyunIstemcisi, OyunYaniti } from '~/oyun/istemci'
+import type { Mesaj } from '~/composables/useDil'
+import type { Anahtar } from '~/dil/tr'
 
 export type OyunModu = 'eleme' | 'incele' | 'tahmin'
 
-const HATA_METNI: Record<string, string> = {
-  'sira-sende-degil': 'Sıra arkadaşında.',
-  'eski-el': 'Bu el bitti. Görünüm yenilendi.',
-  'eski-surum': 'Bu sıra başka bir yerde değişti. Görünüm yenilendi.',
-  'kapali-adaya-tahmin': 'Kapalı karta tahmin edilemez.',
-  'gecersiz-kapali': 'Kart seçimi geçersiz. Görünüm yenilendi.',
-  'oda-dolu': 'Oda dolu.',
-  'oda-kapali': 'Oda kapandı.',
-  'cok-fazla-istek': 'Çok sık istek gönderildi. Biraz bekle.'
+/** Sunucu hata kodu → mesaj anahtarı. Metin seçili dilde çizilir (app/dil). */
+const HATA_METNI: Record<string, Anahtar> = {
+  'sira-sende-degil': 'mesaj.siraSendeDegil',
+  'eski-el': 'mesaj.eskiEl',
+  'eski-surum': 'mesaj.eskiSurum',
+  'kapali-adaya-tahmin': 'mesaj.kapaliAdaya',
+  'gecersiz-kapali': 'mesaj.gecersizKapali',
+  'oda-dolu': 'mesaj.odaDolu',
+  'oda-kapali': 'mesaj.odaKapali',
+  'cok-fazla-istek': 'mesaj.cokFazla'
 }
-const BAGLANTI_KOMUT = 'Bağlantı kesildi. Seçimlerin bu sekmede duruyor.'
-const BAGLANTI_IZLEME = 'Bağlantı kesildi. Yeniden deneniyor…'
+const yalin = (k: Anahtar) => ({ k }) as Mesaj
 
 /** Bekleme aralıkları (ms): lobi ve rakip sırası sık, kendi sıram seyrek, rövanş arası orta. */
 export const ARALIK = {
@@ -69,8 +71,12 @@ export function useOyun(istemci: OyunIstemcisi, anahtar = 'yerel') {
   const yuklendi = ref(false)
   const gonderiliyor = ref(false)
   const bitti = ref<null | 'sure'>(null)
-  const duyuru = ref('')
-  const uyari = ref('')
+  // Duyuru ve uyarı dilden bağımsız saklanır; ekranda seçili dilde çizilir (dil değişince hemen değişir).
+  const { mesaj } = useDil()
+  const duyuruM = shallowRef<Mesaj | null>(null)
+  const uyariM = shallowRef<Mesaj | null>(null)
+  const duyuru = computed(() => mesaj(duyuruM.value))
+  const uyari = computed(() => mesaj(uyariM.value))
   /** Uzun süre değişmeyen odada sorgu durdu. */
   const sessiz = ref(false)
   let sonDegisim = Date.now()
@@ -144,10 +150,10 @@ export function useOyun(istemci: OyunIstemcisi, anahtar = 'yerel') {
       incelenen.value = null
     }
     if (onceki?.el && onceki.el.siraBende !== g.el.siraBende && g.oda.asama === 'oynaniyor') {
-      duyuru.value = g.el.siraBende ? 'Sıra sende.' : 'Sıra arkadaşına geçti.'
+      duyuruM.value = yalin(g.el.siraBende ? 'mesaj.siraSende' : 'mesaj.siraGecti')
     }
     if (g.oda.asama === 'sonuc' && onceki?.oda.asama !== 'sonuc') {
-      duyuru.value = g.el.sonuc?.kazananBen ? 'Kazandın.' : 'Arkadaşın kazandı.'
+      duyuruM.value = yalin(g.el.sonuc?.kazananBen ? 'mesaj.kazandin' : 'mesaj.arkadasKazandi')
     }
   }
 
@@ -185,7 +191,7 @@ export function useOyun(istemci: OyunIstemcisi, anahtar = 'yerel') {
     ucusta = true
     try {
       uygula(await istemci.gorunumAl())
-      if (hataSayisi) uyari.value = ''
+      if (hataSayisi) uyariM.value = null
       hataSayisi = 0
       await bekleyeniUzlastir()
     }
@@ -196,7 +202,7 @@ export function useOyun(istemci: OyunIstemcisi, anahtar = 'yerel') {
       }
       else {
         hataSayisi = Math.min(hataSayisi + 1, 5) // artan bekleme
-        uyari.value = HATA_METNI[kod] ?? BAGLANTI_IZLEME
+        uyariM.value = yalin(HATA_METNI[kod] ?? 'mesaj.baglantiIzleme')
       }
     }
     finally {
@@ -224,7 +230,7 @@ export function useOyun(istemci: OyunIstemcisi, anahtar = 'yerel') {
     if (gonderiliyor.value) return
     gonderiliyor.value = true
     hareketVar()
-    uyari.value = ''
+    uyariM.value = null
     try {
       uygula(await istemci.komut(k, secenek))
       return true
@@ -232,7 +238,7 @@ export function useOyun(istemci: OyunIstemcisi, anahtar = 'yerel') {
     catch (e) {
       const kod = e instanceof OyunHatasi ? e.kod : 'baglanti'
       if (kod === 'oda-suresi-doldu') bitti.value = 'sure'
-      uyari.value = HATA_METNI[kod] ?? (kod === 'baglanti' ? BAGLANTI_KOMUT : 'İşlem yapılamadı.')
+      uyariM.value = yalin(HATA_METNI[kod] ?? (kod === 'baglanti' ? 'mesaj.baglantiKomut' : 'mesaj.islemYok'))
       if (kod !== 'baglanti') void tik()
       return kod
     }
@@ -292,25 +298,25 @@ export function useOyun(istemci: OyunIstemcisi, anahtar = 'yerel') {
     if (mod.value === 'tahmin') {
       if (!siraBende.value || gonderiliyor.value) return
       if (taslak.value.has(id)) {
-        uyari.value = `${k.ad} kapalı. Tahmin için önce aç.`
+        uyariM.value = { k: 'mesaj.kapaliTahmin', p: { ad: k.ad } }
         return
       }
       tahminAdayi.value = id
       return
     }
     if (!siraBende.value) {
-      uyari.value = 'Sıra arkadaşında. Kartları inceleyebilirsin.'
+      uyariM.value = yalin('mesaj.siraKarsida')
       return
     }
     if (gonderiliyor.value || bekleyenVar.value) return // gönderim sürerken taslak kilitli
-    uyari.value = ''
+    uyariM.value = null
     const yeni = new Set(taslak.value)
     if (yeni.has(id)) yeni.delete(id)
     else yeni.add(id)
     taslak.value = yeni
     geriYigini.value = [...geriYigini.value, id]
     taslakKaydet()
-    duyuru.value = `${k.ad} ${yeni.has(id) ? 'kapandı' : 'açıldı'}. ${el.value.tabla.length - yeni.size} açık kart.`
+    duyuruM.value = { k: 'mesaj.kartDegisti', p: { ad: k.ad, kapandi: yeni.has(id), acik: el.value.tabla.length - yeni.size } }
   }
 
   function geriAl() {
@@ -323,7 +329,7 @@ export function useOyun(istemci: OyunIstemcisi, anahtar = 'yerel') {
     taslak.value = yeni
     geriYigini.value = yigin
     taslakKaydet()
-    duyuru.value = `Geri alındı: ${kart(id)?.ad ?? ''} ${yeni.has(id) ? 'kapalı' : 'açık'}.`
+    duyuruM.value = { k: 'mesaj.geriAlindi', p: { ad: kart(id)?.ad ?? '', kapali: yeni.has(id) } }
   }
 
   const siraVer = () => el.value && siraKomutu({ tur: 'devret', elId: el.value.id, kapali: [...taslak.value].sort() })

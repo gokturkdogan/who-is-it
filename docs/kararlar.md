@@ -191,3 +191,16 @@ DB, oturum, oda, yayın hesabı ve 3B sahne sonraki fazlarda. Bu fazda hesap vey
 | Tek veritabanı URL'si: `.env.local` Neon'u gösterir (geliştirme dahil); `DATABASE_URL_TEST` yerel kalır | Proje sahibinin isteği. Testler geçici veritabanı açıp siler ve tablo temizler; bunu canlıda yapmamak için test adresi yereldir (araçlar yerel olmayanı reddeder). `pnpm dev` canlı veritabanına yazar. |
 | Modeller için önerilen yol: `public/modeller/v1` Git'e (126,4 MB) | Hobby'de CLI yükleme sınırı 100 MB; Git build çıktısı için belgelenmiş sınır yok; ücretli depolama yok. Karar ve commit proje sahibinde. |
 | `/modeller/**` için `immutable` başlığı `routeRules` ile | Vercel CDN'de de geçerli (`config.json`'da doğrulandı). |
+
+## Faz 12.2 · Rusça dil desteği
+
+| Karar | Gerekçe |
+|---|---|
+| Hafif, tipli sözlük (`app/dil/tr.ts` kaynak, `ru.ts` aynı tip): `useDil().t` | Yalnız iki dil ve ~140 metin; yeni bağımlılık gerekmez. Eksik ya da fazla anahtar derlemede yakalanır. |
+| Seçim `ks-dil` çerezinde (bir yıl, HttpOnly değil); yoksa `Accept-Language`/`navigator.language` Rusçaysa Rusça | Sunucu ilk çizimde doğru dili verir (Türkçeden Rusçaya kayma yok). Çerez yalnız dil taşır. |
+| Dil seçici her ekranda aynı sabit köşede (sağ üst, safe area, 2 × 44 px); oyun üst çubuğu sağda yer açar | "Ekranda sabit bir yerde" isteği. Erişilebilir ad kendi dilinde ("Türkçe", "Русский"). |
+| Karakter adları elle hazırlanmış sözlükle Kiril (`shared/adlar.ru.ts`, 240 ad) | Kurala bağlı çeviri Rusça yerleşik yazımı vermiyor (ör. Can → Джан, Ece → Эдже, Gül → Гюль). Tekillik testli; Tuba/Tuğba gibi çakışmalar ayrıştırıldı. |
+| Oyun ve hata mesajları anahtar olarak saklanır, çizimde çevrilir | Dil oyun ortasında değişince ekrandaki mesaj da hemen değişir. Oyun durumu, sunucu ve rakip görünümü dil bilgisi taşımaz. |
+| Davet bağlantısı dili fragment'te taşır (`#d=…&l=ru`) | Seçimi olmayan arkadaş davet edenin dilinde açar; sunucuya gitmez. |
+| Rusçada Latin harf yok (marka ve teknik terimler dahil: Сафари, Хром, "трёхмерная графика") | "Özel isimler dahil tam Rusça" isteği; e2e her ekranda Latin harf tarar (yalnız dil seçici etiketleri ve davet adresi alanı hariç). |
+| İki dilli hata sayfası (`app/error.vue`) | Daha önce bulunamayan adreste Nuxt'un İngilizce sayfası çıkıyordu. |
