@@ -140,8 +140,14 @@ export async function odalarim(db: Veritabani, oturumOzeti: string): Promise<{ i
 }
 
 /** Üyelik ve güncel sürüm: kilitsiz, hafif. Üye değilse null (oda var olsa bile ayırt edilmez). */
+/**
+ * Süresi dolan oda kapanmıştır. Katalog sürümü değişince eski odalar da kapanır (süresi dolmuş sayılır):
+ * eski elin kimlikleri yeni katalogda olmayabilir; görünüm üretmek yerine güvenli 410 döner.
+ */
+const kapanmis = (oda: { bitis: Date, katalogSurumu: string }, simdi: Date) => oda.bitis <= simdi || oda.katalogSurumu !== KATALOG.surum
+
 export async function uyelik(db: Veritabani, odaId: string, oturumOzeti: string): Promise<{ koltuk: Koltuk, revision: number, suresiDoldu: boolean } | null> {
-  const [s] = await db.select({ koltuk: roomPlayers.koltuk, revision: rooms.revision, suresiDoldu: sql<boolean>`${rooms.bitis} <= now()` })
+  const [s] = await db.select({ koltuk: roomPlayers.koltuk, revision: rooms.revision, suresiDoldu: sql<boolean>`(${rooms.bitis} <= now() or ${rooms.katalogSurumu} <> ${KATALOG.surum})` })
     .from(roomPlayers).innerJoin(rooms, eq(rooms.id, roomPlayers.odaId))
     .where(and(eq(roomPlayers.odaId, odaId), eq(roomPlayers.oturumOzeti, oturumOzeti)))
   return s ?? null
@@ -166,7 +172,7 @@ export async function odaOku(db: Veritabani, odaId: string, oturumOzeti: string)
     const simdi = await dbSimdi(tx)
     const [oda] = await tx.select().from(rooms).where(eq(rooms.id, odaId))
     if (!oda) throw new OdaHatasi('oda-yok')
-    if (oda.bitis <= simdi) throw new OdaHatasi('oda-suresi-doldu')
+    if (kapanmis(oda, simdi)) throw new OdaHatasi('oda-suresi-doldu')
     const oyuncular = await tx.select().from(roomPlayers).where(eq(roomPlayers.odaId, odaId)).orderBy(asc(roomPlayers.koltuk))
     return durumuKur(oda, oyuncular)
   }, { isolationLevel: 'repeatable read', accessMode: 'read only' })
@@ -221,7 +227,7 @@ async function komutIsleBir(db: Veritabani, istek: KomutIstegi, ortam: HakemOrta
     // 1. Odayı kilitle: aynı odaya gelen diğer işlemler burada sıraya girer.
     const [oda] = await tx.select().from(rooms).where(eq(rooms.id, odaId)).for('update')
     if (!oda) throw new OdaHatasi('oda-yok')
-    if (oda.bitis <= simdi) throw new OdaHatasi('oda-suresi-doldu')
+    if (kapanmis(oda, simdi)) throw new OdaHatasi('oda-suresi-doldu')
 
     // 2. İşlenmiş komut: aynı kimlik + aynı gövde + aynı oturum → tekrar; aksi halde çakışma.
     const [onceki] = await tx.select().from(processedCommands)
@@ -305,7 +311,7 @@ export async function davetYenile(db: Veritabani, odaId: string, oturumOzeti: st
     const simdi = await dbSimdi(tx)
     const [oda] = await tx.select().from(rooms).where(eq(rooms.id, odaId)).for('update')
     if (!oda) throw new OdaHatasi('oda-yok')
-    if (oda.bitis <= simdi) throw new OdaHatasi('oda-suresi-doldu')
+    if (kapanmis(oda, simdi)) throw new OdaHatasi('oda-suresi-doldu')
     const [kurucu] = await tx.select().from(roomPlayers).where(and(eq(roomPlayers.odaId, odaId), eq(roomPlayers.koltuk, 'a')))
     if (kurucu?.oturumOzeti !== oturumOzeti) throw new HakemHatasi('koltuk-yok')
     if (oda.asama !== 'bekleme') throw new HakemHatasi('asama-uygun-degil')

@@ -109,7 +109,15 @@ const manifest = {
   karakterler: kayitlar
 }
 const gecerli = new Set(kayitlar.filter(k => !hatalar.some(h => h.startsWith(k.id + ':'))).map(k => k.id))
-atomikYaz(join(kok, 'server/katalog/model-manifest.v1.json'), JSON.stringify(manifest) + '\n')
+// İçerik değişmediyse önceki üretim zamanı korunur: doğrulama izlenen dosyayı gereksiz değiştirmez.
+const MANIFEST_YOLU = join(kok, 'server/katalog/model-manifest.v1.json')
+try {
+  const eski = JSON.parse(readFileSync(MANIFEST_YOLU, 'utf8'))
+  const icerik = m => JSON.stringify({ ...m, uretim: null })
+  if (icerik(eski) === icerik(manifest)) manifest.uretim = eski.uretim
+}
+catch { /* ilk yazım */ }
+atomikYaz(MANIFEST_YOLU, JSON.stringify(manifest) + '\n')
 atomikYaz(join(CIKTI, 'dogrulama-raporu.json'), JSON.stringify({ zaman: manifest.uretim, gecerli: gecerli.size, hatalar, enYakinYuz: enYakin }, null, 1))
 
 console.log(`Geçerli ${gecerli.size}/${KATALOG.karakterler.length} · hata ${hatalar.length} · en yakın yüz ${enYakin.a}/${enYakin.b} en büyük nokta farkı ${enYakin.mm.toFixed(2)} mm`)

@@ -1,3 +1,9 @@
+import { existsSync } from 'node:fs'
+
+// Yayınlanabilir modeller (pnpm models:publish): yalnız onaylı GLB'ler ve içerik özetli dokular.
+// Değişmez önbellek: dokular özetli adla, modeller ?v=<özet> ile istenir.
+const YAYIN_MODELLER = '.yayin/modeller'
+
 export default defineNuxtConfig({
   compatibilityDate: '2026-12-01',
   devtools: { enabled: false },
@@ -22,7 +28,10 @@ export default defineNuxtConfig({
   // Lab ekranları yalnız geliştirmede var. Üretim derlemesine rota olarak girmez.
   $production: {
     // Geliştirme adaptörü, deneme modelleri ve bellek içi oyun deposu üretim derlemesine girmez.
-    nitro: { ignore: ['routes/lab-api/**', 'routes/lab-modeller/**', 'routes/modeller/**', 'lab/**'] },
+    nitro: {
+      ignore: ['routes/lab-api/**', 'routes/lab-modeller/**', 'routes/modeller/**', 'lab/**'],
+      publicAssets: existsSync(YAYIN_MODELLER) ? [{ dir: `../${YAYIN_MODELLER}`, baseURL: '/modeller', maxAge: 31_536_000 }] : []
+    },
     hooks: {
       'pages:extend'(sayfalar) {
         const lab = sayfalar.filter(s => s.path.startsWith('/lab'))

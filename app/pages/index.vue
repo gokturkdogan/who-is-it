@@ -132,4 +132,35 @@ onMounted(async () => {
   font-size: 0.9375rem;
   opacity: 0.9;
 }
+
+/* Yatay telefon: süsleme tablası solda, metin ve ana eylem sağda; ana eylem kaydırmadan görünür. */
+@media (orientation: landscape) and (max-height: 520px) {
+  .giris {
+    display: grid;
+    grid-template-columns: minmax(0, 11rem) minmax(0, 1fr);
+    grid-template-areas: 'tabla metin' 'tabla eylem';
+    align-content: center;
+    align-items: center;
+    gap: 0.5rem 2rem;
+    max-width: 48rem;
+  }
+
+  .giris__tabla {
+    grid-area: tabla;
+    width: 100%;
+    margin: 0;
+  }
+
+  .giris__metin {
+    grid-area: metin;
+  }
+
+  .giris__eylemler {
+    grid-area: eylem;
+  }
+
+  .giris__baslik {
+    font-size: 2.5rem;
+  }
+}
 </style>

@@ -34,7 +34,9 @@
     "db:clean": "node tools/db/temizle.ts",
     "ks:check": "node tools/claude/butce.mjs --detay",
     "ks:deal": "node oyun-plani/ornek/dagitim.mts 10000",
-    "perf:measure": "node tools/performans/olc.mjs"
+    "perf:measure": "node tools/performans/olc.mjs",
+    "models:publish": "node tools/characters/yayin-hazirla.mjs",
+    "verify:release": "node tools/yayin/dogrula.mjs"
   },
   "dependencies": {
     "@fontsource-variable/nunito": "5.3.1",

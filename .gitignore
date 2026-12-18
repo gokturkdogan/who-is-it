@@ -470,3 +470,6 @@ __pycache__/
 # Nuxt / Nitro (Faz 00)
 .data/
 .eslintcache
+
+# Yayınlanabilir model kopyası (pnpm models:publish); Git dışı.
+.yayin/

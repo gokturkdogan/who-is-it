@@ -84,3 +84,24 @@ test('bütçe, gizli sekme ve WebGL bağlam kaybı', async ({ browser, request }
   await expect.poll(async () => (await bilgi(A)).cagri).toBeGreaterThan(20)
   expect((await bilgi(A)).gorunenBust).toBe(20)
 })
+
+test('bozuk GLB içeriği: çözülemeyen model sınırlı denenir, başka yüz konmaz, oyun sürer', async ({ browser, request }, info) => {
+  test.skip(info.project.name !== 'dikey-390x844', 'Tek boyut yeterli')
+  let hedef: string | null = null
+  let deneme = 0
+  const { A } = await oyunAc(browser, request, { ...info.project.use }, async (A) => {
+    await A.route(/k\d{4}-tabla\.glb/, (r) => {
+      const id = /k\d{4}/.exec(r.request().url())![0]
+      hedef ??= id
+      if (id !== hedef) return r.continue()
+      deneme++
+      return r.fulfill({ status: 200, contentType: 'model/gltf-binary', body: Buffer.from('glTF bozuk içerik, geçerli GLB değil') })
+    })
+  })
+  await expect(A.locator('.yuva__eksik')).toHaveCount(1)
+  expect(deneme).toBe(3)
+  const b = await bilgi(A)
+  expect(b.eksik).toStrictEqual([hedef])
+  expect(b.gorunenBust).toBe(19) // eksik kartın yerine başka yüz yok
+  await expect(A.locator(`.yuva[data-id="${hedef}"]`)).toBeVisible() // kart adla oynanabilir kalır
+})

@@ -169,3 +169,13 @@ DB, oturum, oda, yayın hesabı ve 3B sahne sonraki fazlarda. Bu fazda hesap vey
 | Gizli sekmede rAF döngüsü durur; WebGL bağlam kaybında ortam haritası yeniden kurulur | three geometri ve dokuları kendisi yeniden yükler; yalnız GPU'da üretilen PMREM kaybolur. |
 | Sessiz oda: 5 dk değişiklik yoksa sorgu ×4 seyrek, 20 dk sonra durur ("Yenile") | Boş veya terk edilmiş odalar sunucuya çağrı yapmaz. |
 | KTX2 şimdilik yok | Cihazda ASTC, ETC ve S3TC destekli. Ancak geçiş basis transcoder ve bütün dokuların yeniden kodlanmasını gerektiriyor. Tabla dokuları 512² WebP; GPU tahmini ~96 MB. Telefon ölçümünde bellek baskısı görülürse ilk düzeltme bu. |
+
+## Faz 11 · Oyun bütünlüğü ve yayın öncesi testler
+
+| Karar | Gerekçe |
+|---|---|
+| Yayın modelleri `pnpm models:publish` ile `.yayin/modeller/v1`'e (Git dışı) kopyalanır, üretim derlemesi statik sunar (`immutable`) | Önceden üretim derlemesinde hiç model yoktu ("eksik zorunlu model"). Yalnız onaylı karakterlerin GLB'leri ve manifestteki dokular SHA-256 ile doğrulanarak kopyalanır. `durum.json`, `.yuz`, doğrulama raporu yayına girmez. Vercel'e taşıma yolu Faz 12'de belirlenir (Vercel build modelleri yeniden üretmez). |
+| CSP: satır içi betiklere yalnız SHA-256 özetiyle izin (`server/plugins/csp.ts`), `wasm-unsafe-eval` (meshopt), `style-src 'unsafe-inline'` | Nuxt'un importmap ve yapılandırma betiği her derlemede değişiyor; özet yanıt anında hesaplanır. Betik için `unsafe-inline` yok. Tam oyunda CSP ihlali 0 (Chromium ve WebKit). |
+| Katalog sürümü değişen oda süresi dolmuş sayılır (410) | Oda katalog sürümünü saklıyordu ama okunmuyordu; kaldırılmış kimlikte görünüm 500 verirdi. Çoklu katalog desteği gelene kadar güvenli kapanış. |
+| E2E: Chromium + WebKit × 360×740, 390×844, 430×932, 844×390; proje başına ayrı istemci IP'si (TEST-NET-2) ve en çok 4 işçi | WebKit http'de `Secure` çerez saklamaz; WebKit projeleri aynı derlemenin `KS_CEREZ_GUVENLI=0` ile açılan ikinci yerel sunucusuna gider. `__Host-` akışı Chromium'da ve Faz 12'de gerçek TLS ile denenir. IP başına sınırlar değişmedi. |
+| Doğrulayıcı manifesti içerik aynıysa yeniden damgalamaz | `verify:release` izlenen dosyayı gereksiz değiştirmesin. |
