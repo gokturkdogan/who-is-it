@@ -1,5 +1,5 @@
 // Yerel .env.local varsa yükler. Değerler hiçbir çıktıya yazılmaz.
-// KS_ORTAM_DOSYASI ile başka bir Git dışı dosya seçilebilir (ör. .env.neon.local); yalnız .env*.local adları kabul edilir.
+// KS_ORTAM_DOSYASI ile başka bir Git dışı dosya seçilebilir (ör. .env.baska.local); yalnız .env*.local adları kabul edilir.
 import { existsSync } from 'node:fs'
 import { fileURLToPath } from 'node:url'
 

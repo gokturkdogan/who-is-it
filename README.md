@@ -33,8 +33,8 @@ pnpm dev                                # http://localhost:3000
 | `pnpm perf:measure -- <etiket> [--hizli]` | Faz 10 kaynak ölçümü (soğuk/sıcak açılış, ağ kaydı, kare ve dokunma p95, 10 el, gizli sekme, bağlam kaybı, yavaş ağ, başarısız dosya); `docs/ilerleme/kanit/10/olcum-<etiket>.json`. Masaüstü Chromium + mobil emülasyonu |
 | `pnpm models:publish` | Onaylı karakterlerin GLB'lerini ve dokularını manifest özetiyle doğrulayıp `.yayin/modeller/v1`'e kopyalar; üretim derlemesi bunları `/modeller/v1` altında sunar |
 | `pnpm verify:release` | Yayın öncesi tek otomatik doğrulama (kurallar, dağıtım, 3B bütünlük, DB, build, paket ve günlük taraması, Chromium + WebKit, lab, bağımlılıklar). Manuel kanıtlar ayrı listelenir. Bkz. `docs/yayin-kontrol.md` |
-| `KS_ORTAM_DOSYASI=.env.neon.local pnpm db:migrate` | Migration'ı uzak (Neon) veritabanına direct adresle uygular; değerler yazdırılmaz |
-| `KS_ORTAM_DOSYASI=.env.neon.local node tools/yayin/db-duman.mjs` | Yerel üretim derlemesiyle uzak veritabanına karşı iki oturumlu duman eli; yalnız kendi odasını siler. Vercel adımları: `docs/vercel-onizleme.md` |
+| `pnpm db:migrate` | Migration'ı `.env.local`'deki tek veritabanına (Neon) direct adresle uygular; değerler yazdırılmaz |
+| `node tools/yayin/db-duman.mjs` | Yerel üretim derlemesiyle Neon veritabanına karşı iki oturumlu duman eli; yalnız kendi odasını siler. Vercel adımları: `docs/vercel-onizleme.md` |
 | `pnpm models:setup` | Blender MPFB eklentisi ve CC0 varlık paketini hazırlar (Blender 5.3 gerekir) |
 | `pnpm models:lab` | Faz 01 deneme büstlerini üretir, `/lab/portre` (yalnız dev) |
 | `pnpm models:measure` | Lab ölçümü ve kanıt görüntüleri (masaüstü Chromium) |

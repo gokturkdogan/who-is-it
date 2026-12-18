@@ -6,11 +6,11 @@ Vercel adımları proje sahibince yapılacak; bu belge onlar için yazıldı. Hi
 
 - **Neon:** tek dal (production), AWS eu-central-1 (Frankfurt), PostgreSQL 18.7, `neondb`.
 - **Şema:** migration `0000_oda_temeli` + `0001_api_oturum` uygulandı. 5 tablo, 50 kısıt, 12 indeks.
-- **Yerel bağlantı dosyası:** `.env.neon.local` (Git dışı, yalnız sahibi okuyabilir).
+- **Yerel bağlantı dosyası:** `.env.local` (Git dışı, yalnız sahibi okuyabilir). Tek veritabanı: geliştirme, önizleme ve canlı aynı Neon veritabanını kullanır; yalnız testler (`DATABASE_URL_TEST`) yerel kalır.
   - `DATABASE_URL`: pooled adres.
   - `DATABASE_URL_DIRECT`: direct adres, yalnız migration için.
   - `sslmode=verify-full`.
-- **Sonraki migration'lar** yerelden, kontrollü uygulanır: `KS_ORTAM_DOSYASI=.env.neon.local pnpm db:migrate`. Vercel build'i migration çalıştırmaz.
+- **Sonraki migration'lar** yerelden, kontrollü uygulanır: `pnpm db:migrate`. Vercel build'i migration çalıştırmaz.
 - **Karar (proje sahibi):** önizleme ayrı Neon dalı kullanmaz. Önizlemede açılan odalar canlıyla aynı veritabanına yazılır. Odalar süreyle kapanır, ama silinmeleri için `pnpm db:clean` çalıştırılmalı; Vercel'de zamanlanmış temizlik yok.
 
 ## 2. Vercel proje ayarları
@@ -60,7 +60,7 @@ Modeller 1 512 dosya ve 126,4 MB tutuyor: tabla 32 MB, yakın 76 MB, doku 18 MB.
 
 **Tarama (568 metin dosyası)**
 
-- `.env.local` ve `.env.neon.local` değerleri, parolalar, Neon host adı: 0.
+- `.env.local` ve o sırada ayrı duran Neon dosyasının değerleri, parolalar, Neon host adı: 0.
 - Lab yolu, test DB adı: 0.
 - Kaynak haritası: 0.
 

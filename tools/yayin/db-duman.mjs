@@ -1,4 +1,4 @@
-// Gerçek (uzak) veritabanına karşı duman denemesi: KS_ORTAM_DOSYASI=.env.neon.local node tools/yayin/db-duman.mjs
+// Gerçek (Neon) veritabanına karşı duman denemesi: node tools/yayin/db-duman.mjs (varsayılan .env.local)
 // Yerel üretim derlemesi (pnpm build) seçilen DATABASE_URL ile açılır; iki ayrı Chromium bağlamı bir el oynar:
 // oda kur, davetle katıl, 5 kart kapat, yenile, devret, karşı tarafın sayısı, tahmin, rövanş.
 // İstek süreleri ve baytlar ölçülür. Yalnız bu denemenin açtığı odalar sonunda silinir. Adresler yazdırılmaz.
